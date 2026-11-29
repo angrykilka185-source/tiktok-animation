@@ -46,6 +46,8 @@ import {RZ1, Zamerznut, ZamerznutAudio, ZamerznutChobi} from './z1/Main';
 import {RZ2, Zhazhda, ZhazhdaAudio} from './z2/Main';
 import {RZ3, Zakopan, ZakopanAudio} from './z3/Main';
 import {Medved, MedvedAudio, RZ4} from './z4/Main';
+import {UtonutSheet, UtonutSheet2} from './z5/sheet';
+import {RZ5, Utonut, UtonutAudio} from './z5/Main';
 import {FPS, H, SHOTS, W} from './timeline';
 import * as Scenes from './scenes';
 
@@ -112,6 +114,10 @@ export const RemotionRoot: React.FC = () => (
 		<Composition id="ZakopanAudio" component={ZakopanAudio} durationInFrames={RZ3.total} fps={FPS} width={1920} height={1080} />
 		<Composition id="Medved" component={Medved} durationInFrames={RZ4.total} fps={FPS} width={1920} height={1080} />
 		<Composition id="MedvedAudio" component={MedvedAudio} durationInFrames={RZ4.total} fps={FPS} width={1920} height={1080} />
+		<Composition id="Utonut" component={Utonut} durationInFrames={RZ5.total} fps={FPS} width={1920} height={1080} />
+		<Composition id="UtonutAudio" component={UtonutAudio} durationInFrames={RZ5.total} fps={FPS} width={1920} height={1080} />
+		<Composition id="UtonutSheet" component={UtonutSheet} durationInFrames={1} fps={FPS} width={1920} height={720} />
+		<Composition id="UtonutSheet2" component={UtonutSheet2} durationInFrames={1} fps={FPS} width={1920} height={720} />
 		<Composition id="Chips1" component={Chips1} durationInFrames={RC1.total} fps={FPS} width={W} height={H} />
 		<Composition id="Chips1Audio" component={Chips1Audio} durationInFrames={RC1.total} fps={FPS} width={W} height={H} />
 		<Composition id="CoverSssr" component={CoverSssr} durationInFrames={1} fps={FPS} width={1280} height={720} />

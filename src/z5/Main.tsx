@@ -8,6 +8,7 @@ import * as Scenes from './scenes';
 import {CHOBI_SHOTS} from './chobi';
 import {CHOBI_FIRST, CHOBI_LAST, IRIS, OpenPage} from './chobiKit';
 import {SFXZ5} from './SFX';
+import {UnderHud} from './s3';
 import {shotStart as s, SHOTS, TOTAL} from './timeline';
 import {VOICE_CAPTIONS, w} from './voice';
 
@@ -46,12 +47,28 @@ export const UtonutScenes: React.FC<{only?: [number, number]}> = ({only}) => (
 		</KickLayer>
 	</OpenPage.Provider>
 );
+// the time under the water (shots 33–40): [output frame, seconds]
+const UNDER: [number, number][] = [
+	[at(33, 'смыкается'), 0],
+	[at(35, 'двадцать'), 20],
+	[at(36, 'несколько'), 30],
+	[at(37, 'точкой'), 45],
+	[at(38, 'вода'), 52],
+	[at(39, 'боль'), 78],
+	[at(40, 'темнеет'), 100],
+	[at(40, 'минуты'), 120],
+];
+const Under: React.FC = () => {
+	const f = useCurrentFrame();
+	return <UnderHud f={f} keys={UNDER} show={[UNDER[0][0], Math.round(RZ5.fwd(s(41)))]} />;
+};
 export const UtonutHud = Hud;
 
 export const Utonut: React.FC = () => (
 	<AbsoluteFill style={{background: '#000'}}>
 		<UtonutScenes />
 		<Hud />
+		<Under />
 		<Captions captions={VOICE_CAPTIONS} wide solid />
 		<SFXZ5 r={RZ5} />
 	</AbsoluteFill>

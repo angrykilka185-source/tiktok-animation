@@ -15,10 +15,16 @@ P = json.load(open(POSE))
 F = P['frame']
 VX = 1.5
 a = np.asarray(nib.load(f'{D}/ct.nii.gz').dataobj).astype(np.float32)
+# room in front of the body (pad_y_vox voxels of air): an arm turned forward would otherwise run out of the scan, and
+# the projection's edge mode smears the last slice it reaches into a rod
+PADY = P.get('pad_y_vox', 0)
+if PADY:
+    a = np.pad(a, ((0, 0), (0, PADY), (0, 0)), constant_values=-1000.0)
 NX, NY, NZ = a.shape
 
 def seg(n):
-    return np.asarray(nib.load(f'{D}/segmentations/{n}.nii.gz').dataobj) > 0
+    m = np.asarray(nib.load(f'{D}/segmentations/{n}.nii.gz').dataobj) > 0
+    return np.pad(m, ((0, 0), (0, PADY), (0, 0))) if PADY else m
 
 # ---- body without the table
 body = a > -400

@@ -177,5 +177,6 @@
  "face_feather_vox": 10,
  "soft_jaw": true,
  "drop_thin_back_y": 112,
- "keep_humeri": true
+ "keep_humeri": true,
+ "pad_y_vox": 90
 }

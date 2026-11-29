@@ -22,7 +22,7 @@ export const px = (u: number) => HX + u * S;
 export const py = (v: number) => FEET + v * S;
 
 // the visits: the shots that join into one stay on his page
-export const CHOBI_VISITS = [[3, 4], [10], [13, 14], [17], [27], [30], [41, 42], [49], [56, 57, 58, 59, 60], [61, 62], [65, 66]];
+export const CHOBI_VISITS = [[3, 4], [10], [13, 14], [17], [27], [30], [41, 42], [49], [56, 57, 58, 59, 60, 61, 62], [65, 66]];
 export const CHOBI_FIRST = new Set(CHOBI_VISITS.map((v) => v[0]));
 export const CHOBI_LAST = new Set(CHOBI_VISITS.map((v) => v[v.length - 1]));
 export const IRIS = 12;

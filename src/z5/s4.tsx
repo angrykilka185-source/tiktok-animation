@@ -7,7 +7,34 @@ import React from 'react';
 import {AbsoluteFill, interpolate, useCurrentFrame} from 'remotion';
 import {clamp, pop} from '../anim';
 import {StopChobi} from './chobiKit';
-import {arm, Bank, BeachBall, Bottle, Branch, Bubbles, Chip, FarShore, Friend, HEAVY, INK, Kickboard, LifeRing, Lounger, Phone, Pool, RED, Ripples, Sister, Sky, Splash, Stage16, WaterBody, WaterFront, WL, You} from './kit';
+import {
+	arm,
+	Bank,
+	BeachBall,
+	Bottle,
+	Branch,
+	Bubbles,
+	Chip,
+	FarShore,
+	Friend,
+	HEAVY,
+	INK,
+	Kickboard,
+	LifeRing,
+	Lounger,
+	Phone,
+	Pool,
+	RED,
+	Ripples,
+	Sister,
+	Sky,
+	Splash,
+	Stage16,
+	WaterBody,
+	WaterFront,
+	WL,
+	You,
+} from './kit';
 import {SHOTS} from './timeline';
 import {w} from './voice';
 
@@ -131,7 +158,17 @@ export const S44: React.FC = () => {
 					</>
 				) : (
 					<>
-						<You x={960} y={gy + Math.sin(f / 3) * 6} s={s} f={f} outfit="none" tilt={Math.sin(f / 4) * 8} face={{eyes: 'wide', mouth: down > 60 ? 'tight' : 'open', brows: 'worried', look: [0.4, -0.6], sweat: 1}} armL={arm([-150, -440], [-230, -520 + Math.sin(f / 2) * 50])} armR={arm([150, -440], [200, -360])} />
+						<You
+							x={960}
+							y={gy + Math.sin(f / 3) * 6}
+							s={s}
+							f={f}
+							outfit="none"
+							tilt={Math.sin(f / 4) * 8}
+							face={{eyes: 'wide', mouth: down > 60 ? 'tight' : 'open', brows: 'worried', look: [0.4, -0.6], sweat: 1}}
+							armL={arm([-150, -440], [-230, -520 + Math.sin(f / 2) * 50])}
+							armR={arm([150, -440], [200, -360])}
+						/>
 						{/* the friend climbs onto him: the arms over his shoulders */}
 						<Friend x={1110} y={gy - 40 + Math.sin(f / 3 + 1) * 6} s={0.5} f={f} tilt={-12} look={[-0.6, -0.4]} jaw={0.5} armL={arm([-170, -470], [-280, -540])} armR={arm([150, -470], [60, -600])} />
 						<Bubbles f={f} x={1000} y={WL + 40} n={down > 20 ? 10 : 0} rise={60} spread={200} />
@@ -143,7 +180,23 @@ export const S44: React.FC = () => {
 			<Chip f={f} at={pull} x={1500} y={395} text="ТЯНЕТ ПОД ВОДУ" color={RED} size={46} to={two - 8} />
 			<Chip f={f} at={rescuer} x={420} y={300} text="ДАЖЕ СПАСИТЕЛЯ" color={INK} size={46} to={two - 8} />
 			{f >= two && (
-				<div style={{position: 'absolute', left: 960, top: 300, transform: `translate(-50%,-50%) rotate(-4deg) scale(${pop(f, two, 10)})`, background: RED, color: '#fff', border: '8px solid #fff', borderRadius: 26, padding: '12px 40px', fontFamily: HEAVY, fontWeight: 900, fontSize: 84, boxShadow: '0 14px 30px rgba(0,0,0,0.35)'}}>
+				<div
+					style={{
+						position: 'absolute',
+						left: 960,
+						top: 300,
+						transform: `translate(-50%,-50%) rotate(-4deg) scale(${pop(f, two, 10)})`,
+						background: RED,
+						color: '#fff',
+						border: '8px solid #fff',
+						borderRadius: 26,
+						padding: '12px 40px',
+						fontFamily: HEAVY,
+						fontWeight: 900,
+						fontSize: 84,
+						boxShadow: '0 14px 30px rgba(0,0,0,0.35)',
+					}}
+				>
 					ТОНУТ ДВОЕ
 				</div>
 			)}
@@ -184,7 +237,18 @@ export const S45: React.FC = () => {
 				f={f}
 				id="u45"
 				bank={700}
-				shore={<You x={430} y={WL - 50} s={0.6} f={f} outfit="none" face={{eyes: 'wide', mouth: f >= shout && f < call + 30 ? 'open' : 'tight', brows: 'worried', look: f >= call && f < throwAt ? [0.2, 0.6] : [0.9, 0]}} armL={armL} armR={armR} />}
+				shore={
+					<You
+						x={430}
+						y={WL - 50}
+						s={0.6}
+						f={f}
+						outfit="none"
+						face={{eyes: 'wide', mouth: f >= shout && f < call + 30 ? 'open' : 'tight', brows: 'worried', look: f >= call && f < throwAt ? [0.2, 0.6] : [0.9, 0]}}
+						armL={armL}
+						armR={armR}
+					/>
+				}
 				front={
 					f >= throwAt && (
 						<g transform={`translate(${rx},${ry}) rotate(${landed ? 0 : fly * 300}) ${landed ? 'scale(1,0.55)' : ''}`}>
@@ -197,14 +261,43 @@ export const S45: React.FC = () => {
 			</Lake>
 			<Chip f={f} at={help} x={960} y={130} text="✓ ПОМОГАЙ С БЕРЕГА" color={GREEN} size={56} />
 			{f >= shout && f < call && (
-				<div style={{position: 'absolute', left: 700, top: 250, transform: `translate(-50%,-50%) scale(${pop(f, shout, 10)})`, background: '#fff', border: `7px solid ${INK}`, borderRadius: 30, padding: '10px 30px', fontFamily: HEAVY, fontWeight: 900, fontSize: 50, color: RED}}>
+				<div
+					style={{
+						position: 'absolute',
+						left: 700,
+						top: 250,
+						transform: `translate(-50%,-50%) scale(${pop(f, shout, 10)})`,
+						background: '#fff',
+						border: `7px solid ${INK}`,
+						borderRadius: 30,
+						padding: '10px 30px',
+						fontFamily: HEAVY,
+						fontWeight: 900,
+						fontSize: 50,
+						color: RED,
+					}}
+				>
 					СПАСАТЕЛИ!
 				</div>
 			)}
 			<Chip f={f} at={call} x={720} y={250} text="📞 ЗВОНИ 112" color={RED} size={50} />
 			{/* what floats */}
 			{f >= items[0][1] && (
-				<div style={{position: 'absolute', left: 1480, top: 300, transform: `translate(-50%,-50%) scale(${1.25 * pop(f, items[0][1], 12)})`, background: '#fff', borderRadius: 26, padding: '12px 22px 14px', boxShadow: '0 12px 30px rgba(0,0,0,0.3)', fontFamily: HEAVY, fontWeight: 900, color: INK}}>
+				<div
+					style={{
+						position: 'absolute',
+						left: 1480,
+						top: 300,
+						transform: `translate(-50%,-50%) scale(${1.25 * pop(f, items[0][1], 12)})`,
+						background: '#fff',
+						borderRadius: 26,
+						padding: '12px 22px 14px',
+						boxShadow: '0 12px 30px rgba(0,0,0,0.3)',
+						fontFamily: HEAVY,
+						fontWeight: 900,
+						color: INK,
+					}}
+				>
 					<div style={{fontSize: 26, textAlign: 'center', marginBottom: 6}}>ЧТО ДЕРЖИТСЯ НА ВОДЕ</div>
 					<div style={{display: 'flex', gap: 14}}>
 						{items.map(([t, a, icon]) => (
@@ -254,11 +347,29 @@ export const S46: React.FC = () => {
 					<>
 						{!lying ? (
 							<g transform={`rotate(${lieT * 90} ${gx} ${WL - 50})`}>
-								<You x={gx} y={WL - 50} s={s} f={f} outfit="none" face={{eyes: 'wide', mouth: 'tight', brows: 'worried', look: [0.9, 0.2]}} armR={arm([118, -380], [150, -430], {fist: true})} armL={arm([-60, -350], [60, -420], {fist: true})} />
+								<You
+									x={gx}
+									y={WL - 50}
+									s={s}
+									f={f}
+									outfit="none"
+									face={{eyes: 'wide', mouth: 'tight', brows: 'worried', look: [0.9, 0.2]}}
+									armR={arm([118, -380], [150, -430], {fist: true})}
+									armL={arm([-60, -350], [60, -420], {fist: true})}
+								/>
 							</g>
 						) : (
 							<g transform={`rotate(90 ${gx} ${lieY})`}>
-								<You x={gx} y={lieY} s={s} f={f} outfit="none" face={{eyes: 'open', mouth: 'tight', brows: 'worried', look: [-0.2, -0.9]}} armL={arm([-40, -600], [-20, -720], {fist: true})} armR={arm([40, -600], [20, -720], {fist: true})} />
+								<You
+									x={gx}
+									y={lieY}
+									s={s}
+									f={f}
+									outfit="none"
+									face={{eyes: 'open', mouth: 'tight', brows: 'worried', look: [-0.2, -0.9]}}
+									armL={arm([-40, -600], [-20, -720], {fist: true})}
+									armR={arm([40, -600], [20, -720], {fist: true})}
+								/>
 							</g>
 						)}
 						{f >= stick - 10 && (
@@ -275,7 +386,24 @@ export const S46: React.FC = () => {
 			<Chip f={f} at={lie} x={560} y={200} text="✓ СНАЧАЛА ЛЯГ НА БЕРЕГ" color={GREEN} size={50} to={motto - 10} />
 			<Chip f={f} at={pulled} x={560} y={295} text="ЧТОБЫ ТЕБЯ НЕ УТЯНУЛО" color={INK} size={42} to={motto - 10} />
 			{f >= motto && (
-				<div style={{position: 'absolute', left: 960, top: 250, transform: `translate(-50%,-50%) rotate(-3deg) scale(${pop(f, motto, 11)})`, background: GREEN, color: '#fff', border: '9px solid #fff', borderRadius: 30, padding: '16px 50px', fontFamily: HEAVY, fontWeight: 900, fontSize: 96, boxShadow: '0 16px 34px rgba(0,0,0,0.35)', whiteSpace: 'nowrap'}}>
+				<div
+					style={{
+						position: 'absolute',
+						left: 960,
+						top: 250,
+						transform: `translate(-50%,-50%) rotate(-3deg) scale(${pop(f, motto, 11)})`,
+						background: GREEN,
+						color: '#fff',
+						border: '9px solid #fff',
+						borderRadius: 30,
+						padding: '16px 50px',
+						fontFamily: HEAVY,
+						fontWeight: 900,
+						fontSize: 96,
+						boxShadow: '0 16px 34px rgba(0,0,0,0.35)',
+						whiteSpace: 'nowrap',
+					}}
+				>
 					БРОСЬ, А НЕ ПРЫГАЙ
 				</div>
 			)}
@@ -308,9 +436,7 @@ const GogaDeck: React.FC<{f: number; phone: boolean; look?: [number, number]; x?
 			phone
 				? arm([100, -330], [60, -420], {
 						fist: true,
-						item: (
-							<Phone s={0.55} glow={1} />
-						),
+						item: <Phone s={0.55} glow={1} />,
 						itemAng: -160,
 					})
 				: 'down'
@@ -383,12 +509,33 @@ export const S48: React.FC = () => {
 					!gogaIn ? (
 						<GogaDeck f={fr} phone />
 					) : f < notice + 20 ? (
-						<You x={gx} y={520 + (gx - 230) * 0.12} s={0.55} f={f} outfit="none" face={{eyes: 'wide', mouth: 'open', brows: 'raised', look: [0.9, 0.4]}} armL={arm([-70, -470], [-30, -580])} armR={arm([70, -470], [30, -580])} tilt={20} />
+						<You
+							x={gx}
+							y={520 + (gx - 230) * 0.12}
+							s={0.55}
+							f={f}
+							outfit="none"
+							face={{eyes: 'wide', mouth: 'open', brows: 'raised', look: [0.9, 0.4]}}
+							armL={arm([-70, -470], [-30, -580])}
+							armR={arm([70, -470], [30, -580])}
+							tilt={20}
+						/>
 					) : undefined
 				}
 			>
 				<Sister x={SIS_X} y={sy} s={0.45} f={fr} look={[0, -0.8]} jaw={saved > 0.5 ? 0.45 : 0.15} armL={arm([-130, -420], [-170, -520])} armR={arm([130, -420], [170, -520])} />
-				{gogaIn && f >= notice + 20 && <You x={900} y={560 + 470 * 0.55 - saved * 20} s={0.55} f={f} outfit="none" face={{eyes: 'wide', mouth: 'open', brows: 'worried', look: [0.6, -0.2]}} armR={arm([140, -420], [230, -440])} armL={arm([-130, -420], [-190, -360])} />}
+				{gogaIn && f >= notice + 20 && (
+					<You
+						x={900}
+						y={560 + 470 * 0.55 - saved * 20}
+						s={0.55}
+						f={f}
+						outfit="none"
+						face={{eyes: 'wide', mouth: 'open', brows: 'worried', look: [0.6, -0.2]}}
+						armR={arm([140, -420], [230, -440])}
+						armL={arm([-130, -420], [-190, -360])}
+					/>
+				)}
 				{f >= kids && saved < 0.5 && <Bubbles f={f} x={SIS_X} y={sy - 250} n={3} rise={sy - 250 - 560} spread={20} s={0.7} />}
 				{f >= notice + 20 && <Splash x={900} y={560} p={(f - notice - 20) / 20} s={1} />}
 			</PoolScene>
@@ -400,7 +547,23 @@ export const S48: React.FC = () => {
 			<Chip f={f} at={w(n, 'криков') - 4} x={1640} y={280} text="БЕЗ КРИКОВ" color={BLUE} size={44} to={near - 6} />
 			<Chip f={f} at={near} x={820} y={240} text="РЯДОМ СО ВЗРОСЛЫМ" color={RED} size={48} to={bath - 6} />
 			{f >= bath && (
-				<div style={{position: 'absolute', left: 1420, top: 330, width: 640, transform: `translate(-50%,-50%) scale(${pop(f, bath, 12)})`, background: '#fff', borderRadius: 30, padding: '18px 24px 20px', boxShadow: '0 14px 34px rgba(0,0,0,0.35)', fontFamily: HEAVY, fontWeight: 900, color: INK, textAlign: 'center'}}>
+				<div
+					style={{
+						position: 'absolute',
+						left: 1420,
+						top: 330,
+						width: 640,
+						transform: `translate(-50%,-50%) scale(${pop(f, bath, 12)})`,
+						background: '#fff',
+						borderRadius: 30,
+						padding: '18px 24px 20px',
+						boxShadow: '0 14px 34px rgba(0,0,0,0.35)',
+						fontFamily: HEAVY,
+						fontWeight: 900,
+						color: INK,
+						textAlign: 'center',
+					}}
+				>
 					<svg width={560} height={300} viewBox="-280 -170 560 300">
 						<Bath />
 					</svg>

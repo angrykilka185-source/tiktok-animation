@@ -25,23 +25,32 @@ const gogaIn = (f: number, at: number, toX: number, dur = 20) => {
 	const t = Math.max(0, Math.min(1, (f - at) / dur));
 	return {x: 2180 + (toX - 2180) * t * (2 - t), walk: f >= at && f < at + dur ? (6 * Math.PI * (f - at)) / dur : undefined};
 };
-const html = (x: number, y: number, s: number, extra: React.CSSProperties = {}): React.CSSProperties => ({position: 'absolute', left: x, top: y, transform: `translate(-50%,-50%) scale(${s})`, fontFamily: HEAVY, fontWeight: 900, whiteSpace: 'nowrap', ...extra});
+const html = (x: number, y: number, s: number, extra: React.CSSProperties = {}): React.CSSProperties => ({
+	position: 'absolute',
+	left: x,
+	top: y,
+	transform: `translate(-50%,-50%) scale(${s})`,
+	fontFamily: HEAVY,
+	fontWeight: 900,
+	whiteSpace: 'nowrap',
+	...extra,
+});
 const pill = (bg: string): React.CSSProperties => ({background: bg, color: '#fff', padding: '10px 26px', borderRadius: 18, boxShadow: '0 8px 20px rgba(0,0,0,0.18)'});
 const spaced = (v: number) => String(v).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
 const Shadow: React.FC<{x: number; r?: number}> = ({x, r = 104}) => <ellipse cx={x} cy={FEET + 6} rx={r} ry={14} fill="#000" opacity={0.09} />;
 // Гога on the page, in his swim shorts
-const Goga: React.FC<{g: number; x?: number; s?: number; face?: React.ComponentProps<typeof You>['face']; armL?: React.ComponentProps<typeof You>['armL']; armR?: React.ComponentProps<typeof You>['armR']; walk?: number; tilt?: number; brain?: number; outer?: React.ReactNode}> = ({
-	g,
-	x = GX,
-	s = 0.8,
-	face,
-	armL,
-	armR,
-	walk,
-	tilt,
-	brain,
-	outer,
-}) => (
+const Goga: React.FC<{
+	g: number;
+	x?: number;
+	s?: number;
+	face?: React.ComponentProps<typeof You>['face'];
+	armL?: React.ComponentProps<typeof You>['armL'];
+	armR?: React.ComponentProps<typeof You>['armR'];
+	walk?: number;
+	tilt?: number;
+	brain?: number;
+	outer?: React.ReactNode;
+}> = ({g, x = GX, s = 0.8, face, armL, armR, walk, tilt, brain, outer}) => (
 	<>
 		<Shadow x={x} />
 		<You x={x} y={FEET} s={s} f={g} outfit="none" walk={walk} tilt={tilt} face={face} armL={armL} armR={armR} brain={brain} outer={outer} />
@@ -81,7 +90,16 @@ export const C03: React.FC = () => {
 	const sec = w(n, 'секунда') - 6;
 	const why = w(n, 'почему') - 6;
 	const go = w(n, 'поехали') - 6;
-	const armR = armAt(1, f, [[0, 'wave'], [t - 8, PRESENT], [go, 'point']], g);
+	const armR = armAt(
+		1,
+		f,
+		[
+			[0, 'wave'],
+			[t - 8, PRESENT],
+			[go, 'point'],
+		],
+		g,
+	);
 	return (
 		<Page
 			n={n}
@@ -149,7 +167,27 @@ export const C04: React.FC = () => {
 				);
 			})}
 			<Stand k={1} b={b}>
-				<Choby x={HX} y={FEET} s={S} jaw={jaw} blink={blink} tilt={tilt} f={g} look={[0.8, -0.1]} armR={armAt(1, f, [[0, 'point'], [big, TEN], [hour, PRESENT]], g)} armL="hip" />
+				<Choby
+					x={HX}
+					y={FEET}
+					s={S}
+					jaw={jaw}
+					blink={blink}
+					tilt={tilt}
+					f={g}
+					look={[0.8, -0.1]}
+					armR={armAt(
+						1,
+						f,
+						[
+							[0, 'point'],
+							[big, TEN],
+							[hour, PRESENT],
+						],
+						g,
+					)}
+					armL="hip"
+				/>
 			</Stand>
 		</Page>
 	);
@@ -206,7 +244,27 @@ export const C10: React.FC = () => {
 			)}
 			{f >= range && <Stopwatch x={1700} y={470} r={105} t={interpolate(f, [range, range + 40], [0.33, 1], clamp)} color={RED} />}
 			<Stand k={k} b={b}>
-				<Choby x={HX} y={FEET} s={S} jaw={jaw} blink={blink} tilt={tilt} f={g} look={[0.8, -0.1]} armR={armAt(1, f, [[0, 'point'], [video, PRESENT], [range, TEN]], g)} armL="hip" />
+				<Choby
+					x={HX}
+					y={FEET}
+					s={S}
+					jaw={jaw}
+					blink={blink}
+					tilt={tilt}
+					f={g}
+					look={[0.8, -0.1]}
+					armR={armAt(
+						1,
+						f,
+						[
+							[0, 'point'],
+							[video, PRESENT],
+							[range, TEN],
+						],
+						g,
+					)}
+					armL="hip"
+				/>
 			</Stand>
 		</Page>
 	);
@@ -247,7 +305,26 @@ export const C13: React.FC = () => {
 				armL={f >= strong ? arm([-130, -430], [-110, -520], {fist: true}) : 'down'}
 			/>
 			<Stand k={k} b={b}>
-				<Choby x={HX} y={FEET} s={S} jaw={jaw} blink={blink} tilt={tilt} f={g} look={[0.8, -0.1]} armR={armAt(1, f, [[0, 'point'], [slow, PRESENT]], g)} armL="hip" />
+				<Choby
+					x={HX}
+					y={FEET}
+					s={S}
+					jaw={jaw}
+					blink={blink}
+					tilt={tilt}
+					f={g}
+					look={[0.8, -0.1]}
+					armR={armAt(
+						1,
+						f,
+						[
+							[0, 'point'],
+							[slow, PRESENT],
+						],
+						g,
+					)}
+					armL="hip"
+				/>
 			</Stand>
 		</Page>
 	);
@@ -271,7 +348,11 @@ export const C14: React.FC = () => {
 					{f >= pct && <div style={html(1190, 230, pop(f, pct, 12), {fontSize: 130, color: RED})}>30–70 %</div>}
 					{f >= pct + 6 && <div style={html(1190, 340, pop(f, pct + 6, 11), {fontSize: 34, color: INK})}>УТОНУВШИХ ВЗРОСЛЫХ</div>}
 					{f >= blood && <div style={html(1190, 390, pop(f, blood, 11), {fontSize: 34, color: INK})}>— С АЛКОГОЛЕМ В КРОВИ</div>}
-					{f >= rule && <div style={html(1190, 650, pop(f, rule, 12), {background: RED, color: '#fff', border: '8px solid #fff', outline: `6px solid ${RED}`, borderRadius: 24, padding: '14px 36px', fontSize: 54})}>ВЫПИЛ — НЕ КУПАЙСЯ</div>}
+					{f >= rule && (
+						<div style={html(1190, 650, pop(f, rule, 12), {background: RED, color: '#fff', border: '8px solid #fff', outline: `6px solid ${RED}`, borderRadius: 24, padding: '14px 36px', fontSize: 54})}>
+							ВЫПИЛ — НЕ КУПАЙСЯ
+						</div>
+					)}
 				</>
 			}
 		>
@@ -295,7 +376,26 @@ export const C14: React.FC = () => {
 				</g>
 			)}
 			<Stand k={1} b={b}>
-				<Choby x={HX} y={FEET} s={S} jaw={jaw} blink={blink} tilt={tilt} f={g} look={[0.8, -0.1]} armR={armAt(1, f, [[0, PRESENT], [rule, 'point']], g)} armL="hip" />
+				<Choby
+					x={HX}
+					y={FEET}
+					s={S}
+					jaw={jaw}
+					blink={blink}
+					tilt={tilt}
+					f={g}
+					look={[0.8, -0.1]}
+					armR={armAt(
+						1,
+						f,
+						[
+							[0, PRESENT],
+							[rule, 'point'],
+						],
+						g,
+					)}
+					armL="hip"
+				/>
 			</Stand>
 		</Page>
 	);
@@ -343,7 +443,26 @@ export const C17: React.FC = () => {
 			<Cross x={X_(-60)} y={Y_(-60)} at={legs} />
 			<Cross x={X_(60)} y={Y_(-60)} at={legs + 4} />
 			<Stand k={k} b={b}>
-				<Choby x={HX} y={FEET} s={S} jaw={jaw} blink={blink} tilt={tilt} f={g} look={[0.8, -0.1]} armR={armAt(1, f, [[0, 'point'], [mind, PRESENT]], g)} armL="hip" />
+				<Choby
+					x={HX}
+					y={FEET}
+					s={S}
+					jaw={jaw}
+					blink={blink}
+					tilt={tilt}
+					f={g}
+					look={[0.8, -0.1]}
+					armR={armAt(
+						1,
+						f,
+						[
+							[0, 'point'],
+							[mind, PRESENT],
+						],
+						g,
+					)}
+					armL="hip"
+				/>
 			</Stand>
 		</Page>
 	);
@@ -392,7 +511,26 @@ export const C27: React.FC = () => {
 				}
 			>
 				<Stand k={k} b={b}>
-					<Choby x={HX} y={FEET} s={S} jaw={jaw} blink={blink} tilt={tilt} f={g} look={[0.8, -0.1]} armR={armAt(1, f, [[0, 'point'], [eats, PRESENT]], g)} armL="hip" />
+					<Choby
+						x={HX}
+						y={FEET}
+						s={S}
+						jaw={jaw}
+						blink={blink}
+						tilt={tilt}
+						f={g}
+						look={[0.8, -0.1]}
+						armR={armAt(
+							1,
+							f,
+							[
+								[0, 'point'],
+								[eats, PRESENT],
+							],
+							g,
+						)}
+						armL="hip"
+					/>
 				</Stand>
 			</Page>
 		);
@@ -413,7 +551,17 @@ export const C27: React.FC = () => {
 		>
 			<rect x={880} y={WY} width={1000} height={FEET - WY + 20} rx={30} fill="#3d8bb8" opacity={0.25} />
 			<g transform={`translate(0,${Math.sin(g / 16) * 5}) rotate(-90 1700 ${WY + 10})`}>
-				<You x={1700} y={WY + 10} s={s} f={g} outfit="none" face={{eyes: 'narrow', mouth: 'smile', brows: 'neutral', look: [0, 0]}} armL={arm([-170, -420], [-270, -460])} armR={arm([170, -420], [270, -460])} inner={<Lungs glow={f >= lungs ? 0.6 + 0.4 * Math.sin(g / 6) : 0} />} />
+				<You
+					x={1700}
+					y={WY + 10}
+					s={s}
+					f={g}
+					outfit="none"
+					face={{eyes: 'narrow', mouth: 'smile', brows: 'neutral', look: [0, 0]}}
+					armL={arm([-170, -420], [-270, -460])}
+					armR={arm([170, -420], [270, -460])}
+					inner={<Lungs glow={f >= lungs ? 0.6 + 0.4 * Math.sin(g / 6) : 0} />}
+				/>
 			</g>
 			<rect x={880} y={WY + 12} width={1000} height={FEET - WY + 8} rx={0} fill="#3d8bb8" opacity={0.35} />
 			<path d={`M 880,${WY + 12} ${Array.from({length: 26}, (_, i) => `L ${880 + i * 40},${WY + 12 + Math.sin(i + g / 8) * 4}`).join(' ')}`} stroke="#fff" strokeWidth={5} fill="none" />
@@ -457,7 +605,26 @@ export const C30: React.FC = () => {
 				</g>
 			)}
 			<Stand k={k} b={b}>
-				<Choby x={HX} y={FEET} s={S} jaw={jaw} blink={blink} tilt={tilt} f={g} look={[0.8, -0.1]} armR={armAt(1, f, [[0, 'point'], [rule, PRESENT]], g)} armL="hip" />
+				<Choby
+					x={HX}
+					y={FEET}
+					s={S}
+					jaw={jaw}
+					blink={blink}
+					tilt={tilt}
+					f={g}
+					look={[0.8, -0.1]}
+					armR={armAt(
+						1,
+						f,
+						[
+							[0, 'point'],
+							[rule, PRESENT],
+						],
+						g,
+					)}
+					armL="hip"
+				/>
 			</Stand>
 		</Page>
 	);
@@ -527,7 +694,26 @@ export const C41: React.FC = () => {
 				</g>
 			)}
 			<Stand k={k} b={b}>
-				<Choby x={HX} y={FEET} s={S} jaw={jaw} blink={blink} tilt={tilt} f={g} look={[0.8, -0.1]} armR={armAt(1, f, [[0, PRESENT], [four, 'point']], g)} armL="hip" />
+				<Choby
+					x={HX}
+					y={FEET}
+					s={S}
+					jaw={jaw}
+					blink={blink}
+					tilt={tilt}
+					f={g}
+					look={[0.8, -0.1]}
+					armR={armAt(
+						1,
+						f,
+						[
+							[0, PRESENT],
+							[four, 'point'],
+						],
+						g,
+					)}
+					armL="hip"
+				/>
 			</Stand>
 		</Page>
 	);
@@ -566,7 +752,26 @@ export const C42: React.FC = () => {
 			}
 		>
 			<Stand k={1} b={b}>
-				<Choby x={HX} y={FEET} s={S} jaw={jaw} blink={blink} tilt={tilt} f={g} look={[0.8, -0.1]} armR={armAt(1, f, [[0, PRESENT], [surf, 'point']], g)} armL="hip" />
+				<Choby
+					x={HX}
+					y={FEET}
+					s={S}
+					jaw={jaw}
+					blink={blink}
+					tilt={tilt}
+					f={g}
+					look={[0.8, -0.1]}
+					armR={armAt(
+						1,
+						f,
+						[
+							[0, PRESENT],
+							[surf, 'point'],
+						],
+						g,
+					)}
+					armL="hip"
+				/>
 			</Stand>
 		</Page>
 	);
@@ -673,7 +878,26 @@ export const C49: React.FC = () => {
 			<Mark ok x={1590} y={410} at={eyes + 6} f={f} />
 			<Goga g={g} x={G.x} walk={G.walk} face={{eyes: 'open', mouth: 'flat', brows: 'neutral', look: [-0.6, 0]}} outer={badge} />
 			<Stand k={k} b={b}>
-				<Choby x={HX} y={FEET} s={S} jaw={jaw} blink={blink} tilt={tilt} f={g} look={[0.8, -0.1]} armR={armAt(1, f, [[0, 'point'], [toys, PRESENT]], g)} armL="hip" />
+				<Choby
+					x={HX}
+					y={FEET}
+					s={S}
+					jaw={jaw}
+					blink={blink}
+					tilt={tilt}
+					f={g}
+					look={[0.8, -0.1]}
+					armR={armAt(
+						1,
+						f,
+						[
+							[0, 'point'],
+							[toys, PRESENT],
+						],
+						g,
+					)}
+					armL="hip"
+				/>
 			</Stand>
 		</Page>
 	);
@@ -700,7 +924,26 @@ export const C56: React.FC = () => {
 		>
 			<Patient g={g} />
 			<Stand k={k} b={b}>
-				<Choby x={HX} y={FEET} s={S} jaw={jaw} blink={blink} tilt={tilt} f={g} look={[0.8, 0.2]} armR={armAt(1, f, [[0, PRESENT], [what, SHRUG]], g)} armL={f >= what ? mirror(SHRUG) : 'hip'} />
+				<Choby
+					x={HX}
+					y={FEET}
+					s={S}
+					jaw={jaw}
+					blink={blink}
+					tilt={tilt}
+					f={g}
+					look={[0.8, 0.2]}
+					armR={armAt(
+						1,
+						f,
+						[
+							[0, PRESENT],
+							[what, SHRUG],
+						],
+						g,
+					)}
+					armL={f >= what ? mirror(SHRUG) : 'hip'}
+				/>
 			</Stand>
 		</Page>
 	);
@@ -709,7 +952,23 @@ export const C56: React.FC = () => {
 // a numbered step of the first aid (left edge at x)
 const Step: React.FC<{f: number; at: number; i: number; y: number; text: string}> = ({f, at, i, y, text}) =>
 	f < at ? null : (
-		<div style={{position: 'absolute', left: 840, top: y, transform: `translate(0,-50%) scale(${pop(f, at, 11)})`, transformOrigin: 'left center', display: 'flex', alignItems: 'center', gap: 20, fontFamily: HEAVY, fontWeight: 900, fontSize: 40, color: INK, whiteSpace: 'nowrap'}}>
+		<div
+			style={{
+				position: 'absolute',
+				left: 840,
+				top: y,
+				transform: `translate(0,-50%) scale(${pop(f, at, 11)})`,
+				transformOrigin: 'left center',
+				display: 'flex',
+				alignItems: 'center',
+				gap: 20,
+				fontFamily: HEAVY,
+				fontWeight: 900,
+				fontSize: 40,
+				color: INK,
+				whiteSpace: 'nowrap',
+			}}
+		>
 			<div style={{width: 62, height: 62, borderRadius: 31, background: BLUE, color: '#fff', textAlign: 'center', lineHeight: '64px', fontSize: 38}}>{i}</div>
 			{text}
 		</div>
@@ -733,13 +992,27 @@ export const C57: React.FC = () => {
 					<Step f={f} at={back} i={2} y={260} text="НА СПИНУ, НА ТВЁРДОЕ" />
 					<Step f={f} at={head} i={3} y={350} text="ГОЛОВУ НАЗАД, ПОДБОРОДОК ВВЕРХ" />
 					<Step f={f} at={five} i={4} y={440} text="5 ВДОХОВ РОТ В РОТ" />
-					{puffs > 0 && <div style={html(1140, 560, 1, {fontSize: 44, color: BLUE})}>{'●'.repeat(puffs)}{'○'.repeat(5 - puffs)}</div>}
+					{puffs > 0 && (
+						<div style={html(1140, 560, 1, {fontSize: 44, color: BLUE})}>
+							{'●'.repeat(puffs)}
+							{'○'.repeat(5 - puffs)}
+						</div>
+					)}
 				</>
 			}
 		>
 			<Patient g={g} />
 			{/* the head goes back: a curved arrow at his head */}
-			{f >= head && <path d={`M ${MOUTH[0] - 120},${MOUTH[1] - 70} A 90,90 0 0 0 ${MOUTH[0] - 180},${MOUTH[1] + 40}`} stroke={RED} strokeWidth={9} fill="none" strokeLinecap="round" opacity={interpolate(f, [head, head + 8], [0, 1], clamp)} />}
+			{f >= head && (
+				<path
+					d={`M ${MOUTH[0] - 120},${MOUTH[1] - 70} A 90,90 0 0 0 ${MOUTH[0] - 180},${MOUTH[1] + 40}`}
+					stroke={RED}
+					strokeWidth={9}
+					fill="none"
+					strokeLinecap="round"
+					opacity={interpolate(f, [head, head + 8], [0, 1], clamp)}
+				/>
+			)}
 			{/* the breaths: puffs of air into the mouth */}
 			{f >= five &&
 				[0, 1, 2].map((i) => {
@@ -747,7 +1020,27 @@ export const C57: React.FC = () => {
 					return <circle key={i} cx={MOUTH[0] - 10 + t * 10} cy={MOUTH[1] - 110 + t * 80} r={14 * (1 - t * 0.5)} fill="#9fd8ff" opacity={0.8 * (1 - t)} />;
 				})}
 			<Stand k={1} b={b}>
-				<Choby x={HX} y={FEET} s={S} jaw={jaw} blink={blink} tilt={tilt} f={g} look={[0.8, -0.1]} armR={armAt(1, f, [[0, 'point'], [call, TEN], [back, PRESENT]], g)} armL="hip" />
+				<Choby
+					x={HX}
+					y={FEET}
+					s={S}
+					jaw={jaw}
+					blink={blink}
+					tilt={tilt}
+					f={g}
+					look={[0.8, -0.1]}
+					armR={armAt(
+						1,
+						f,
+						[
+							[0, 'point'],
+							[call, TEN],
+							[back, PRESENT],
+						],
+						g,
+					)}
+					armL="hip"
+				/>
 			</Stand>
 		</Page>
 	);
@@ -789,7 +1082,26 @@ export const C58: React.FC = () => {
 				</g>
 			)}
 			<Stand k={1} b={b}>
-				<Choby x={HX} y={FEET} s={S} jaw={jaw} blink={blink} tilt={tilt} f={g} look={[0.8, 0.1]} armR={armAt(1, f, [[0, PRESENT], [two, TEN]], g)} armL="hip" />
+				<Choby
+					x={HX}
+					y={FEET}
+					s={S}
+					jaw={jaw}
+					blink={blink}
+					tilt={tilt}
+					f={g}
+					look={[0.8, 0.1]}
+					armR={armAt(
+						1,
+						f,
+						[
+							[0, PRESENT],
+							[two, TEN],
+						],
+						g,
+					)}
+					armL="hip"
+				/>
 			</Stand>
 		</Page>
 	);
@@ -831,7 +1143,26 @@ export const C59: React.FC = () => {
 			)}
 			<Patient g={g} />
 			<Stand k={1} b={b}>
-				<Choby x={HX} y={FEET} s={S} jaw={jaw} blink={blink} tilt={tilt} f={g} look={[0.8, -0.1]} armR={armAt(1, f, [[0, 'point'], [pour, PRESENT]], g)} armL="hip" />
+				<Choby
+					x={HX}
+					y={FEET}
+					s={S}
+					jaw={jaw}
+					blink={blink}
+					tilt={tilt}
+					f={g}
+					look={[0.8, -0.1]}
+					armR={armAt(
+						1,
+						f,
+						[
+							[0, 'point'],
+							[pour, PRESENT],
+						],
+						g,
+					)}
+					armL="hip"
+				/>
 			</Stand>
 		</Page>
 	);
@@ -852,14 +1183,37 @@ export const C60: React.FC = () => {
 			html={
 				<>
 					{f >= fine && <div style={html(1240, 330, pop(f, fine, 11), {fontSize: 40, color: '#6a7280'})}>ВРОДЕ ПРИШЁЛ В СЕБЯ…</div>}
-					{f >= doc && <div style={html(1240, 170, pop(f, doc, 12), {background: GREEN, color: '#fff', border: '8px solid #fff', outline: `6px solid ${GREEN}`, borderRadius: 24, padding: '12px 36px', fontSize: 58})}>ВСЁ РАВНО К ВРАЧУ</div>}
+					{f >= doc && (
+						<div style={html(1240, 170, pop(f, doc, 12), {background: GREEN, color: '#fff', border: '8px solid #fff', outline: `6px solid ${GREEN}`, borderRadius: 24, padding: '12px 36px', fontSize: 58})}>
+							ВСЁ РАВНО К ВРАЧУ
+						</div>
+					)}
 					{f >= hours && <div style={html(1110, 470, pop(f, hours, 11), {...pill(RED), fontSize: 32})}>КАШЕЛЬ, ОДЫШКА — ЧЕРЕЗ ЧАСЫ</div>}
 				</>
 			}
 		>
 			<Patient g={g} up={up} jaw={up > 0.5 ? 0.15 : 0.05} look={up > 0.5 ? [-0.7, 0] : [0, -1]} />
 			<Stand k={1} b={b}>
-				<Choby x={HX} y={FEET} s={S} jaw={jaw} blink={blink} tilt={tilt} f={g} look={[0.8, -0.1]} armR={armAt(1, f, [[0, PRESENT], [doc, 'point']], g)} armL="hip" />
+				<Choby
+					x={HX}
+					y={FEET}
+					s={S}
+					jaw={jaw}
+					blink={blink}
+					tilt={tilt}
+					f={g}
+					look={[0.8, -0.1]}
+					armR={armAt(
+						1,
+						f,
+						[
+							[0, PRESENT],
+							[doc, 'point'],
+						],
+						g,
+					)}
+					armL="hip"
+				/>
 			</Stand>
 		</Page>
 	);
@@ -878,7 +1232,26 @@ export const C61: React.FC = () => {
 			</g>
 			<Goga g={g} x={G.x} walk={G.walk} face={{eyes: 'open', brows: 'neutral', mouth: 'flat', look: [-0.6, 0]}} />
 			<Stand k={1} b={b}>
-				<Choby x={HX} y={FEET} s={S} jaw={jaw} blink={blink} tilt={tilt} f={g} look={[0.8, 0]} armR={armAt(1, f, [[0, 'wave'], [12, 'point']], g)} armL="hip" />
+				<Choby
+					x={HX}
+					y={FEET}
+					s={S}
+					jaw={jaw}
+					blink={blink}
+					tilt={tilt}
+					f={g}
+					look={[0.8, 0]}
+					armR={armAt(
+						1,
+						f,
+						[
+							[0, 'wave'],
+							[12, 'point'],
+						],
+						g,
+					)}
+					armL="hip"
+				/>
 			</Stand>
 		</Page>
 	);
@@ -913,7 +1286,27 @@ export const C62: React.FC = () => {
 		>
 			<Goga g={g} face={{eyes: 'open', brows: 'neutral', mouth: 'flat', look: [-0.7, -0.1]}} />
 			<Stand k={1} b={b}>
-				<Choby x={sx.x} walk={sx.walk} y={FEET} s={S} jaw={jaw} blink={blink} tilt={tilt} f={g} look={[0.8, -0.1]} armR={armAt(1, f, [[0, 'point'], [L[0], PRESENT]], g)} armL="hip" />
+				<Choby
+					x={sx.x}
+					walk={sx.walk}
+					y={FEET}
+					s={S}
+					jaw={jaw}
+					blink={blink}
+					tilt={tilt}
+					f={g}
+					look={[0.8, -0.1]}
+					armR={armAt(
+						1,
+						f,
+						[
+							[0, 'point'],
+							[L[0], PRESENT],
+						],
+						g,
+					)}
+					armL="hip"
+				/>
 			</Stand>
 		</Page>
 	);
@@ -932,7 +1325,13 @@ export const C65: React.FC = () => {
 			html={
 				<>
 					{f >= 4 && <div style={html(1180, 260, pop(f, 4, 11), {fontSize: 130})}>⭐</div>}
-					{f >= 10 && <div style={html(1180, 430, pop(f, 10, 11), {fontSize: 46, color: INK, textAlign: 'center', lineHeight: 1.15})}>УМЕЕШЬ ЛЕЖАТЬ НА ВОДЕ,<br />КАК ЗВЕЗДА?</div>}
+					{f >= 10 && (
+						<div style={html(1180, 430, pop(f, 10, 11), {fontSize: 46, color: INK, textAlign: 'center', lineHeight: 1.15})}>
+							УМЕЕШЬ ЛЕЖАТЬ НА ВОДЕ,
+							<br />
+							КАК ЗВЕЗДА?
+						</div>
+					)}
 					{f >= write && <div style={html(1180, 590, pop(f, write, 11), {...pill(INK), fontSize: 44})}>ПИШИ В КОММЕНТАРИЯХ 👇</div>}
 				</>
 			}
@@ -952,7 +1351,17 @@ export const C66: React.FC = () => {
 	const press = w(n, 'подпишись') - 6;
 	const tgk = w(n, 'тгк') - 8;
 	const link = w(n, 'ссылка') - 4;
-	const armR = armAt(1, f, [[0, 'wave'], [press, PRESENT], [tgk, 'point'], [link + 14, 'wave']], g);
+	const armR = armAt(
+		1,
+		f,
+		[
+			[0, 'wave'],
+			[press, PRESENT],
+			[tgk, 'point'],
+			[link + 14, 'wave'],
+		],
+		g,
+	);
 	const click = press + 22;
 	const done = f >= click + 2;
 	const cur = interpolate(f, [press + 6, press + 20], [0, 1], {...clamp, easing: Easing.out(Easing.cubic)});
@@ -969,7 +1378,16 @@ export const C66: React.FC = () => {
 				<>
 					{f >= 6 && <div style={html(XC, 240, pop(f, 6, 12), {fontSize: 140, color: INK, textShadow: `9px 9px 0 ${YEL}`})}>CHOBI</div>}
 					{f >= press && (
-						<div style={html(XC, 450, pop(f, press, 12) * pressK, {background: done ? '#e4e4ea' : RED, color: done ? INK : '#fff', fontSize: 58, padding: '20px 50px 24px', borderRadius: 60, boxShadow: done ? 'none' : '0 8px 0 #8f1416'})}>
+						<div
+							style={html(XC, 450, pop(f, press, 12) * pressK, {
+								background: done ? '#e4e4ea' : RED,
+								color: done ? INK : '#fff',
+								fontSize: 58,
+								padding: '20px 50px 24px',
+								borderRadius: 60,
+								boxShadow: done ? 'none' : '0 8px 0 #8f1416',
+							})}
+						>
 							{done ? 'ВЫ ПОДПИСАНЫ ✓' : 'ПОДПИСАТЬСЯ'}
 						</div>
 					)}
@@ -983,7 +1401,19 @@ export const C66: React.FC = () => {
 				</>
 			}
 		>
-			<Goga g={g} face={{eyes: 'open', mouth: 'smile', brows: 'raised', look: [-0.5, -0.1]}} armR={armAt(1, f, [[0, 'down'], [link, 'wave']], g)} />
+			<Goga
+				g={g}
+				face={{eyes: 'open', mouth: 'smile', brows: 'raised', look: [-0.5, -0.1]}}
+				armR={armAt(
+					1,
+					f,
+					[
+						[0, 'down'],
+						[link, 'wave'],
+					],
+					g,
+				)}
+			/>
 			<Stand k={1} b={b}>
 				<Choby x={sx.x} walk={sx.walk} y={FEET} s={S} jaw={jaw} blink={blink} tilt={tilt} f={g} look={f >= press && f < tgk ? [0.8, -0.1] : [0.1, 0.1]} armR={armR} armL="hip" />
 			</Stand>

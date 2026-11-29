@@ -29,7 +29,9 @@ const beat = (f: number, per: number) => {
 	return 0;
 };
 // Гога under the water: only the shorts, no cap (it floats away in shot 33)
-const UGoga: React.FC<{f: number; x: number; y: number; s: number; tilt?: number; face?: YF; armL?: AS; armR?: AS; heart?: number; inner?: React.ReactNode; outer?: React.ReactNode; brain?: number; cap?: boolean}> = (p) => (
+const UGoga: React.FC<{f: number; x: number; y: number; s: number; tilt?: number; face?: YF; armL?: AS; armR?: AS; heart?: number; inner?: React.ReactNode; outer?: React.ReactNode; brain?: number; cap?: boolean}> = (
+	p,
+) => (
 	<You
 		x={p.x}
 		y={p.y}
@@ -90,7 +92,22 @@ export const UnderHud: React.FC<{f: number; keys: [number, number][]; show: [num
 	const o2 = 1 - 0.62 * q;
 	const co2 = 0.12 + 0.8 * q;
 	return (
-		<div style={{position: 'absolute', top: 24, right: 24, width: 300, opacity: o, background: 'rgba(10,12,20,0.86)', border: '3px solid rgba(255,255,255,0.14)', borderRadius: 18, padding: '10px 18px 14px', color: '#fff', fontFamily: HEAVY, fontWeight: 900}}>
+		<div
+			style={{
+				position: 'absolute',
+				top: 24,
+				right: 24,
+				width: 300,
+				opacity: o,
+				background: 'rgba(10,12,20,0.86)',
+				border: '3px solid rgba(255,255,255,0.14)',
+				borderRadius: 18,
+				padding: '10px 18px 14px',
+				color: '#fff',
+				fontFamily: HEAVY,
+				fontWeight: 900,
+			}}
+		>
 			<div style={{fontSize: 18, letterSpacing: 2, opacity: 0.75}}>ПОД ВОДОЙ</div>
 			<div style={{fontSize: 62, lineHeight: 1.05}}>
 				{Math.floor(sec / 60)}:{String(Math.floor(sec % 60)).padStart(2, '0')}
@@ -145,7 +162,20 @@ export const S32: React.FC = () => {
 						<Bubbles f={f} x={960} y={800} n={6} rise={500} />
 						<UnderTint k={0.2} />
 					</Stage16>
-					<div style={{position: 'absolute', left: 0, right: 0, top: 230, textAlign: 'center', fontFamily: HEAVY, fontWeight: 900, color: '#fff', transform: `scale(${0.8 + 0.2 * pop(f, how, 12)})`, textShadow: '0 8px 0 rgba(0,0,0,0.35)'}}>
+					<div
+						style={{
+							position: 'absolute',
+							left: 0,
+							right: 0,
+							top: 230,
+							textAlign: 'center',
+							fontFamily: HEAVY,
+							fontWeight: 900,
+							color: '#fff',
+							transform: `scale(${0.8 + 0.2 * pop(f, how, 12)})`,
+							textShadow: '0 8px 0 rgba(0,0,0,0.35)',
+						}}
+					>
 						<div style={{fontSize: 70, opacity: 0.9}}>КАКОВО ЭТО —</div>
 						<div style={{fontSize: 150, lineHeight: 1, color: '#9fe3ff'}}>ТОНУТЬ</div>
 					</div>
@@ -217,7 +247,24 @@ export const S33: React.FC = () => {
 			{/* the beach is still there above the surface — and then it is gone */}
 			{noiseO > 0 &&
 				noises.map(([t, nx, ny], i) => (
-					<div key={i} style={{position: 'absolute', left: nx, top: ny, transform: `translate(-50%,-50%) rotate(${(i % 2 ? 1 : -1) * 5}deg) scale(${pop(f, 4 + i * 5, 10)})`, fontFamily: HEAVY, fontWeight: 900, fontSize: 46, color: '#16161c', background: '#fff', borderRadius: 20, padding: '4px 18px', opacity: noiseO * 0.9, filter: `blur(${blur}px)`}}>
+					<div
+						key={i}
+						style={{
+							position: 'absolute',
+							left: nx,
+							top: ny,
+							transform: `translate(-50%,-50%) rotate(${(i % 2 ? 1 : -1) * 5}deg) scale(${pop(f, 4 + i * 5, 10)})`,
+							fontFamily: HEAVY,
+							fontWeight: 900,
+							fontSize: 46,
+							color: '#16161c',
+							background: '#fff',
+							borderRadius: 20,
+							padding: '4px 18px',
+							opacity: noiseO * 0.9,
+							filter: `blur(${blur}px)`,
+						}}
+					>
 						{t}
 					</div>
 				))}
@@ -324,7 +371,19 @@ export const S35: React.FC = () => {
 			<Chip f={f} at={burn} x={1500} y={700} text="ЖЖЁТ В ГРУДИ" color={ORANGE} size={50} />
 			<Chip f={f} at={lump} x={1500} y={520} text="КОМ В ГОРЛЕ" color={RED} size={50} />
 			{f >= breathe && (
-				<div style={{position: 'absolute', left: 960 + Math.sin(f * 1.7) * 10, top: 120, transform: `translate(-50%,-50%) scale(${pop(f, breathe, 8) * (1 + 0.05 * Math.sin(f / 2))})`, fontFamily: HEAVY, fontWeight: 900, fontSize: 150, color: RED, textShadow: '0 8px 0 #fff, 0 14px 24px rgba(0,0,0,0.4)'}}>
+				<div
+					style={{
+						position: 'absolute',
+						left: 960 + Math.sin(f * 1.7) * 10,
+						top: 120,
+						transform: `translate(-50%,-50%) scale(${pop(f, breathe, 8) * (1 + 0.05 * Math.sin(f / 2))})`,
+						fontFamily: HEAVY,
+						fontWeight: 900,
+						fontSize: 150,
+						color: RED,
+						textShadow: '0 8px 0 #fff, 0 14px 24px rgba(0,0,0,0.4)',
+					}}
+				>
 					ДЫШИ!
 				</div>
 			)}
@@ -387,7 +446,19 @@ export const S36: React.FC = () => {
 			</Stage16>
 			<Chip f={f} at={dia} x={1500} y={770} text="ДИАФРАГМА" color="#d8475f" size={50} />
 			{f >= jerk && J > 0.2 && (
-				<div style={{position: 'absolute', left: k % 2 ? 1300 : 620, top: 560 + (k % 3) * 40, transform: `translate(-50%,-50%) scale(${0.6 + J * 0.5}) rotate(${k % 2 ? 8 : -8}deg)`, fontFamily: HEAVY, fontWeight: 900, fontSize: 80, color: '#fff', textShadow: '0 6px 0 rgba(0,0,0,0.35)'}}>
+				<div
+					style={{
+						position: 'absolute',
+						left: k % 2 ? 1300 : 620,
+						top: 560 + (k % 3) * 40,
+						transform: `translate(-50%,-50%) scale(${0.6 + J * 0.5}) rotate(${k % 2 ? 8 : -8}deg)`,
+						fontFamily: HEAVY,
+						fontWeight: 900,
+						fontSize: 80,
+						color: '#fff',
+						textShadow: '0 6px 0 rgba(0,0,0,0.35)',
+					}}
+				>
 					ИК!
 				</div>
 			)}
@@ -529,7 +600,22 @@ export const S38: React.FC = () => {
 			</Stage16>
 			<Chip f={f} at={rush} x={1400} y={620} text="ВОДА В ГОРЛЕ" color={BLUE} size={50} />
 			{f >= tell && f < spasm + 4 && (
-				<div style={{position: 'absolute', left: 1340, top: 360, width: 560, transform: `translate(-50%,-50%) scale(${pop(f, tell, 12) * interpolate(f, [spasm - 6, spasm + 4], [1, 0], clamp)})`, background: '#fff', borderRadius: 26, padding: '22px 30px', fontFamily: HEAVY, fontWeight: 900, color: INK, boxShadow: '0 12px 30px rgba(0,0,0,0.35)'}}>
+				<div
+					style={{
+						position: 'absolute',
+						left: 1340,
+						top: 360,
+						width: 560,
+						transform: `translate(-50%,-50%) scale(${pop(f, tell, 12) * interpolate(f, [spasm - 6, spasm + 4], [1, 0], clamp)})`,
+						background: '#fff',
+						borderRadius: 26,
+						padding: '22px 30px',
+						fontFamily: HEAVY,
+						fontWeight: 900,
+						color: INK,
+						boxShadow: '0 12px 30px rgba(0,0,0,0.35)',
+					}}
+				>
 					<div style={{fontSize: 44, lineHeight: 1.15}}>«Будто грудь рвут изнутри и жгут огнём»</div>
 					<div style={{fontSize: 26, color: '#6a7280', marginTop: 10}}>— те, кого успели спасти</div>
 				</div>
@@ -578,7 +664,20 @@ export const S39: React.FC = () => {
 			<AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 50%, rgba(232,65,63,0) 45%, rgba(232,65,63,0.55) 100%)', opacity: (1 - c) * (0.6 + 0.4 * Math.sin(f / 3))}} />
 			<AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 30%, rgba(255,214,150,0.55) 0%, rgba(255,170,90,0.25) 60%, rgba(255,170,90,0) 100%)', opacity: warm}} />
 			{f < pain + 6 && (
-				<div style={{position: 'absolute', left: 960 + Math.sin(f * 1.9) * 12, top: 150, transform: `translate(-50%,-50%) scale(${pop(f, 4, 9)})`, fontFamily: HEAVY, fontWeight: 900, fontSize: 120, color: RED, textShadow: '0 8px 0 #fff', opacity: interpolate(f, [pain - 4, pain + 6], [1, 0], clamp)}}>
+				<div
+					style={{
+						position: 'absolute',
+						left: 960 + Math.sin(f * 1.9) * 12,
+						top: 150,
+						transform: `translate(-50%,-50%) scale(${pop(f, 4, 9)})`,
+						fontFamily: HEAVY,
+						fontWeight: 900,
+						fontSize: 120,
+						color: RED,
+						textShadow: '0 8px 0 #fff',
+						opacity: interpolate(f, [pain - 4, pain + 6], [1, 0], clamp),
+					}}
+				>
 					ПАНИКА
 				</div>
 			)}
@@ -605,7 +704,18 @@ export const S40: React.FC = () => {
 		<AbsoluteFill>
 			<Stage16 bg="#0e3f66">
 				<Underwater id="u40" f={f} tone="sea" depth={0.3} surface={null} />
-				<UGoga f={f} x={960} y={1030 + Math.sin(f / 22) * 6} s={0.9} tilt={-6} face={{eyes: 'narrow', mouth: 'flat', brows: 'neutral', look: [0, -0.2]}} armL={FLOAT_L} armR={FLOAT_R} brain={brain} heart={beat(f, 34) * 0.7} />
+				<UGoga
+					f={f}
+					x={960}
+					y={1030 + Math.sin(f / 22) * 6}
+					s={0.9}
+					tilt={-6}
+					face={{eyes: 'narrow', mouth: 'flat', brows: 'neutral', look: [0, -0.2]}}
+					armL={FLOAT_L}
+					armR={FLOAT_R}
+					brain={brain}
+					heart={beat(f, 34) * 0.7}
+				/>
 				<Bubbles f={f} x={960} y={540} n={2} rise={500} />
 				<UnderTint k={0.15} />
 			</Stage16>

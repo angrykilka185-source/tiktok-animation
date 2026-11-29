@@ -2064,3 +2064,87 @@ const beastVoice = (dur, f0s, rough, formants) => {
 	}
 	write('chew', room(lowpass(x, 4000), 0.2, 0.7), 0.6);
 }
+
+// ===================================================== «Каково это — утонуть» =====
+// a beach on a summer day: small waves washing onto the sand (three every 8 s) over a low rumble; loops at 8 s
+{
+	const dur = 9;
+	const x = buf(dur);
+	const wash = bandpass(noiseBuf(x.length), 500, 5000);
+	const lo = lowpass(noiseBuf(x.length), 400);
+	for (let i = 0; i < x.length; i++) {
+		const t = i / SR;
+		const ph = (t % (8 / 3)) / (8 / 3);
+		const wv = ph < 0.25 ? (ph / 0.25) ** 2 : Math.exp(-(ph - 0.25) / 0.18);
+		x[i] = wash[i] * wv * 0.6 + lo[i] * 1.6;
+	}
+	writeLoop('beach', loopify(room(lowpass(x, 5000), 0.2, 1.2), 1), 0.5);
+}
+// seagulls: three cries, «kee-ow»
+{
+	const dur = 2.6;
+	const x = buf(dur);
+	for (const [at, f0, len] of [
+		[0.05, 1700, 0.42],
+		[0.55, 1850, 0.3],
+		[1.5, 1600, 0.5],
+	]) {
+		const n = Math.ceil(len * SR);
+		const b = new Float32Array(n);
+		let ph = 0;
+		for (let i = 0; i < n; i++) {
+			const c = i / n;
+			const fr = f0 * (c < 0.25 ? 0.8 + 0.8 * c : 1 - 0.45 * (c - 0.25)) + 60 * Math.sin((2 * Math.PI * 38 * i) / SR);
+			ph += (2 * Math.PI * fr) / SR;
+			b[i] = (Math.sin(ph) + 0.5 * Math.sin(2 * ph) + 0.3 * Math.sin(3 * ph) + noise() * 0.25) * Math.sin(Math.PI * c) ** 0.6;
+		}
+		add(x, b, at, 1);
+	}
+	write('gulls', room(bandpass(x, 600, 6000), 0.35, 1.8), 0.45);
+}
+// rain: a hiss of drops and single ticks; loops at 4 s
+{
+	const dur = 5;
+	const x = buf(dur);
+	const h = highpass(noiseBuf(x.length), 2500);
+	for (let i = 0; i < x.length; i++) x[i] = h[i] * 0.35;
+	for (let k = 0; k < 900; k++) add(x, click(0.006, 2000 + rnd() * 5000, 2), rnd() * (dur - 0.02), 0.1 + rnd() * 0.25);
+	writeLoop('rain', loopify(room(lowpass(x, 9000), 0.15, 0.8), 1), 0.4);
+}
+// under the water: a dull hum, the pressure in the ears, far-off bubbles; loops at 6 s
+{
+	const dur = 7;
+	const x = buf(dur);
+	const lo = lowpass(lowpass(noiseBuf(x.length), 220), 220);
+	for (let i = 0; i < x.length; i++) {
+		const t = i / SR;
+		x[i] = lo[i] * 4 * (0.75 + 0.25 * Math.sin((2 * Math.PI * t) / 3)) + Math.sin(2 * Math.PI * 55 * t) * 0.05 * (0.6 + 0.4 * Math.sin((2 * Math.PI * t) / 2));
+	}
+	for (let k = 0; k < 14; k++) add(x, lowpass(chirp(160 + rnd() * 260, 0.08, 1.3, 0.025), 900), 0.2 + rnd() * (dur - 0.5), 0.2);
+	writeLoop('underwater', loopify(room(lowpass(x, 900), 0.35, 2), 1), 0.5);
+}
+// a big gulp of air escaping under the water: large low bubbles going up
+{
+	const dur = 1.4;
+	const x = buf(dur);
+	for (let k = 0; k < 14; k++) add(x, chirp(110 + rnd() * 220, 0.12, 1.6, 0.03), rnd() ** 1.4 * 1.1, 0.5 + rnd() * 0.4);
+	add(x, thump(70, 0.3, 0.08, 0.5), 0, 0.5);
+	write('blub', room(lowpass(x, 1800), 0.35, 1.5), 0.75);
+}
+// a cough: two short barks of air through the throat
+{
+	const dur = 1.0;
+	const x = buf(dur);
+	for (const at of [0.02, 0.38]) {
+		const n = Math.ceil(0.22 * SR);
+		const b = new Float32Array(n);
+		let ph = 0;
+		for (let i = 0; i < n; i++) {
+			const c = i / n;
+			ph += (2 * Math.PI * (140 - 40 * c)) / SR;
+			b[i] = (noise() * 0.8 + Math.sign(Math.sin(ph)) * 0.25) * (c < 0.05 ? c / 0.05 : Math.exp(-(c - 0.05) / 0.25));
+		}
+		add(x, bandpass(b, 250, 3000), at, 1);
+	}
+	write('cough', room(x, 0.15, 0.7), 0.7);
+}

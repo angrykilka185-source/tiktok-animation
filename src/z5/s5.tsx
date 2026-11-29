@@ -20,8 +20,32 @@ const ORANGE = '#f08a2a';
 const ss = (t: number) => (t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t));
 // Harrison Okene, the ship's cook: dark skin, a white cook's jacket and hat
 const HARRISON = {top: '#f3efe7', topDark: '#d9d4cb', pants: '#3a3d44', shoes: '#1f2226', hair: '#1d1410', skin: '#7a4a2c'};
-const Harrison: React.FC<{x: number; y: number; s: number; f: number; face?: React.ComponentProps<typeof Person>['face']; hat?: boolean; armL?: React.ComponentProps<typeof Person>['armL']; armR?: React.ComponentProps<typeof Person>['armR']; id: string}> = ({x, y, s, f, face, hat = true, armL, armR, id}) => (
-	<Person kind="dad" id={id} x={x} y={y} scale={s} breathe={f} colors={HARRISON} plain kneePatch={false} hat={hat ? {type: 'chef', color: '#ffffff'} : undefined} face={{blush: false, ...(face ?? {})}} armL={armL} armR={armR} />
+const Harrison: React.FC<{
+	x: number;
+	y: number;
+	s: number;
+	f: number;
+	face?: React.ComponentProps<typeof Person>['face'];
+	hat?: boolean;
+	armL?: React.ComponentProps<typeof Person>['armL'];
+	armR?: React.ComponentProps<typeof Person>['armR'];
+	id: string;
+}> = ({x, y, s, f, face, hat = true, armL, armR, id}) => (
+	<Person
+		kind="dad"
+		id={id}
+		x={x}
+		y={y}
+		scale={s}
+		breathe={f}
+		colors={HARRISON}
+		plain
+		kneePatch={false}
+		hat={hat ? {type: 'chef', color: '#ffffff'} : undefined}
+		face={{blush: false, ...(face ?? {})}}
+		armL={armL}
+		armR={armR}
+	/>
 );
 
 // ============================================================ 50. a story hard to believe: 26 May 2013, the Atlantic off Nigeria =====
@@ -33,14 +57,44 @@ export const S50: React.FC = () => {
 	if (f < map) {
 		return (
 			<AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 40%, #1d3a5c 0%, #0b1626 75%)'}}>
-				<div style={{position: 'absolute', left: 960, top: 330, transform: `translate(-50%,-50%) rotate(-4deg) scale(${pop(f, 4, 12)})`, border: `8px solid ${RED}`, color: RED, borderRadius: 16, padding: '6px 30px', fontFamily: HEAVY, fontWeight: 900, fontSize: 60, letterSpacing: 4}}>
+				<div
+					style={{
+						position: 'absolute',
+						left: 960,
+						top: 330,
+						transform: `translate(-50%,-50%) rotate(-4deg) scale(${pop(f, 4, 12)})`,
+						border: `8px solid ${RED}`,
+						color: RED,
+						borderRadius: 16,
+						padding: '6px 30px',
+						fontFamily: HEAVY,
+						fontWeight: 900,
+						fontSize: 60,
+						letterSpacing: 4,
+					}}
+				>
 					РЕАЛЬНЫЙ СЛУЧАЙ
 				</div>
 				<div style={{position: 'absolute', left: 0, right: 0, top: 440, textAlign: 'center', fontFamily: HEAVY, fontWeight: 900, fontSize: 70, color: '#fff', opacity: interpolate(f, [12, 24], [0, 1], clamp)}}>
 					ИСТОРИЯ, В КОТОРУЮ ТРУДНО ПОВЕРИТЬ
 				</div>
 				{f >= date && (
-					<div style={{position: 'absolute', left: 960, top: 690, transform: `translate(-50%,-50%) scale(${pop(f, date, 12)})`, background: '#fff', borderRadius: 24, overflow: 'hidden', width: 420, boxShadow: '0 16px 34px rgba(0,0,0,0.4)', fontFamily: HEAVY, fontWeight: 900, textAlign: 'center'}}>
+					<div
+						style={{
+							position: 'absolute',
+							left: 960,
+							top: 690,
+							transform: `translate(-50%,-50%) scale(${pop(f, date, 12)})`,
+							background: '#fff',
+							borderRadius: 24,
+							overflow: 'hidden',
+							width: 420,
+							boxShadow: '0 16px 34px rgba(0,0,0,0.4)',
+							fontFamily: HEAVY,
+							fontWeight: 900,
+							textAlign: 'center',
+						}}
+					>
 						<div style={{background: RED, color: '#fff', fontSize: 40, padding: '8px 0'}}>МАЙ 2013</div>
 						<div style={{fontSize: 150, color: INK, lineHeight: 1.1}}>26</div>
 					</div>
@@ -49,7 +103,8 @@ export const S50: React.FC = () => {
 		);
 	}
 	// the map: the coast of West Africa round the Gulf of Guinea; Nigeria; a pin off the Niger delta
-	const coast = 'M -40,-40 L 1960,-40 L 1960,1120 L 1560,1120 C 1540,980 1530,860 1500,760 C 1480,690 1450,640 1400,590 C 1360,560 1320,560 1280,575 C 1240,590 1200,610 1160,600 C 1120,585 1090,560 1040,545 C 920,515 780,500 640,490 C 480,478 330,450 200,420 C 120,402 40,392 -40,388 Z';
+	const coast =
+		'M -40,-40 L 1960,-40 L 1960,1120 L 1560,1120 C 1540,980 1530,860 1500,760 C 1480,690 1450,640 1400,590 C 1360,560 1320,560 1280,575 C 1240,590 1200,610 1160,600 C 1120,585 1090,560 1040,545 C 920,515 780,500 640,490 C 480,478 330,450 200,420 C 120,402 40,392 -40,388 Z';
 	const pin = interpolate(f, [map + 10, map + 24], [0, 1], clamp);
 	return (
 		<AbsoluteFill>
@@ -60,7 +115,12 @@ export const S50: React.FC = () => {
 				))}
 				<path d={coast} fill="#d9c08a" stroke="#f3e6c4" strokeWidth={8} />
 				{/* Nigeria */}
-				<path d="M 1010,540 C 1060,450 1080,330 1100,250 L 1380,230 C 1400,330 1420,450 1400,590 C 1360,560 1320,560 1280,575 C 1240,590 1200,610 1160,600 C 1120,585 1080,565 1010,540 Z" fill="#7fb069" stroke="#f3e6c4" strokeWidth={6} />
+				<path
+					d="M 1010,540 C 1060,450 1080,330 1100,250 L 1380,230 C 1400,330 1420,450 1400,590 C 1360,560 1320,560 1280,575 C 1240,590 1200,610 1160,600 C 1120,585 1080,565 1010,540 Z"
+					fill="#7fb069"
+					stroke="#f3e6c4"
+					strokeWidth={6}
+				/>
 				<text x={1240} y={420} textAnchor="middle" fontFamily={HEAVY} fontWeight={900} fontSize={52} fill="#fff">
 					НИГЕРИЯ
 				</text>
@@ -110,13 +170,31 @@ export const S51: React.FC = () => {
 			<Chip f={f} at={w(n, 'волнение') - 4} x={420} y={265} text="СИЛЬНЫЙ ШТОРМ" color={BLUE} size={42} />
 			<Chip f={f} at={roll + 10} x={1480} y={170} text="ПЕРЕВОРАЧИВАЕТСЯ" color={RED} size={46} />
 			{f >= cook && (
-				<div style={{position: 'absolute', left: 1480, top: 560, transform: `translate(-50%,-50%) scale(${pop(f, cook, 12)})`, background: '#fff', borderRadius: 26, padding: '14px 26px 18px', width: 460, boxShadow: '0 14px 30px rgba(0,0,0,0.4)', fontFamily: HEAVY, fontWeight: 900, color: INK, textAlign: 'center'}}>
+				<div
+					style={{
+						position: 'absolute',
+						left: 1480,
+						top: 560,
+						transform: `translate(-50%,-50%) scale(${pop(f, cook, 12)})`,
+						background: '#fff',
+						borderRadius: 26,
+						padding: '14px 26px 18px',
+						width: 460,
+						boxShadow: '0 14px 30px rgba(0,0,0,0.4)',
+						fontFamily: HEAVY,
+						fontWeight: 900,
+						color: INK,
+						textAlign: 'center',
+					}}
+				>
 					<svg width={240} height={230} viewBox="-120 -560 240 230">
 						<Harrison id="u51h" x={0} y={0} s={0.46} f={f} face={{eyes: f >= toilet ? 'wide' : 'open', mouth: f >= toilet ? 'o' : 'smile', brows: f >= toilet ? 'raised' : 'neutral'}} />
 					</svg>
 					<div style={{fontSize: 36}}>ХАРРИСОН ОКЕНЕ</div>
 					<div style={{fontSize: 26, color: '#6a7280'}}>КОРАБЕЛЬНЫЙ КОК</div>
-					{f >= toilet && <div style={{marginTop: 8, display: 'inline-block', background: RED, color: '#fff', borderRadius: 12, padding: '4px 16px', fontSize: 30, transform: `scale(${pop(f, toilet, 10)})`}}>🚽 В ТУАЛЕТЕ</div>}
+					{f >= toilet && (
+						<div style={{marginTop: 8, display: 'inline-block', background: RED, color: '#fff', borderRadius: 12, padding: '4px 16px', fontSize: 30, transform: `scale(${pop(f, toilet, 10)})`}}>🚽 В ТУАЛЕТЕ</div>
+					)}
 				</div>
 			)}
 		</AbsoluteFill>
@@ -168,7 +246,17 @@ export const S52: React.FC = () => {
 			<AbsoluteFill>
 				<Stage16 bg="#0a1a26">
 					<Room f={f} lv={lv}>
-						<Harrison id="u52h" x={900} y={RY1 - 30} s={0.5} f={f} hat={false} face={{eyes: 'wide', mouth: 'o', brows: 'raised', look: [0, -0.6]}} armL={{target: [-240, -1100], bend: 1}} armR={{target: [240, -1100], bend: -1}} />
+						<Harrison
+							id="u52h"
+							x={900}
+							y={RY1 - 30}
+							s={0.5}
+							f={f}
+							hat={false}
+							face={{eyes: 'wide', mouth: 'o', brows: 'raised', look: [0, -0.6]}}
+							armL={{target: [-240, -1100], bend: 1}}
+							armR={{target: [240, -1100], bend: -1}}
+						/>
 					</Room>
 					{f >= rush && f < rush + 70 && <Bubbles f={f} x={1300} y={RY1 - 20} n={12} rise={RY1 - lv} spread={300} s={1.2} />}
 					{f >= bubble && (
@@ -228,7 +316,17 @@ export const S53: React.FC = () => {
 			<Stage16 bg="#0a1a26">
 				<Room f={f} lv={POCKET} dark={interpolate(f, [dark - 6, dark + 10], [0, 0.55], clamp)}>
 					<g transform={`translate(${shiver},0)`}>
-						<Harrison id="u53h" x={900} y={RY1 + 20} s={0.5} f={f} hat={false} face={{eyes: 'open', mouth: f >= breathe && (f >> 4) % 2 ? 'o' : 'flat', brows: 'worried', look: [0, -0.3]}} armL={{target: [-200, -760], bend: 1}} armR={{target: [200, -760], bend: -1}} />
+						<Harrison
+							id="u53h"
+							x={900}
+							y={RY1 + 20}
+							s={0.5}
+							f={f}
+							hat={false}
+							face={{eyes: 'open', mouth: f >= breathe && (f >> 4) % 2 ? 'o' : 'flat', brows: 'worried', look: [0, -0.3]}}
+							armL={{target: [-200, -760], bend: 1}}
+							armR={{target: [200, -760], bend: -1}}
+						/>
 					</g>
 				</Room>
 				{/* a faint light: his breath in the cold air */}
@@ -239,7 +337,22 @@ export const S53: React.FC = () => {
 			<Chip f={f} at={chest} x={1660} y={POCKET - 40} text="ПО ГРУДЬ В ВОДЕ" color={BLUE} size={42} />
 			<Chip f={f} at={breathe} x={1610} y={POCKET - 150} text="ДЫШИТ ВОЗДУХОМ ПУЗЫРЯ" color="#c98a1a" size={36} />
 			{f >= hours && (
-				<div style={{position: 'absolute', left: 1500, top: 130, transform: `translate(-50%,-50%) scale(${pop(f, hours, 12)})`, background: 'rgba(10,12,20,0.88)', border: '3px solid rgba(255,255,255,0.2)', borderRadius: 18, padding: '8px 26px', fontFamily: HEAVY, fontWeight: 900, color: '#fff', textAlign: 'center'}}>
+				<div
+					style={{
+						position: 'absolute',
+						left: 1500,
+						top: 130,
+						transform: `translate(-50%,-50%) scale(${pop(f, hours, 12)})`,
+						background: 'rgba(10,12,20,0.88)',
+						border: '3px solid rgba(255,255,255,0.2)',
+						borderRadius: 18,
+						padding: '8px 26px',
+						fontFamily: HEAVY,
+						fontWeight: 900,
+						color: '#fff',
+						textAlign: 'center',
+					}}
+				>
 					<div style={{fontSize: 22, letterSpacing: 2, opacity: 0.75}}>ПОД ВОДОЙ</div>
 					<div style={{fontSize: 70, lineHeight: 1, color: h >= 60 ? YEL : '#fff'}}>{h} Ч</div>
 				</div>
@@ -383,9 +496,7 @@ export const S55: React.FC = () => {
 				<Chip f={f} at={4} x={880} y={160} text="ЭКИПАЖ — 12 ЧЕЛОВЕК" color={INK} size={52} />
 				<Chip f={f} at={only + 6} x={880} y={258} text="ВЫЖИЛ ТОЛЬКО ХАРРИСОН" color={ORANGE} size={46} />
 				{f >= only + 10 && (
-					<div style={{position: 'absolute', left: 1700, top: 590, transform: `translate(-50%,-50%) scale(${pop(f, only + 10, 12)})`, fontFamily: HEAVY, fontWeight: 900, fontSize: 90, color: '#fff'}}>
-						1 ИЗ 12
-					</div>
+					<div style={{position: 'absolute', left: 1700, top: 590, transform: `translate(-50%,-50%) scale(${pop(f, only + 10, 12)})`, fontFamily: HEAVY, fontWeight: 900, fontSize: 90, color: '#fff'}}>1 ИЗ 12</div>
 				)}
 			</AbsoluteFill>
 		);
@@ -493,7 +604,21 @@ export const S64: React.FC = () => {
 			<Chip f={f} at={forgive} x={1320} y={250} text="НО НЕ ПРОЩАЕТ ОШИБОК" color={RED} size={50} to={summer - 6} />
 			<Chip f={f} at={rules} x={1320} y={350} text="ЗНАЙ ЕЁ ПРАВИЛА" color={GREEN} size={50} to={summer - 6} />
 			{f >= summer && (
-				<div style={{position: 'absolute', left: 820, right: 40, top: 150, textAlign: 'center', fontFamily: HEAVY, fontWeight: 900, color: '#fff', transform: `scale(${0.85 + 0.15 * pop(f, summer, 13)})`, opacity: Math.min(1, (f - summer) / 8), textShadow: '0 8px 0 rgba(60,30,80,0.45)'}}>
+				<div
+					style={{
+						position: 'absolute',
+						left: 820,
+						right: 40,
+						top: 150,
+						textAlign: 'center',
+						fontFamily: HEAVY,
+						fontWeight: 900,
+						color: '#fff',
+						transform: `scale(${0.85 + 0.15 * pop(f, summer, 13)})`,
+						opacity: Math.min(1, (f - summer) / 8),
+						textShadow: '0 8px 0 rgba(60,30,80,0.45)',
+					}}
+				>
 					<div style={{fontSize: 60}}>И ЛЕТО</div>
 					<div style={{fontSize: 96, lineHeight: 1, color: '#ffd98a'}}>ОСТАНЕТСЯ ЛЕТОМ</div>
 				</div>

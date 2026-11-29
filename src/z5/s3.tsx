@@ -209,10 +209,10 @@ export const S33: React.FC = () => {
 	// the cap comes off as the head goes under and floats up
 	const capT = interpolate(f, [close, close + 40], [0, 1], clamp);
 	const noises: [string, number, number][] = [
-		['ХА-ХА!', 520, 64],
-		['КРИ-И!', 820, 40],
-		['ЛОВИ МЯЧ!', 1130, 78],
-		['ПЛЮХ!', 1430, 50],
+		['ХА-ХА!', 470, 64],
+		['КРИ-И!', 735, 40],
+		['ЛОВИ МЯЧ!', 1225, 78],
+		['ПЛЮХ!', 1480, 50],
 	];
 	const noiseO = interpolate(f, [quiet, gone + 12], [1, 0], clamp);
 	const blur = interpolate(f, [quiet, gone + 12], [0, 10], clamp);
@@ -332,7 +332,7 @@ export const S35: React.FC = () => {
 	const dots = f >= co2 ? Math.min(16, Math.floor((f - co2) / 4) + 1) : 0;
 	const burnK = f >= burn ? interpolate(f, [burn, burn + 14], [0, 1], clamp) * (0.75 + 0.25 * Math.sin(f / 3)) : 0;
 	const lumpK = f >= lump ? interpolate(f, [lump, lump + 20], [0.4, 1], clamp) : 0;
-	const shake = f >= breathe ? Math.sin(f * 2.1) * 8 : 0;
+	const shake = f >= breathe ? Math.sin(f * 0.9) * 6 : 0;
 	return (
 		<AbsoluteFill>
 			<Stage16 bg="#0e3f66">
@@ -374,7 +374,7 @@ export const S35: React.FC = () => {
 				<div
 					style={{
 						position: 'absolute',
-						left: 960 + Math.sin(f * 1.7) * 10,
+						left: 960 + Math.sin(f * 0.8) * 8,
 						top: 120,
 						transform: `translate(-50%,-50%) scale(${pop(f, breathe, 8) * (1 + 0.05 * Math.sin(f / 2))})`,
 						fontFamily: HEAVY,

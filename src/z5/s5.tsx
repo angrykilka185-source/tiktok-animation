@@ -512,7 +512,11 @@ export const S55: React.FC = () => {
 				<Chip f={f} at={4} x={880} y={160} text="ЭКИПАЖ — 12 ЧЕЛОВЕК" color={INK} size={52} />
 				<Chip f={f} at={only + 6} x={880} y={258} text="ВЫЖИЛ ТОЛЬКО ХАРРИСОН" color={ORANGE} size={46} />
 				{f >= only + 10 && (
-					<div style={{position: 'absolute', left: 1700, top: 590, transform: `translate(-50%,-50%) scale(${pop(f, only + 10, 12)})`, fontFamily: HEAVY, fontWeight: 900, fontSize: 90, color: '#fff'}}>1 ИЗ 12</div>
+					<div
+						style={{position: 'absolute', left: 1700, top: 590, transform: `translate(-50%,-50%) scale(${pop(f, only + 10, 12)})`, fontFamily: HEAVY, fontWeight: 900, fontSize: 90, color: '#fff', whiteSpace: 'nowrap'}}
+					>
+						1 ИЗ 12
+					</div>
 				)}
 			</AbsoluteFill>
 		);

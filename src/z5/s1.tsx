@@ -268,7 +268,7 @@ export const S06: React.FC = () => {
 				<div
 					style={{
 						position: 'absolute',
-						left: 1330,
+						left: 1300,
 						top: 230,
 						transform: `translate(-50%,-50%) rotate(-6deg) scale(${pop(f, film, 10)})`,
 						background: INK,
@@ -277,7 +277,8 @@ export const S06: React.FC = () => {
 						padding: '14px 34px',
 						fontFamily: HEAVY,
 						fontWeight: 900,
-						fontSize: 64,
+						fontSize: 60,
+						whiteSpace: 'nowrap',
 						boxShadow: '0 10px 0 rgba(0,0,0,0.25)',
 					}}
 				>

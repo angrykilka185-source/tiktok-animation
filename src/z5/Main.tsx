@@ -63,6 +63,13 @@ const Under: React.FC = () => {
 	return <UnderHud f={f} keys={UNDER} show={[UNDER[0][0], Math.round(RZ5.fwd(s(41)))]} />;
 };
 export const UtonutHud = Hud;
+// both counters (the mistakes, top left; the time under the water, top right) — for the vertical shorts
+export const UtonutHuds: React.FC = () => (
+	<>
+		<Hud />
+		<Under />
+	</>
+);
 
 export const Utonut: React.FC = () => (
 	<AbsoluteFill style={{background: '#000'}}>

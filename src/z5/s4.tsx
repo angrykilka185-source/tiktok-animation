@@ -542,9 +542,9 @@ export const S48: React.FC = () => {
 			{f < kids && <AbsoluteFill style={{background: '#1a2a3a', opacity: 0.18}} />}
 			<StopChobi n={n} f={f} at={0} to={kids - 14} label="ОШИБКА №6 · ТЕЛЕФОН" labelAt={w(n, 'ошибка') - 2} />
 			<Chip f={f} at={w(n, 'тихо') - 4} x={1240} y={180} text="ТИХО" color={INK} size={48} to={near - 6} />
-			<Chip f={f} at={w(n, 'быстро') - 4} x={1480} y={180} text="БЫСТРО" color={RED} size={48} to={near - 6} />
-			<Chip f={f} at={w(n, 'всплесков') - 6} x={1300} y={280} text="БЕЗ ВСПЛЕСКОВ" color={BLUE} size={44} to={near - 6} />
-			<Chip f={f} at={w(n, 'криков') - 4} x={1640} y={280} text="БЕЗ КРИКОВ" color={BLUE} size={44} to={near - 6} />
+			<Chip f={f} at={w(n, 'быстро') - 4} x={1500} y={180} text="БЫСТРО" color={RED} size={48} to={near - 6} />
+			<Chip f={f} at={w(n, 'всплесков') - 6} x={1190} y={280} text="БЕЗ ВСПЛЕСКОВ" color={BLUE} size={44} to={near - 6} />
+			<Chip f={f} at={w(n, 'криков') - 4} x={1650} y={280} text="БЕЗ КРИКОВ" color={BLUE} size={44} to={near - 6} />
 			<Chip f={f} at={near} x={820} y={240} text="РЯДОМ СО ВЗРОСЛЫМ" color={RED} size={48} to={bath - 6} />
 			{f >= bath && (
 				<div

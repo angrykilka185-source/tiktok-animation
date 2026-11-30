@@ -75,8 +75,24 @@ export const S50: React.FC = () => {
 				>
 					РЕАЛЬНЫЙ СЛУЧАЙ
 				</div>
-				<div style={{position: 'absolute', left: 0, right: 0, top: 440, textAlign: 'center', fontFamily: HEAVY, fontWeight: 900, fontSize: 70, color: '#fff', opacity: interpolate(f, [12, 24], [0, 1], clamp)}}>
-					ИСТОРИЯ, В КОТОРУЮ ТРУДНО ПОВЕРИТЬ
+				<div
+					style={{
+						position: 'absolute',
+						left: 0,
+						right: 0,
+						top: 392,
+						textAlign: 'center',
+						fontFamily: HEAVY,
+						fontWeight: 900,
+						fontSize: 70,
+						lineHeight: 1.12,
+						color: '#fff',
+						opacity: interpolate(f, [12, 24], [0, 1], clamp),
+					}}
+				>
+					ИСТОРИЯ, В КОТОРУЮ
+					<br />
+					ТРУДНО ПОВЕРИТЬ
 				</div>
 				{f >= date && (
 					<div
@@ -139,7 +155,7 @@ export const S50: React.FC = () => {
 				)}
 			</Stage16>
 			<Chip f={f} at={map + 20} x={1480} y={740} text="БУКСИР «JASCON-4»" color={INK} size={44} />
-			<div style={{position: 'absolute', left: 40, top: 40, background: '#fff', borderRadius: 16, padding: '6px 20px', fontFamily: HEAVY, fontWeight: 900, fontSize: 36, color: INK}}>26.05.2013</div>
+			<div style={{position: 'absolute', left: 150, top: 40, background: '#fff', borderRadius: 16, padding: '6px 20px', fontFamily: HEAVY, fontWeight: 900, fontSize: 36, color: INK}}>26.05.2013</div>
 		</AbsoluteFill>
 	);
 };
@@ -334,8 +350,8 @@ export const S53: React.FC = () => {
 			</Stage16>
 			<Chip f={f} at={dark} x={330} y={110} text="ТЕМНО" color={INK} size={50} />
 			<Chip f={f} at={cold} x={650} y={110} text="ХОЛОДНО" color={BLUE} size={50} />
-			<Chip f={f} at={chest} x={1660} y={POCKET - 40} text="ПО ГРУДЬ В ВОДЕ" color={BLUE} size={42} />
-			<Chip f={f} at={breathe} x={1610} y={POCKET - 150} text="ДЫШИТ ВОЗДУХОМ ПУЗЫРЯ" color="#c98a1a" size={36} />
+			<Chip f={f} at={chest} x={1600} y={POCKET - 40} text="ПО ГРУДЬ В ВОДЕ" color={BLUE} size={42} />
+			<Chip f={f} at={breathe} x={1540} y={POCKET - 150} text="ДЫШИТ ВОЗДУХОМ ПУЗЫРЯ" color="#c98a1a" size={36} />
 			{f >= hours && (
 				<div
 					style={{

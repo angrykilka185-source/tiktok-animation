@@ -48,6 +48,8 @@ import {RZ3, Zakopan, ZakopanAudio} from './z3/Main';
 import {Medved, MedvedAudio, RZ4} from './z4/Main';
 import {UtonutSheet, UtonutSheet2} from './z5/sheet';
 import {RZ5, Utonut, UtonutAudio} from './z5/Main';
+import {SHORTS as U_SHORTS, shortDuration as uShortDuration, UtonutShort, UtonutShortAudio} from './z5/shorts';
+import {CoverUtonut} from './covers/Utonut';
 import {FPS, H, SHOTS, W} from './timeline';
 import * as Scenes from './scenes';
 
@@ -114,6 +116,13 @@ export const RemotionRoot: React.FC = () => (
 		<Composition id="ZakopanAudio" component={ZakopanAudio} durationInFrames={RZ3.total} fps={FPS} width={1920} height={1080} />
 		<Composition id="Medved" component={Medved} durationInFrames={RZ4.total} fps={FPS} width={1920} height={1080} />
 		<Composition id="MedvedAudio" component={MedvedAudio} durationInFrames={RZ4.total} fps={FPS} width={1920} height={1080} />
+		{U_SHORTS.map((_, i) => (
+			<React.Fragment key={`u5s${i}`}>
+				<Composition id={`UtonutShort${i + 1}`} component={UtonutShort} defaultProps={{n: i + 1}} durationInFrames={uShortDuration(i + 1)} fps={FPS} width={1080} height={1920} />
+				<Composition id={`UtonutShort${i + 1}Audio`} component={UtonutShortAudio} defaultProps={{n: i + 1}} durationInFrames={uShortDuration(i + 1)} fps={FPS} width={1080} height={1920} />
+			</React.Fragment>
+		))}
+		<Composition id="CoverUtonut" component={CoverUtonut} durationInFrames={1} fps={FPS} width={1280} height={720} />
 		<Composition id="Utonut" component={Utonut} durationInFrames={RZ5.total} fps={FPS} width={1920} height={1080} />
 		<Composition id="UtonutAudio" component={UtonutAudio} durationInFrames={RZ5.total} fps={FPS} width={1920} height={1080} />
 		<Composition id="UtonutSheet" component={UtonutSheet} durationInFrames={1} fps={FPS} width={1920} height={720} />

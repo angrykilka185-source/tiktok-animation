@@ -1029,6 +1029,12 @@ GL=angle scripts/render-parallel.sh Nevozmozhnoe NevozmozhnoeAudio out/nevozmozh
 Громкость −14 LUFS с лимитером, лёгкая копия ≤ 45 МБ — `deliverables/nevozmozhnoe-5-chelovek-lite.mp4`. Название,
 описание, главы, пять правил и теги — `deliverables/nevozmozhnoe-opisanie.txt`.
 
+### Обложка «УПАЛА С 5 КМ / И ВЫЖИЛА» (`src/covers/Nevozmozhnoe.tsx`)
+
+`CoverNevozmozhnoe` (1280×720, белая страница канала): хвост Ан-24 с Ларисой в кресле вырывается из круга неба,
+«УПАЛА С 5 КМ / И ВЫЖИЛА», «+ ЕЩЁ 4 ИСТОРИИ» и наклейка-секундомер «8 МИНУТ».
+`npx remotion still CoverNevozmozhnoe out/cover/nevozmozhnoe.png --scale=1.5` (→ 1920×1080).
+
 ## Следующие фильмы: «Каково это — пережить авиакатастрофу» и «Каково это — попасть в давку»
 
 Сценарии в том же формате, что медведь и гроб (Гога ошибается, Чоби его останавливает, счётчик из шести ошибок):

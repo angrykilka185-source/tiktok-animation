@@ -2148,3 +2148,100 @@ const beastVoice = (dur, f0s, rough, formants) => {
 	}
 	write('cough', room(x, 0.15, 0.7), 0.7);
 }
+// chalk on a blackboard: a few quick scratchy strokes (bursts of bright grainy noise)
+{
+	const dur = 1.0;
+	const x = buf(dur);
+	let t = 0.02;
+	for (let k = 0; k < 5; k++) {
+		const len = 0.08 + rnd() * 0.12;
+		const n = Math.ceil(len * SR);
+		const b = new Float32Array(n);
+		for (let i = 0; i < n; i++) {
+			const c = i / n;
+			const grain = 0.55 + 0.45 * Math.sin((2 * Math.PI * (90 + rnd() * 40) * i) / SR) * (rnd() > 0.3 ? 1 : 0.2);
+			b[i] = noise() * grain * Math.sin(Math.PI * c) ** 0.5;
+		}
+		add(x, bandpass(b, 1800, 7000), t, 0.7 + rnd() * 0.3);
+		t += len + 0.03 + rnd() * 0.06;
+	}
+	write('chalk', room(x, 0.12, 0.6), 0.55);
+}
+// thunder: a crack, then a long low rumble
+{
+	const dur = 3.6;
+	const x = buf(dur);
+	const crack = buf(0.25);
+	for (let i = 0; i < crack.length; i++) crack[i] = noise() * Math.exp(-i / SR / 0.05);
+	add(x, highpass(crack, 400), 0, 0.9);
+	const lo = lowpass(lowpass(noiseBuf(x.length), 160), 120);
+	for (let i = 0; i < x.length; i++) {
+		const t = i / SR;
+		x[i] += lo[i] * 9 * env(t, 0.25, 1.1) * (0.7 + 0.3 * Math.sin(2 * Math.PI * 1.7 * t));
+	}
+	write('thunder', room(x, 0.4, 2.5), 0.85);
+}
+// the rainforest: insects that buzz and pulse, birds now and then, drops; loops at 7 s
+{
+	const dur = 8;
+	const x = buf(dur);
+	const hi = bandpass(noiseBuf(x.length), 4500, 7500);
+	for (let i = 0; i < x.length; i++) {
+		const t = i / SR;
+		x[i] = hi[i] * 0.12 * (0.6 + 0.4 * Math.sin(2 * Math.PI * 7 * t)) * (0.7 + 0.3 * Math.sin(2 * Math.PI * 0.3 * t));
+	}
+	for (let k = 0; k < 16; k++) add(x, chirp(1800 + rnd() * 2200, 0.09 + rnd() * 0.1, 1.2 + rnd() * 0.6, 0.04), 0.2 + rnd() * (dur - 0.6), 0.12 + rnd() * 0.12);
+	for (let k = 0; k < 10; k++) add(x, lowpass(chirp(500 + rnd() * 300, 0.05, 1.6, 0.015), 2500), 0.2 + rnd() * (dur - 0.4), 0.1);
+	writeLoop('jungle', loopify(room(x, 0.35, 2), 1), 0.4);
+}
+// a rope snapping: a sharp crack and a twang falling away
+{
+	const dur = 0.9;
+	const x = buf(dur);
+	add(x, click(0.02, 2500, 2), 0, 1);
+	const n = Math.ceil(0.8 * SR);
+	const b = new Float32Array(n);
+	let ph = 0;
+	for (let i = 0; i < n; i++) {
+		const c = i / n;
+		ph += (2 * Math.PI * (220 - 150 * c)) / SR;
+		b[i] = (Math.sin(ph) + 0.3 * Math.sin(3 * ph)) * Math.exp(-c * 5);
+	}
+	add(x, b, 0.01, 0.5);
+	write('rope_snap', room(x, 0.2, 1), 0.8);
+}
+// an airliner's cabin from inside: the steady drone of the propellers and the hiss of the air; loops at 6 s
+{
+	const dur = 7;
+	const x = buf(dur);
+	const lo = lowpass(noiseBuf(x.length), 500);
+	const hiss = bandpass(noiseBuf(x.length), 1500, 5000);
+	for (let i = 0; i < x.length; i++) {
+		const t = i / SR;
+		const hum = Math.sin(2 * Math.PI * 92 * t) * 0.35 + Math.sin(2 * Math.PI * 184 * t) * 0.18 + Math.sin(2 * Math.PI * 93.5 * t) * 0.25;
+		x[i] = hum * (0.85 + 0.15 * Math.sin(2 * Math.PI * 1.5 * t)) * 0.4 + lo[i] * 1.2 + hiss[i] * 0.06;
+	}
+	writeLoop('cabin', loopify(room(lowpass(x, 3000), 0.2, 1.2), 1), 0.45);
+}
+// a gale: strong wind that rises and falls, with gusts whistling; loops at 6 s
+{
+	const dur = 7;
+	const x = buf(dur);
+	const b1 = bandpass(noiseBuf(x.length), 200, 1200);
+	const b2 = bandpass(noiseBuf(x.length), 900, 2600);
+	for (let i = 0; i < x.length; i++) {
+		const t = i / SR;
+		const g = 0.55 + 0.45 * Math.sin(2 * Math.PI * 0.33 * t) * Math.sin(2 * Math.PI * 0.21 * t + 1);
+		x[i] = b1[i] * 1.4 * g + b2[i] * 0.5 * g * g;
+	}
+	writeLoop('gale', loopify(room(x, 0.3, 1.8), 1), 0.5);
+}
+// a stream: water running over stones, gurgles; loops at 5 s
+{
+	const dur = 6;
+	const x = buf(dur);
+	const b = bandpass(noiseBuf(x.length), 300, 3000);
+	for (let i = 0; i < x.length; i++) x[i] = b[i] * 0.5;
+	for (let k = 0; k < 120; k++) add(x, lowpass(chirp(400 + rnd() * 900, 0.03 + rnd() * 0.04, 1.4, 0.012), 3500), rnd() * (dur - 0.1), 0.08 + rnd() * 0.1);
+	writeLoop('stream', loopify(room(x, 0.25, 1.2), 1), 0.4);
+}

@@ -65,7 +65,7 @@ export type PersonProps = {
 	quilt?: boolean; // a quilted jacket (телогрейка): stitched bands across the torso
 	pioneer?: boolean; // a white shirt collar and a red pioneer tie (school uniform)
 	// period looks («Что будет, если ты попадёшь в XX век»)
-	hat?: {type: 'peak' | 'pilotka' | 'bowler' | 'scarf' | 'kepi' | 'top' | 'chef'; color: string; band?: string}; // фуражка / пилотка / котелок / платок / кепи
+	hat?: {type: 'peak' | 'pilotka' | 'bowler' | 'scarf' | 'kepi' | 'top' | 'chef' | 'ushanka'; color: string; band?: string}; // фуражка / пилотка / котелок / платок / кепи
 	beard?: string; // a full beard (with a moustache) of this colour
 	moustache?: string; // just a moustache
 	hem?: number; // mom kind: how much of the legs the dress covers (default 0.55; 0.95 = to the ankles)
@@ -543,8 +543,24 @@ export const Whiskers: React.FC<{hw: number; hh: number; color: string; full: bo
 
 // period hats: фуражка (a peaked cap with a band), пилотка (a side cap with a star), котелок (a bowler), платок (a
 // headscarf tied under the chin), кепи (a tall peaked cap of the gendarmes / the city police of 1901)
-export const PeriodHat: React.FC<{hw: number; hh: number; type: 'peak' | 'pilotka' | 'bowler' | 'scarf' | 'kepi' | 'top' | 'chef'; color: string; band?: string; back?: boolean; turn?: number}> = ({hw, hh, type, color, band, back, turn = 0}) => {
+export const PeriodHat: React.FC<{hw: number; hh: number; type: 'peak' | 'pilotka' | 'bowler' | 'scarf' | 'kepi' | 'top' | 'chef' | 'ushanka'; color: string; band?: string; back?: boolean; turn?: number}> = ({hw, hh, type, color, band, back, turn = 0}) => {
 	const tx = turn * hw * 0.12;
+	if (type === 'ushanka') {
+		// a fur hat with ear flaps (the soldier's winter ушанка): the crown, the flaps hanging at the sides, the turned-up
+		// front with a red star; band — the fur colour
+		const fur = band ?? '#8a7a64';
+		return (
+			<g>
+				{[-1, 1].map((d) => (
+					<path key={d} d={`M ${d * hw * 0.8},${-hh * 0.52} L ${d * hw * 1.2},${-hh * 0.44} L ${d * hw * 1.18},${hh * 0.4} Q ${d * hw * 1.02},${hh * 0.56} ${d * hw * 0.86},${hh * 0.38} Z`} fill={fur} />
+				))}
+				<path d={`M ${-hw * 1.04},${-hh * 0.56} C ${-hw * 1.1},${-hh * 1.52} ${hw * 1.1},${-hh * 1.52} ${hw * 1.04},${-hh * 0.56} Z`} fill={color} />
+				<path d={`M ${-hw * 1.16},${-hh * 0.42} Q 0,${-hh * 0.58} ${hw * 1.16},${-hh * 0.42} L ${hw * 1.1},${-hh * 0.98} Q 0,${-hh * 1.16} ${-hw * 1.1},${-hh * 0.98} Z`} fill={fur} />
+				<path d={`M ${-hw * 1.1},${-hh * 0.98} Q 0,${-hh * 1.16} ${hw * 1.1},${-hh * 0.98}`} stroke="#000" strokeOpacity={0.15} strokeWidth={hw * 0.06} fill="none" />
+				{!back && <path d={starPath(tx, -hh * 0.74, hw * 0.15)} fill="#d8261e" />}
+			</g>
+		);
+	}
 	if (type === 'scarf') {
 		const outer = `M ${-hw * 1.2},${hh * 0.45} C ${-hw * 1.34},${-hh * 1.42} ${hw * 1.34},${-hh * 1.42} ${hw * 1.2},${hh * 0.45} C ${hw * 1.0},${hh * 0.95} ${hw * 0.5},${hh * 1.16} 0,${hh * 1.18} C ${-hw * 0.5},${hh * 1.16} ${-hw * 1.0},${hh * 0.95} ${-hw * 1.2},${hh * 0.45} Z`;
 		const inner = `M ${-hw * 0.96},${hh * 0.12} C ${-hw * 0.98},${-hh * 0.78} ${hw * 0.98},${-hh * 0.78} ${hw * 0.96},${hh * 0.12} C ${hw * 0.95},${hh * 0.6} ${hw * 0.5},${hh * 1.0} 0,${hh * 1.0} C ${-hw * 0.5},${hh * 1.0} ${-hw * 0.95},${hh * 0.6} ${-hw * 0.96},${hh * 0.12} Z`;

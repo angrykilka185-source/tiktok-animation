@@ -72,7 +72,6 @@ export const S01: React.FC = () => {
 						)}
 					</g>
 				</g>
-				<Flash f={f - hit} len={12} color="#fff6e0" />
 			</Stage16>
 			{f >= hit && f < hit + 8 && <AbsoluteFill style={{background: '#fff', opacity: 0.85 * (1 - (f - hit) / 8)}} />}
 			<Plaque f={f} at={alt} x={1560} y={150} text="5 220 М" sub="ВЫСОТА" color={YEL} size={64} />

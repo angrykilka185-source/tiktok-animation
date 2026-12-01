@@ -19,11 +19,12 @@ export const ss = (t: number) => (t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t))
 export const lin = (f: number, a: number, b: number, v0 = 0, v1 = 1) => interpolate(f, [a, b], [v0, v1], clamp);
 export const sm = (f: number, a: number, b: number, v0 = 0, v1 = 1) => v0 + (v1 - v0) * ss((f - a) / (b - a));
 // a camera shake that dies down (frames since the hit)
+// (slow enough not to strobe: about a quarter turn of the phase a frame, not a flip every frame)
 export const shake = (f: number, at: number, k = 1, len = 18) => {
 	const t = f - at;
 	if (t < 0 || t > len) return [0, 0];
 	const a = (1 - t / len) * 16 * k;
-	return [Math.sin(t * 2.7) * a, Math.cos(t * 3.3) * a * 0.7];
+	return [Math.sin(t * 1.6) * a, Math.cos(t * 2.1) * a * 0.7];
 };
 export const GREEN = '#3aa86a';
 export const BLUE = '#2f86e0';

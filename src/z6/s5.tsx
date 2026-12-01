@@ -30,7 +30,10 @@ export const S44: React.FC = () => {
 	const f = useCurrentFrame();
 	const rew = Math.min(w(n, 'история') + 20, 60);
 	const back = f < rew;
-	const target = Math.round(interpolate(f, [0, rew], [len(1) - 10, 30], clamp));
+	// the opening plays backwards; it skips the white flash of the hit (so the rewind does not blink)
+	const hit1 = w(1, 'бомбардировщик') + 14;
+	const raw = Math.round(interpolate(f, [0, rew], [len(1) - 10, 30], clamp));
+	const target = raw >= hit1 - 1 && raw <= hit1 + 10 ? hit1 - 2 : raw;
 	const cf = f - rew;
 	return (
 		<AbsoluteFill>
@@ -180,9 +183,9 @@ export const S46: React.FC = () => {
 						</SeatRow>
 					</g>
 				)}
-				<Flash f={f - hit} len={10} color="#fff6e0" />
 			</Stage16>
 			{f >= hit - 30 && f < inside && <NameTag f={f} at={hit - 30} x={Math.min(1700, tuX)} y={Math.max(120, tuY - 90)} name="ТУ-16" sub="БОМБАРДИРОВЩИК" color={RED} size={38} />}
+			{f >= hit && f < hit + 8 && f < inside && <AbsoluteFill style={{background: '#fff', opacity: 0.85 * (1 - (f - hit) / 8)}} />}
 			{f >= inside && <Chip f={f} at={inside + 6} x={1380} y={760} text="РАЗВАЛИВАЕТСЯ" color={RED} size={56} />}
 		</AbsoluteFill>
 	);

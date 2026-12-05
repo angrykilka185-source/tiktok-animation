@@ -237,13 +237,13 @@ export const Footage: React.FC<{
 };
 
 // ------------------------------------------------------------------------------- replay / freeze / rewind -----
-export const ReplayBadge: React.FC<{f: number; at?: number; speed?: string; label?: string}> = ({f, at = 0, speed = '×0,3', label = 'ПОВТОР'}) => {
+export const ReplayBadge: React.FC<{f: number; at?: number; speed?: string; label?: string; x?: number; y?: number}> = ({f, at = 0, speed = '×0,3', label = 'ПОВТОР', x = 960, y = 190}) => {
 	if (f < at) return null;
 	const p = pop(f, at, 12);
 	// the width follows the words: about 0.72 em a capital at 50 px, 0.6 em a sign of the speed at 36 px
 	const W = label.length * 36 + (speed ? speed.length * 22 + 30 : 0) + 56;
 	return (
-		<g transform={`translate(960,190) scale(${p})`}>
+		<g transform={`translate(${x},${y}) scale(${p})`}>
 			<rect x={-W / 2} y={-42} width={W} height={84} rx={16} fill={YEL} stroke={INK} strokeWidth={6} />
 			<text x={-W / 2 + 28} y={18} fontFamily={HEAVY} fontWeight={900} fontSize={50} fill={INK}>
 				{label}
@@ -256,11 +256,11 @@ export const ReplayBadge: React.FC<{f: number; at?: number; speed?: string; labe
 		</g>
 	);
 };
-export const FreezeBadge: React.FC<{f: number; at: number; label?: string; y?: number}> = ({f, at, label = 'СТОП-КАДР', y = 190}) => {
+export const FreezeBadge: React.FC<{f: number; at: number; label?: string; x?: number; y?: number}> = ({f, at, label = 'СТОП-КАДР', x = 960, y = 190}) => {
 	if (f < at) return null;
 	const p = pop(f, at, 12);
 	return (
-		<g transform={`translate(960,${y}) scale(${p})`}>
+		<g transform={`translate(${x},${y}) scale(${p})`}>
 			<rect x={-200} y={-42} width={400} height={84} rx={16} fill="#fff" stroke={INK} strokeWidth={6} />
 			<rect x={-170} y={-18} width={12} height={36} fill={INK} />
 			<rect x={-150} y={-18} width={12} height={36} fill={INK} />

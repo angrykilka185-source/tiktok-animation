@@ -265,11 +265,11 @@ export type Scene3 = ReturnType<typeof makeScene>;
 // ---------------------------------------------------------------------------------------------- vehicles -----
 // all of them stand on p (the bottom centre), face +z at yaw 0; `wheel` — the wheels' turn (for the hub marks)
 const tyre = '#24262b';
-export const wheels = (sc: Scene3, p: V3, yaw: number, xs: number, zs: number[], r = 0.42, w = 0.32, roll = 0, piv?: V3) => {
+export const wheels = (sc: Scene3, p: V3, yaw: number, xs: number, zs: number[], r = 0.42, w = 0.32, roll = 0, piv?: V3, op?: number) => {
 	for (const z of zs)
 		for (const sx of [-1, 1]) {
 			const lp: V3 = [sx * (xs - w / 2), 0, z];
-			sc.box({p: add(p, rotY(lp, yaw)), s: [w, r * 2, r * 1.7], yaw, roll, piv: piv ? sub(piv, lp) : undefined, c: tyre, noEdge: true, dz: 0.02});
+			sc.box({p: add(p, rotY(lp, yaw)), s: [w, r * 2, r * 1.7], yaw, roll, piv: piv ? sub(piv, lp) : undefined, c: tyre, noEdge: true, dz: 0.02, op});
 		}
 };
 // a part of a vehicle: a box whose bottom centre is at the local (x, y, z) of the vehicle at p turned by yaw/roll
@@ -317,14 +317,14 @@ export const Mixer = (sc: Scene3, p: V3, o: {yaw?: number; spin?: number; brake?
 	if (o.brake) for (const sx of [-1, 1]) part(sc, p, yaw, 0, piv, [sx * 1.08, 0.75, -4.36], [0.24, 0.22, 0.05], '#ff2a1a', {noEdge: true, dz: -0.05});
 };
 // a city car (length ≈ 4.4 m)
-export const Sedan = (sc: Scene3, p: V3, o: {yaw?: number; c?: string; roll?: number; pitch?: number; piv?: V3} = {}) => {
+export const Sedan = (sc: Scene3, p: V3, o: {yaw?: number; c?: string; roll?: number; pitch?: number; piv?: V3; op?: number} = {}) => {
 	const yaw = o.yaw ?? 0;
 	const roll = o.roll ?? 0;
 	const c = o.c ?? '#c8402a';
 	const piv = o.piv ?? [0, 0, 0];
-	part(sc, p, yaw, roll, piv, [0, 0.3, 0], [1.75, 0.7, 4.4], c, {pitch: o.pitch});
-	part(sc, p, yaw, roll, piv, [0, 1.0, -0.2], [1.55, 0.55, 2.3], c, {front: '#6a8098', back: '#6a8098', side: shade(c, 0.9), pitch: o.pitch});
-	wheels(sc, p, yaw, 0.82, [1.35, -1.35], 0.33, 0.24, roll, piv);
+	part(sc, p, yaw, roll, piv, [0, 0.3, 0], [1.75, 0.7, 4.4], c, {pitch: o.pitch, op: o.op});
+	part(sc, p, yaw, roll, piv, [0, 1.0, -0.2], [1.55, 0.55, 2.3], c, {front: '#6a8098', back: '#6a8098', side: shade(c, 0.9), pitch: o.pitch, op: o.op});
+	wheels(sc, p, yaw, 0.82, [1.35, -1.35], 0.33, 0.24, roll, piv, o.op);
 };
 // a box lorry (a cab-over-engine cab and a cargo box; length ≈ 8.2 m)
 export const Lorry = (sc: Scene3, p: V3, o: {yaw?: number; c?: string; box?: string; roll?: number; piv?: V3} = {}) => {

@@ -125,8 +125,9 @@ export const Footage: React.FC<{
 	zoom?: {s: number; cx: number; cy: number};
 	jitter?: [number, number];
 	tilt?: number;
+	over?: React.ReactNode; // drawn with the picture's zoom but above its grading (the analyst's marks keep their colours)
 	children: React.ReactNode;
-}> = ({id, info, t, hud = true, zoom, jitter = [0, 0], tilt = 0, children}) => {
+}> = ({id, info, t, hud = true, zoom, jitter = [0, 0], tilt = 0, over, children}) => {
 	const k = info.kind;
 	const z = zoom ?? {s: 1, cx: 960, cy: 540};
 	const tr = `translate(${960 + jitter[0]},${540 + jitter[1]}) rotate(${tilt}) scale(${z.s}) translate(${-z.cx},${-z.cy})`;
@@ -158,6 +159,7 @@ export const Footage: React.FC<{
 				{k === 'cctv' && <rect x={0} y={0} width={1920} height={1080} fill={`url(#${id}-scan)`} />}
 				{(k === 'cctv' || k === 'door' || k === 'dash') && <Grain t={t} k={k === 'dash' ? 0.5 : 1} />}
 				<rect x={0} y={0} width={1920} height={1080} fill={`url(#${id}-vig)`} />
+				{over && <g transform={tr}>{over}</g>}
 			</g>
 			{hud && (
 				<g>
@@ -332,6 +334,55 @@ export const Tag: React.FC<{f: number; at: number; x: number; y: number; text: s
 			</text>
 		</g>
 	);
+};
+
+// the analyst's loupe: a round window with the picture around (fx, fy) magnified LZ times (children — the same scene
+// in 1920×1080; filter — the id of a grading filter to apply to it, e.g. a CCTV frame's grey), a line to the spot (tx, ty)
+export const Loupe: React.FC<{
+	id: string;
+	f: number;
+	at: number;
+	fx: number;
+	fy: number;
+	lx: number;
+	ly: number;
+	r?: number;
+	LZ?: number;
+	tx: number;
+	ty: number;
+	bg?: string;
+	filter?: string;
+	children: React.ReactNode;
+}> = ({id, f, at, fx, fy, lx, ly, r = 250, LZ = 4.2, tx, ty, bg = '#c9ccd0', filter, children}) => {
+	if (f < at) return null;
+	const p = c01s((f - at) / 10);
+	const ang = Math.atan2(ty - ly, tx - lx);
+	return (
+		<g>
+			<defs>
+				<clipPath id={`${id}-loupe`}>
+					<circle cx={lx} cy={ly} r={r * p} />
+				</clipPath>
+			</defs>
+			<line x1={lx + Math.cos(ang) * r * p} y1={ly + Math.sin(ang) * r * p} x2={tx} y2={ty} stroke="#fff" strokeWidth={6} opacity={p} />
+			<circle cx={tx} cy={ty} r={22} fill="none" stroke="#fff" strokeWidth={5} opacity={p} />
+			<g clipPath={`url(#${id}-loupe)`}>
+				<g filter={filter ? `url(#${filter})` : undefined}>
+					<rect x={lx - r} y={ly - r} width={r * 2} height={r * 2} fill={bg} />
+					<g transform={`translate(${lx},${ly}) scale(${LZ}) translate(${-fx},${-fy})`}>{children}</g>
+				</g>
+			</g>
+			<circle cx={lx} cy={ly} r={r * p} fill="none" stroke="#fff" strokeWidth={12} />
+			<circle cx={lx} cy={ly} r={r * p + 6} fill="none" stroke="#16161c" strokeWidth={3} />
+			<g transform={`translate(${lx + r * 0.72 * p},${ly + r * 0.72 * p}) rotate(45)`} opacity={p}>
+				<rect x={-16} y={0} width={32} height={110} rx={12} fill="#16161c" />
+			</g>
+		</g>
+	);
+};
+const c01s = (v: number) => {
+	const x = v < 0 ? 0 : v > 1 ? 1 : v;
+	return x * x * (3 - 2 * x);
 };
 
 // ------------------------------------------------------------------------------------ the opening card -----

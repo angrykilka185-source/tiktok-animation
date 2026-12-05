@@ -6,7 +6,7 @@ import React from 'react';
 import {AbsoluteFill, useCurrentFrame} from 'remotion';
 import {makeScene, Mixer, Pickup, project, Trailer, type Cam3, type V3} from './r3d';
 import {Fig, run, STAND} from './fig';
-import {arrow, CaseCard, Footage, type FootageInfo, FreezeBadge, GogaPip, GREEN, Marker, ReplayBadge, RewindLines, ring, Tag} from './kit';
+import {arrow, CaseCard, Footage, type FootageInfo, FreezeBadge, GogaPip, GREEN, Loupe, Marker, ReplayBadge, RewindLines, ring, Tag} from './kit';
 import {G_HEAD_L, G_HEAD_R} from './chobiKit';
 import {G, L, pw, solve, sstep, span} from './util';
 import {w} from './voice';
@@ -265,35 +265,6 @@ export const S05: React.FC = () => {
 	);
 };
 
-// the analyst's loupe: a round window with the picture around (fx, fy) magnified LZ times
-const Loupe: React.FC<{f: number; at: number; t: number; fx: number; fy: number; lx: number; ly: number; r?: number; LZ?: number; tx: number; ty: number}> = ({f, at, t, fx, fy, lx, ly, r = 250, LZ = 4.2, tx, ty}) => {
-	if (f < at) return null;
-	const p = sstep(span(f, at, at + 10));
-	const ang = Math.atan2(ty - ly, tx - lx);
-	return (
-		<g>
-			<defs>
-				<clipPath id="b6loupe">
-					<circle cx={lx} cy={ly} r={r * p} />
-				</clipPath>
-			</defs>
-			<line x1={lx + Math.cos(ang) * r * p} y1={ly + Math.sin(ang) * r * p} x2={tx} y2={ty} stroke="#fff" strokeWidth={6} opacity={p} />
-			<circle cx={tx} cy={ty} r={22} fill="none" stroke="#fff" strokeWidth={5} opacity={p} />
-			<g clipPath="url(#b6loupe)">
-				<rect x={lx - r} y={ly - r} width={r * 2} height={r * 2} fill="#c9ccd0" />
-				<g transform={`translate(${lx},${ly}) scale(${LZ}) translate(${-fx},${-fy})`}>
-					<BridgeScene t={t} marks={{kind: 'loupe', mf: f, zs: LZ}} />
-				</g>
-			</g>
-			<circle cx={lx} cy={ly} r={r * p} fill="none" stroke="#fff" strokeWidth={12} />
-			<circle cx={lx} cy={ly} r={r * p + 6} fill="none" stroke="#16161c" strokeWidth={3} />
-			<g transform={`translate(${lx + r * 0.72 * p},${ly + r * 0.72 * p}) rotate(45)`} opacity={p}>
-				<rect x={-16} y={0} width={32} height={110} rx={12} fill="#16161c" />
-			</g>
-		</g>
-	);
-};
-
 export const S06: React.FC = () => {
 	const f = useCurrentFrame();
 	const t = pw(f, [
@@ -316,7 +287,9 @@ export const S06: React.FC = () => {
 					<BridgeScene t={t} marks={{kind: 'pause', mf: f, zs: 1}} />
 				</Footage>
 				<FreezeBadge f={f} at={38} label="ПАУЗА" y={190} />
-				<Loupe f={f} at={w(6, 'пикап') - 6} t={t} fx={fx} fy={fy} lx={lx} ly={ly} tx={fx} ty={fy} />
+				<Loupe id="b6" f={f} at={w(6, 'пикап') - 6} fx={fx} fy={fy} lx={lx} ly={ly} tx={fx} ty={fy}>
+					<BridgeScene t={t} marks={{kind: 'loupe', mf: f, zs: 4.2}} />
+				</Loupe>
 				<Tag f={f} at={w(6, 'пикап') + 8} x={lx} y={ly + 300} text="ПИКАП С ПРИЦЕПОМ" />
 				<Tag f={f} at={w(6, 'водитель') + 6} x={lx - 250} y={ly - 220} text="ВОДИТЕЛЬ" bg="#ffd34a" color="#16161c" rot={-4} />
 				<Tag f={f} at={w(6, 'бетономешалка') + 6} x={Math.min(1640, mx[0] + 260)} y={Math.max(330, mx[1] - 150)} text="БЕТОНОМЕШАЛКА" rot={3} />

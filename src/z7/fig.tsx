@@ -166,3 +166,25 @@ export const Lying: React.FC<{x?: number; y?: number; s?: number; look?: Look; f
 		</g>
 	);
 };
+
+// a bicycle seen from the side, facing right (cm; the ground at y = 0, wheels 68 across); flat 0…1 — it has fallen
+// over onto its side (seen from above it squashes towards the ground)
+export const Bike: React.FC<{x?: number; y?: number; s?: number; flat?: number; c?: string; rot?: number}> = ({x = 0, y = 0, s = 1, flat = 0, c = '#c23a2a', rot = 0}) => {
+	const R = 34;
+	return (
+		<g transform={`translate(${x},${y}) rotate(${rot}) scale(${s},${s * (1 - 0.6 * flat)})`}>
+			{[-52, 53].map((wx, i) => (
+				<g key={i}>
+					<circle cx={wx} cy={-R} r={R - 3} fill="none" stroke="#1d1d22" strokeWidth={6} />
+					<line x1={wx} y1={-2 * R + 6} x2={wx} y2={-6} stroke="#6a6c72" strokeWidth={1.6} />
+					<line x1={wx - R + 6} y1={-R} x2={wx + R - 6} y2={-R} stroke="#6a6c72" strokeWidth={1.6} />
+					<circle cx={wx} cy={-R} r={4} fill="#1d1d22" />
+				</g>
+			))}
+			<path d="M -52,-34 L -6,-30 L 40,-80 L -20,-78 Z M -6,-30 L -20,-78 M 53,-34 L 40,-80 L 38,-96 M -20,-78 L -23,-90" stroke={c} strokeWidth={6} fill="none" strokeLinejoin="round" strokeLinecap="round" />
+			<path d="M -36,-92 L -12,-93" stroke="#1d1d22" strokeWidth={7} strokeLinecap="round" />
+			<path d="M 30,-98 L 47,-96" stroke="#1d1d22" strokeWidth={6} strokeLinecap="round" />
+			<circle cx={-6} cy={-30} r={7} fill="none" stroke="#1d1d22" strokeWidth={3} />
+		</g>
+	);
+};

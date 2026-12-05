@@ -310,6 +310,9 @@ export const arrow = (pts: [number, number][], head = 34) => {
 	return [d, `M ${h1[0]},${h1[1]} L ${b[0]},${b[1]} L ${h2[0]},${h2[1]}`];
 };
 export const curve = (a: [number, number], c: [number, number], b: [number, number]) => `M ${a[0]},${a[1]} Q ${c[0]},${c[1]} ${b[0]},${b[1]}`;
+// the width of a line of the heavy face, in em (capitals ≈ 0.8, the wide ones ≈ 1, spaces and stops narrow)
+export const textEm = (text: string) =>
+	[...text].reduce((sum, ch) => sum + (ch === ' ' ? 0.32 : /[ШЩЖФЮЫМ]/.test(ch) ? 0.98 : /[.,:;!?«»"'()]/.test(ch) ? 0.4 : /[—–-]/.test(ch) ? 0.55 : /[0-9]/.test(ch) ? 0.66 : /[a-zа-яё]/.test(ch) ? 0.62 : 0.8), 0);
 // a marker label: white letters on a red tag
 export const Tag: React.FC<{f: number; at: number; x: number; y: number; text: string; bg?: string; color?: string; size?: number; rot?: number; to?: number}> = ({
 	f,
@@ -325,7 +328,7 @@ export const Tag: React.FC<{f: number; at: number; x: number; y: number; text: s
 }) => {
 	if (f < at || (to !== undefined && f > to + 8)) return null;
 	const p = pop(f, at, 12) * (to !== undefined ? interpolate(f, [to, to + 8], [1, 0], clamp) : 1);
-	const w = text.length * size * 0.62 + 40;
+	const w = textEm(text) * size + 44;
 	return (
 		<g transform={`translate(${x},${y}) rotate(${rot}) scale(${p})`}>
 			<rect x={-w / 2} y={-size * 0.78} width={w} height={size * 1.36} rx={12} fill={bg} stroke="#fff" strokeWidth={5} />

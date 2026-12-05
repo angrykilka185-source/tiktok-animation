@@ -53,6 +53,7 @@ import {CoverUtonut} from './covers/Utonut';
 import {NevozmozhnoeSheet} from './z6/sheet';
 import {CoverNevozmozhnoe} from './covers/Nevozmozhnoe';
 import {Nevozmozhnoe, NevozmozhnoeAudio, RZ6} from './z6/Main';
+import {Povezlo, PovezloAudio, RZ7} from './z7/Main';
 import {FPS, H, SHOTS, W} from './timeline';
 import * as Scenes from './scenes';
 
@@ -131,6 +132,8 @@ export const RemotionRoot: React.FC = () => (
 		<Composition id="Nevozmozhnoe" component={Nevozmozhnoe} durationInFrames={RZ6.total} fps={FPS} width={1920} height={1080} />
 		<Composition id="NevozmozhnoeAudio" component={NevozmozhnoeAudio} durationInFrames={RZ6.total} fps={FPS} width={1920} height={1080} />
 		<Composition id="CoverNevozmozhnoe" component={CoverNevozmozhnoe} durationInFrames={1} fps={FPS} width={1280} height={720} />
+		<Composition id="Povezlo" component={Povezlo} durationInFrames={RZ7.total} fps={FPS} width={1920} height={1080} />
+		<Composition id="PovezloAudio" component={PovezloAudio} durationInFrames={RZ7.total} fps={FPS} width={1920} height={1080} />
 		<Composition id="NevozmozhnoeSheet" component={NevozmozhnoeSheet} durationInFrames={1} fps={FPS} width={1920} height={1080} />
 		<Composition id="UtonutSheet" component={UtonutSheet} durationInFrames={1} fps={FPS} width={1920} height={720} />
 		<Composition id="UtonutSheet2" component={UtonutSheet2} durationInFrames={1} fps={FPS} width={1920} height={720} />

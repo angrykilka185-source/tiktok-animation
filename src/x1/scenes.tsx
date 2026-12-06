@@ -3,6 +3,7 @@
 import React from 'react';
 import {AbsoluteFill, useCurrentFrame} from 'remotion';
 import {Arrow, Bar, Bg, Cam, Cross, Emo, GRN, Head, RED, Ring, SlideIn, Stamp, Txt, YEL, c01, ease, sp} from './kit';
+import {OutroChobi} from './chobi';
 import {shotStart} from './timeline';
 import {w, wNth} from './voice';
 
@@ -299,7 +300,7 @@ const F03: React.FC = () => {
 				</>
 			) : (
 				<PartB at={B}>
-					<Emo n="scientist" x={480} y={500} s={320} at={B} />
+					<Emo n="scientist" x={520} y={460} s={320} at={B} />
 					<Cube x={900} y={560} s={230} at={B + 4} />
 					<Emo n="magnifying-glass-tilted-left" x={780} y={470} s={190} at={k(8, 'углы')} />
 					<Ring x={900} y={500} rx={150} ry={130} at={k(8, 'углы', 3)} />
@@ -307,9 +308,7 @@ const F03: React.FC = () => {
 					<Txt x={1420} y={690} size={52} at={k(8, 'Шнобелевскую', 4)} box={YEL}>
 						{'ШНОБЕЛЕВСКАЯ\nПРЕМИЯ'}
 					</Txt>
-					<Emo n="face-with-tears-of-joy" x={1700} y={230} s={150} at={k(8, 'смешат')} out={k(8, 'задуматься')} />
-					<Emo n="thinking-face" x={1700} y={230} s={150} at={k(8, 'задуматься')} />
-				</PartB>
+								</PartB>
 			)}
 		</Fact>
 	);
@@ -627,8 +626,7 @@ const F11: React.FC = () => {
 					<Txt x={960} y={790} size={60} at={k(24, 'деревьев')} box={YEL}>
 						1 ЗВЕЗДА = 7 ДЕРЕВЬЕВ
 					</Txt>
-					<Emo n="smiling-face-with-sunglasses" x={1720} y={220} s={150} at={k(24, 'Неплохо')} />
-				</PartB>
+						</PartB>
 			)}
 		</Fact>
 	);
@@ -878,8 +876,7 @@ const F17: React.FC = () => {
 					<Txt x={960} y={790} size={66} at={k(37, 'короткая')} box={YEL}>
 						МИНИ-ЖИРАФ
 					</Txt>
-					<Emo n="face-with-tears-of-joy" x={1620} y={250} s={150} at={k(37, 'версия')} />
-				</PartB>
+						</PartB>
 			)}
 		</Fact>
 	);
@@ -941,8 +938,7 @@ const F19: React.FC = () => {
 				<PartB at={B}>
 					<Emo n="bowl-with-spoon" x={1000} y={660} s={360} at={B} />
 					<Emo n="foot" x={1000} y={250 + dip * 200} s={260} at={k(41, 'суп')} rot={20} />
-					<Emo n="flushed-face" x={1560} y={300} s={190} at={k(41, 'ногой')} />
-					<Emo n="butterfly" x={450} y={400} s={250} at={k(41, 'бабочки')} bob={10} />
+							<Emo n="butterfly" x={450} y={400} s={250} at={k(41, 'бабочки')} bob={10} />
 				</PartB>
 			)}
 		</Fact>
@@ -1062,22 +1058,24 @@ const S48: React.FC = () => {
 	const k = mk(48);
 	const f = useCurrentFrame();
 	const sub = k(48, 'подпишись');
+	const more = k(48, 'много');
 	return (
 		<Fact a="#7b2ff7" b="#1a0533">
-			<Emo n="exploding-head" x={560} y={420} s={360} at={k(48, 'взорвал')} />
-			<Emo n="speech-balloon" x={1300} y={360} s={300} at={k(48, 'комментариях')} />
-			<Txt x={1300} y={170} size={50} at={k(48, 'комментариях', 4)} box={YEL}>
+			<Emo n="exploding-head" x={990} y={390} s={290} at={k(48, 'взорвал')} />
+			<Emo n="speech-balloon" x={1450} y={380} s={270} at={k(48, 'комментариях')} />
+			<Txt x={1220} y={170} size={50} at={k(48, 'комментариях', 4)} box={YEL} out={more}>
 				КАКОЙ ФАКТ — ТВОЙ?
 			</Txt>
 			{f >= sub && (
-				<div style={{position: 'absolute', left: 960 - 330, top: 640, width: 660, height: 140, borderRadius: 70, background: RED, transform: `scale(${sp(f, sub)})`, boxShadow: '0 12px 0 rgba(0,0,0,0.3)', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 24}}>
+				<div style={{position: 'absolute', left: 1180 - 330, top: 640, width: 660, height: 140, borderRadius: 70, background: RED, transform: `scale(${sp(f, sub)})`, boxShadow: '0 12px 0 rgba(0,0,0,0.3)', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 24}}>
 					<span style={{fontFamily: "'Montserrat', sans-serif", fontWeight: 900, fontSize: 60, color: '#fff'}}>ПОДПИСАТЬСЯ</span>
 				</div>
 			)}
-			<Emo n="bell" x={1380} y={710} s={150} at={sub + 6} rot={Math.sin(f / 2) * 12} />
-			<Txt x={960} y={170} size={50} at={k(48, 'много')} box={YEL}>
+			<Emo n="bell" x={1610} y={710} s={150} at={sub + 6} rot={Math.sin(f / 2) * 12} />
+			<Txt x={1220} y={170} size={50} at={more + 4} box={YEL}>
 				ЧАСТЬ 2 — СКОРО
 			</Txt>
+			<OutroChobi first={48} />
 		</Fact>
 	);
 };

@@ -3,6 +3,7 @@
 import React from 'react';
 import {Audio, interpolate, Sequence, staticFile} from 'remotion';
 import type {Remap} from '../edit';
+import {PEEKS} from './chobi';
 import {FACTS} from './scenes';
 import {shotStart as s, SHOTS} from './timeline';
 import {HAS_VOICE, VOICE, w, wNth} from './voice';
@@ -93,6 +94,8 @@ const CUES: Cue[] = [
 	{at: s(46) + wNth(46, 'ещё', 1), file: 'cloth', vol: 0.3},
 	{at: at(46, 'сорок'), file: 'swell', vol: 0.25, len: 40},
 	{at: at(47, 'подожду'), file: 'tick', vol: 0.25, len: 60},
+	// Чоби выглядывает
+	...PEEKS.map((p) => ({at: p.from, file: 'pop', vol: 0.3})),
 	// финал
 	{at: at(48, 'взорвал'), file: 'boom', vol: 0.3},
 	{at: at(48, 'подпишись'), file: 'pop', vol: 0.35},

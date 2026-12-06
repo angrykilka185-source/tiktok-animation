@@ -8,6 +8,7 @@ import {SFXX1} from './SFX';
 import {shotStart, SHOTS, TOTAL} from './timeline';
 import {VOICE_CAPTIONS} from './voice';
 import {INTRO, Intro, IntroAudio} from './intro';
+import {ChobiPeeks} from './chobi';
 
 // «Факты, которые звучат как ложь, но это правда» — 16:9; the picture follows the voice (scripts/fit-voiceover.py --part x1)
 export const RX1 = makeRemap(edit as never, TOTAL);
@@ -56,6 +57,9 @@ export const Fakty: React.FC = () => (
 			body={
 				<AbsoluteFill>
 					<FaktyScenes />
+					<Retimed r={RX1} newFrom={0} oldFrom={0} oldDur={TOTAL}>
+						<ChobiPeeks />
+					</Retimed>
 					<Captions captions={CAPS} wide solid />
 				</AbsoluteFill>
 			}

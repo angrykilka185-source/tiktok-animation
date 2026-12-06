@@ -1,7 +1,9 @@
 // «Факты» — the signature intro (≈2.8 s, after the hook): a flash, speed lines, a huge «ФАКТЫ» slams in,
-// «которые звучат как ложь», the faces, the stamp «НО ЭТО ПРАВДА», and a zoom into the first fact.
+// «которые звучат как ложь», the faces, Чоби pops up in the corner and waves, the stamp «НО ЭТО ПРАВДА», and a zoom
+// into the first fact.
 import React from 'react';
 import {AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame} from 'remotion';
+import {IntroChobi} from './chobi';
 import {Emo, FONT, GRN, Stamp, YEL, c01, ease, sp} from './kit';
 
 export const INTRO = 84;
@@ -30,6 +32,7 @@ export const Intro: React.FC = () => {
 						<span style={{fontFamily: FONT, fontWeight: 900, fontSize: 290, color: YEL, WebkitTextStroke: '22px #111', paintOrder: 'stroke fill', textShadow: '0 18px 0 rgba(0,0,0,0.45)', letterSpacing: 6}}>ФАКТЫ</span>
 					</div>
 				)}
+				<IntroChobi />
 				{f >= 14 && (
 					<div style={{position: 'absolute', top: 600, width: 1920, textAlign: 'center', transform: `translateY(${(1 - sp(f, 14, 220)) * 80}px) rotate(-2deg)`, opacity: c01((f - 14) / 4)}}>
 						<span style={{display: 'inline-block', fontFamily: FONT, fontWeight: 900, fontSize: 72, color: '#fff', background: '#111', padding: '10px 36px', borderRadius: 16, boxShadow: '0 10px 0 rgba(0,0,0,0.4)'}}>КОТОРЫЕ ЗВУЧАТ КАК ЛОЖЬ</span>
@@ -37,7 +40,7 @@ export const Intro: React.FC = () => {
 				)}
 				<Emo n="exploding-head" x={175} y={250} s={220} at={18} rot={-12} bob={8} />
 				<Emo n="face-screaming-in-fear" x={1745} y={250} s={210} at={22} rot={10} bob={8} />
-				<Emo n="red-question-mark" x={380} y={760} s={170} at={26} rot={-18} />
+				<Emo n="red-question-mark" x={1765} y={575} s={150} at={26} rot={16} />
 				<Emo n="red-exclamation-mark" x={1540} y={770} s={170} at={28} rot={16} />
 				<Stamp x={960} y={860} at={34} text="НО ЭТО ПРАВДА" color={GRN} size={84} rot={-6} />
 			</AbsoluteFill>

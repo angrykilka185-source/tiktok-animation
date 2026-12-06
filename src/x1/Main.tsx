@@ -81,6 +81,7 @@ export const Fakty: React.FC = () => (
 export const FaktyAudio: React.FC = () => (
 	<AbsoluteFill style={{background: '#000'}}>
 		<SFXX1 r={RX1} />
-		<IntroSound from={INTRO_AT} />
+		{/* at gain 1 the intro's sounds sit ≈3 dB under the narration: lifted to its loudness */}
+		<IntroSound from={INTRO_AT} gain={1.35} />
 	</AbsoluteFill>
 );

@@ -52,6 +52,7 @@ import {SHORTS as U_SHORTS, shortDuration as uShortDuration, UtonutShort, Utonut
 import {CoverUtonut} from './covers/Utonut';
 import {NevozmozhnoeSheet} from './z6/sheet';
 import {CoverNevozmozhnoe} from './covers/Nevozmozhnoe';
+import {CoverFakty} from './covers/Fakty';
 import {Nevozmozhnoe, NevozmozhnoeAudio, RZ6} from './z6/Main';
 import {Povezlo, PovezloAudio, RZ7} from './z7/Main';
 import {FAKTY_TOTAL, Fakty, FaktyAudio} from './x1/Main';
@@ -133,6 +134,7 @@ export const RemotionRoot: React.FC = () => (
 		<Composition id="Nevozmozhnoe" component={Nevozmozhnoe} durationInFrames={RZ6.total} fps={FPS} width={1920} height={1080} />
 		<Composition id="NevozmozhnoeAudio" component={NevozmozhnoeAudio} durationInFrames={RZ6.total} fps={FPS} width={1920} height={1080} />
 		<Composition id="CoverNevozmozhnoe" component={CoverNevozmozhnoe} durationInFrames={1} fps={FPS} width={1280} height={720} />
+		<Composition id="CoverFakty" component={CoverFakty} durationInFrames={1} fps={FPS} width={1280} height={720} />
 		<Composition id="Povezlo" component={Povezlo} durationInFrames={RZ7.total} fps={FPS} width={1920} height={1080} />
 		<Composition id="PovezloAudio" component={PovezloAudio} durationInFrames={RZ7.total} fps={FPS} width={1920} height={1080} />
 		<Composition id="Fakty" component={Fakty} durationInFrames={FAKTY_TOTAL} fps={FPS} width={1920} height={1080} />

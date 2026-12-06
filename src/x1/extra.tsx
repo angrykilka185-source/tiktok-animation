@@ -245,53 +245,24 @@ const X07: React.FC = () => {
 };
 
 const X08: React.FC = () => {
+	// the burrow: the wombat runs in and shuts the door with its bottom
 	const f = useCurrentFrame();
 	const k = useK(8);
-	const sw = k('вомбата', -4);
-	if (f < sw) {
-		// the gut: stiff and soft bands; a lump goes through and comes out with edges
-		const p = c01(f / Math.max(1, sw - 6));
-		const bx = lerp(220, 1700, p);
-		const sq = c01((p - 0.15) / 0.7);
-		return (
-			<>
-				<Svg>
-					<rect x={140} y={440} width={1640} height={150} rx={75} fill="#f7c1cc" stroke="#b34d66" strokeWidth={8} />
-					{Array.from({length: 11}, (_, i) => (
-						<rect key={i} x={230 + i * 140} y={448} width={58} height={134} fill="#d9667f" opacity={0.75} />
-					))}
-					<rect x={bx - 46} y={469} width={92} height={92} rx={46 * (1 - sq) + 6} fill="#7a4f2a" stroke="#4e3018" strokeWidth={5} />
-				</Svg>
-				<Txt x={960} y={320} size={56} at={2}>
-					КИШЕЧНИК ВОМБАТА
-				</Txt>
-				<Txt x={960} y={720} size={46} at={k('упругости')} box={YEL}>
-					СТЕНКИ ТО ТВЁРДЫЕ, ТО МЯГКИЕ
-				</Txt>
-				<Txt x={1480} y={820} size={44} at={k('грани')} box={GRN}>
-					ВОТ И ГРАНИ!
-				</Txt>
-			</>
-		);
-	}
-	// the burrow: the wombat runs in and shuts the door with its bottom
-	const g = f - sw;
-	const tRun = k('гонятся');
+	const tRun = k('погони');
 	const tIn = k('нору');
 	const tDoor = k('дверью');
 	const wx = f < tRun ? 640 : lerp(640, 1150, c01((f - tRun) / Math.max(1, tIn - tRun)));
 	const inside = f >= tIn;
 	const fx = f < tRun ? -300 : lerp(-300, 900, c01((f - tRun) / Math.max(1, tDoor - tRun + 2)));
-	const zoom = ease(g / 7);
 	return (
-		<AbsoluteFill style={{transform: `scale(${1.12 - 0.12 * zoom})`, opacity: c01(g / 3)}}>
+		<>
 			<Svg>
 				<Ground y={760} c="#4f8a2b" edge="#3f7322" />
 				<path d="M 860,780 Q 1000,360 1400,360 Q 1800,360 1960,700 L 1960,800 Z" fill="#5f9e35" />
 				<ellipse cx={1180} cy={680} rx={120} ry={96} fill="#2b1a0e" />
 				{!inside && (
 					<g transform={`translate(${wx},770) scale(-3,3) translate(-80,-98)`}>
-						<WombatBody ph={f >= tRun ? g * 0.6 : 0} />
+						<WombatBody ph={f >= tRun ? f * 0.6 : 0} />
 					</g>
 				)}
 				{inside && (
@@ -308,7 +279,7 @@ const X08: React.FC = () => {
 			</Txt>
 			{f >= tDoor && <Emo n="collision" x={1010} y={640} s={150} at={tDoor} out={tDoor + 14} />}
 			<Stamp x={1500} y={470} at={tDoor} text="ВХОД ЗАКРЫТ" color={RED} size={70} rot={-7} />
-		</AbsoluteFill>
+		</>
 	);
 };
 
@@ -344,7 +315,7 @@ const X10: React.FC = () => {
 					<circle cx={0} cy={690} r={56} fill="#e63946" stroke="#2b2d42" strokeWidth={7} />
 				</g>
 				{/* the lead */}
-				<g transform="translate(760,700)">
+				<g transform="translate(990,700)">
 					<ellipse cx={0} cy={0} rx={130 + 120 * melt} ry={12 + 10 * melt} fill="#6c757d" opacity={melt} />
 					<rect x={-130 + 10 * melt} y={-80 * (1 - melt) - 10} width={260 - 20 * melt} height={80 * (1 - melt) + 10} rx={8} fill="#adb5bd" stroke="#495057" strokeWidth={5} />
 				</g>
@@ -363,12 +334,8 @@ const X10: React.FC = () => {
 			<Txt x={330} y={812} size={50} at={k('пятьсот')} box={RED} ink="#fff">
 				≈ 465 °C
 			</Txt>
-			<Txt x={760} y={530} size={44} at={k('свинец')}>
+			<Txt x={990} y={530} size={44} at={k('свинец')}>
 				{'СВИНЕЦ\nПЛАВИТСЯ'}
-			</Txt>
-			<Emo n="diving-mask" x={1180} y={300} s={150} at={k('давление')} />
-			<Txt x={1180} y={470} size={40} at={k('давление', 3)} box={YEL}>
-				{'КАК НА ГЛУБИНЕ\n≈ 1 КМ'}
 			</Txt>
 			<Txt x={1600} y={820} size={40} at={k('Венера', 3)}>
 				«ВЕНЕРА-13»
@@ -390,10 +357,7 @@ const X11: React.FC = () => {
 			<Emo n="hibiscus" x={330} y={420} s={200} at={2} />
 			<Arrow x1={450} y1={420} x2={590} y2={420} at={k('плод')} bend={0.1} color="#fff" w={14} />
 			<Emo n="banana" x={720} y={420} s={240} at={k('плод', 4)} />
-			<Txt x={530} y={640} size={48} at={k('цветка')} box={YEL}>
-				1 ЦВЕТОК → 1 ПЛОД
-			</Txt>
-			<Txt x={530} y={770} size={42} at={k('семена')}>
+			<Txt x={530} y={680} size={44} at={k('семена')} box={YEL}>
 				{'СЕМЕНА —\nВНУТРИ МЯКОТИ'}
 			</Txt>
 			<Svg>
@@ -442,15 +406,12 @@ const X14: React.FC = () => {
 			<Txt x={750} y={220} size={54} at={k('меньше')} box={YEL}>
 				МЕНЬШЕ ЛУНЫ
 			</Txt>
-			<Txt x={750} y={815} size={44} at={k('Россия')} box={GRN}>
-				ПЛОЩАДЬ ≈ КАК У РОССИИ
-			</Txt>
 			<Emo n="girl" x={1560} y={520} s={250} at={k('одиннадцатилетняя')} />
 			<Txt x={1560} y={720} size={54} at={k('школьница')} box={YEL}>
 				11 ЛЕТ
 			</Txt>
-			<Emo n="speech-balloon" x={1640} y={270} s={260} at={k('предложила')} />
-			<Txt x={1640} y={262} size={40} at={k('предложила', 3)} color="#1d3557">
+			<Emo n="speech-balloon" x={1640} y={270} s={260} at={k('Англии')} />
+			<Txt x={1640} y={262} size={40} at={k('Англии', 3)} color="#1d3557">
 				ПЛУТОН!
 			</Txt>
 			<Emo n="thumbs-up" x={1790} y={560} s={130} at={k('понравилась')} />
@@ -473,15 +434,15 @@ const X15: React.FC = () => {
 	const f = useCurrentFrame();
 	const k = useK(15);
 	const t9 = k('девять');
-	const free = f >= k('сами');
+	const free = f >= k('щупальце', 6);
 	return (
 		<>
 			<Emo n="droplet" x={320} y={360} s={170} at={2} />
-			<Txt x={320} y={520} size={52} at={k('медь')} box={YEL}>
+			<Txt x={320} y={520} size={52} at={k('меди')} box={YEL}>
 				МЕДЬ
 			</Txt>
-			<Emo n="droplet" x={640} y={360} s={170} at={k('железо')} filter="hue-rotate(155deg) saturate(1.8)" />
-			<Txt x={640} y={520} size={44} at={k('железо', 2)}>
+			<Emo n="droplet" x={640} y={360} s={170} at={k('железа')} filter="hue-rotate(155deg) saturate(1.8)" />
+			<Txt x={640} y={520} size={44} at={k('железа', 2)}>
 				{'ЖЕЛЕЗО\n(У НАС)'}
 			</Txt>
 			<Emo n="octopus" x={1350} y={500} s={420} at={2} bob={8} />
@@ -542,7 +503,7 @@ const X18: React.FC = () => {
 			<Txt x={480} y={230} size={56} at={2} box={YEL}>
 				АЦТЕКИ
 			</Txt>
-			<Txt x={480} y={800} size={46} at={k('испанцы')} box={RED} ink="#fff">
+			<Txt x={480} y={800} size={46} at={k('пасть', 6)} box={RED} ink="#fff">
 				1521 — ИСПАНЦЫ
 			</Txt>
 			<Emo n="classical-building" x={1440} y={520} s={330} at={2} />
@@ -564,8 +525,8 @@ const X19: React.FC = () => {
 	return (
 		<>
 			<Emo n="dna" x={400} y={390} s={290} at={2} />
-			<Cross x={400} y={390} s={170} at={k('сломан')} />
-			<Txt x={400} y={640} size={46} at={k('сломан', 3)} box={YEL}>
+			<Cross x={400} y={390} s={170} at={8} />
+			<Txt x={400} y={640} size={46} at={11} box={YEL}>
 				{'ГЕН СЛАДКОГО\nСЛОМАН'}
 			</Txt>
 			<Emo n="cat" x={1050} y={380} s={240} at={k('домашнего')} />
@@ -592,9 +553,8 @@ const X21: React.FC = () => {
 			<Emo n="honey-pot" x={470} y={520} s={380} at={2} bob={6} />
 			{(
 				[
-					['droplet', 'МАЛО ВОДЫ', 'воды', 260],
-					['candy', 'МНОГО САХАРА', 'сахара', 390],
-					['lemon', 'КИСЛЫЙ', 'кислый', 520],
+					['droplet', 'МАЛО ВОДЫ', 'воды', 300],
+					['candy', 'МНОГО САХАРА', 'сахара', 440],
 				] as const
 			).map(([e, t, key, y]) => (
 				<React.Fragment key={key}>
@@ -629,7 +589,7 @@ const X24: React.FC = () => {
 	const f = useCurrentFrame();
 	const k = useK(24);
 	const t0 = k('деревья');
-	const tCity = k('города');
+	const tCity = k('городов');
 	return (
 		<>
 			<Emo n="person-standing" x={320} y={500} s={320} at={2} />
@@ -645,8 +605,8 @@ const X24: React.FC = () => {
 				return <Emo key={i} n={(i + r) % 3 ? 'deciduous-tree' : 'evergreen-tree'} x={760 + c * 140 + (r % 2) * 40} y={260 + r * 125} s={120} at={t0 + i * 0.7} op={1 - gone} />;
 			})}
 			<Emo n="cityscape" x={1490} y={420} s={260} at={tCity + 6} />
-			<Emo n="tractor" x={1490} y={690} s={170} at={k('поля')} />
-			<Txt x={1240} y={815} size={44} at={k('наполовину')} box={RED} ink="#fff">
+			<Emo n="tractor" x={1490} y={690} s={170} at={k('полей')} />
+			<Txt x={1240} y={815} size={44} at={k('вдвое')} box={RED} ink="#fff">
 				ДЕРЕВЬЕВ — ПОЧТИ ВДВОЕ МЕНЬШЕ
 			</Txt>
 		</>
@@ -662,7 +622,7 @@ const X25: React.FC = () => {
 	const p = c01((f - tM) / Math.max(1, t4 - tM));
 	const h = lerp(10, 16, ease(p));
 	const glow = 0.12 + 0.75 * p;
-	const tc = k('клеток');
+	const tc = k('клетках');
 	return (
 		<>
 			<Svg>
@@ -705,7 +665,6 @@ const X25: React.FC = () => {
 };
 
 // ------------------------------------------------------------------------------- 13. выдры
-const FUR = Array.from({length: 70}, (_, i) => [((i * 37) % 240) + 10, ((i * 71) % 230) + 15, ((i * 13) % 50) - 25]);
 const X29: React.FC = () => {
 	const f = useCurrentFrame();
 	const k = useK(29);
@@ -721,17 +680,13 @@ const X29: React.FC = () => {
 				{f >= tC && <EmoG n="oyster" x={882} y={470 - Math.sin(ph * Math.PI) * 60} s={84} rot={-20} />}
 				{hit && <EmoG n="collision" x={882} y={500} s={90} />}
 				<Sea y={640} f={f} />
-				{f >= k('мех') && (
-					<PopG x={1520} y={330} at={k('мех')}>
-						<rect x={-130} y={-130} width={260} height={260} rx={30} fill="#6b4226" stroke="#fff" strokeWidth={8} />
-						{FUR.map(([x, y, a], i) => (
-							<line key={i} x1={x - 130} y1={y - 130} x2={x - 130 + a * 0.3} y2={y - 130 - 26} stroke={i % 2 ? '#8c5a35' : '#3d2414'} strokeWidth={4} strokeLinecap="round" />
-						))}
-					</PopG>
-				)}
 			</Svg>
-			<Txt x={1520} y={540} size={38} at={k('ста')} box={YEL}>
-				{'100 000+ ВОЛОСКОВ\nНА 1 СМ²'}
+			<Txt x={1480} y={330} size={44} at={k('кармашке')} box={YEL}>
+				КАРМАШЕК ПОД ЛАПОЙ
+			</Txt>
+			<Arrow x1={1330} y1={380} x2={990} y2={540} at={k('кармашке', 3)} bend={0.2} color="#fff" w={12} />
+			<Txt x={1480} y={800} size={44} at={k('колет', 2)} box={GRN}>
+				РАКУШКИ — НА ЖИВОТЕ
 			</Txt>
 			<Txt x={520} y={300} size={48} at={tR} box={GRN}>
 				ЛЮБИМЫЙ КАМЕНЬ
@@ -786,8 +741,8 @@ const X30: React.FC = () => {
 const X33: React.FC = () => {
 	const f = useCurrentFrame();
 	const k = useK(33);
-	const t0 = k('пить');
-	const t1 = k('воды', 0, 0);
+	const t0 = k('пьёт');
+	const t1 = k('литров');
 	const p = c01((f - t0) / Math.max(1, t1 - t0));
 	const lvl = 420 * ease(p);
 	return (
@@ -831,7 +786,7 @@ const X35: React.FC = () => {
 			</Txt>
 			<Cross x={960} y={420} s={200} at={k('патент', 8)} />
 			<Svg>
-				<PopG x={1480} y={300} at={k('аптеке')}>
+				<PopG x={1480} y={300} at={k('Уокер', 6)}>
 					<rect x={-200} y={-64} width={400} height={128} rx={18} fill="#fff" stroke="#1f8a50" strokeWidth={8} />
 					<rect x={-176} y={-22} width={64} height={44} fill="#1f8a50" />
 					<rect x={-166} y={-32} width={44} height={64} fill="#1f8a50" />
@@ -877,9 +832,9 @@ const X37: React.FC = () => {
 			<Txt x={1590} y={580} size={44} at={k('полчаса')} box={YEL}>
 				≈ 30 МИН В СУТКИ
 			</Txt>
-			{f >= k('урывками') && (
+			{f >= k('сутки') && (
 				<Svg>
-					<Zzz x={1660} y={300} at={k('урывками')} f={f} />
+					<Zzz x={1660} y={300} at={k('сутки')} f={f} />
 				</Svg>
 			)}
 		</>
@@ -890,20 +845,9 @@ const X37: React.FC = () => {
 const X39: React.FC = () => {
 	const f = useCurrentFrame();
 	const k = useK(39);
-	const tw = k('воды');
-	const b = f >= tw ? sp(f, tw, 120) : 0;
 	return (
 		<>
 			<Emo n="astronaut" x={500} y={470} s={400} at={2} />
-			{b > 0 && (
-				<Svg>
-					<circle cx={540} cy={420} r={46 * b} fill="#8fd3ff" opacity={0.55} stroke="#e8f8ff" strokeWidth={4} />
-					<circle cx={526} cy={404} r={12 * b} fill="#fff" opacity={0.8} />
-				</Svg>
-			)}
-			<Txt x={500} y={750} size={42} at={k('Хэдфилд')}>
-				КРИС ХЭДФИЛД · МКС
-			</Txt>
 			<Emo n="person-standing" x={1230} y={540} s={290} at={k('выше')} />
 			<Emo n="person-standing" x={1560} y={520} s={330} at={k('выше', 4)} />
 			<Arrow x1={1700} y1={560} x2={1700} y2={330} at={k('пяти')} bend={0} color={GRN} w={12} />
@@ -921,12 +865,12 @@ const X39: React.FC = () => {
 const X40: React.FC = () => {
 	const f = useCurrentFrame();
 	const k = useK(40);
-	const tL = k('Садятся');
+	const tL = k('пробуют');
 	const fly = c01((f - (tL - 14)) / 16);
 	const bx = lerp(1760, 880, ease(fly));
 	const by = lerp(160, 470, ease(fly)) - Math.sin(fly * Math.PI) * 60;
 	const flap = fly < 1 ? 0.55 + 0.45 * Math.abs(Math.sin(f / 2)) : 1;
-	const tE = k('проверяют');
+	const tE = k('понравится');
 	return (
 		<>
 			<Svg>
@@ -981,8 +925,8 @@ const X42: React.FC = () => {
 			</Svg>
 			<Emo n="chess-pawn" x={420} y={600} s={90} at={2} />
 			<Emo n="chess-pawn" x={590} y={370} s={90} at={4} />
-			<Emo n="chart-increasing" x={1700} y={250} s={150} at={k('быстро')} />
-			<Txt x={1300} y={300} size={40} at={k('одного')}>
+			<Emo n="chart-increasing" x={1700} y={250} s={150} at={k('восемьдесят', 4)} />
+			<Txt x={1300} y={300} size={40} at={k('первого')}>
 				ПОСЛЕ 1 ХОДА
 			</Txt>
 			<Txt x={1300} y={430} size={120} at={k('четыреста')} box={YEL}>
@@ -1029,13 +973,8 @@ const X44: React.FC = () => {
 			<Txt x={760} y={215} size={50} at={tS + 2} box={YEL}>
 				АТОМ = СТАДИОН
 			</Txt>
-			<Txt x={1610} y={300} size={44} at={k('пустота')} box={RED} ink="#fff">
+			<Txt x={1600} y={540} size={52} at={k('пустой')} box={RED} ink="#fff">
 				{'ПОЧТИ ВСЁ —\nПУСТОТА'}
-			</Txt>
-			<Emo n="bust-in-silhouette" x={1500} y={560} s={180} at={k('ты')} />
-			<Emo n="chair" x={1720} y={590} s={180} at={k('стул')} />
-			<Txt x={1610} y={770} size={42} at={k('вокруг')}>
-				И ВСЁ ВОКРУГ
 			</Txt>
 		</>
 	);
@@ -1066,8 +1005,8 @@ const X46: React.FC = () => {
 			<Txt x={1280} y={780} size={52} at={tU} box={RED} ink="#fff">
 				БОЛЬШЕ ВСЕЙ ВСЕЛЕННОЙ
 			</Txt>
-			<Emo n="abacus" x={1700} y={250} s={150} at={k('математика')} />
-			<Txt x={1280} y={175} size={46} at={k('математика', 2)}>
+			<Emo n="abacus" x={1700} y={250} s={150} at={k('раза', 2)} />
+			<Txt x={1280} y={175} size={46} at={k('раза', 4)}>
 				0,1 ММ × 2¹⁰³
 			</Txt>
 		</>

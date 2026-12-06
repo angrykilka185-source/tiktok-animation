@@ -7,7 +7,6 @@ import React from 'react';
 import {AbsoluteFill} from 'remotion';
 import {Cleo} from '../x1/anim';
 
-const HEAVY = "'Montserrat', 'DejaVu Sans', sans-serif";
 const YEL = '#ffd60a';
 const INK = '#111111';
 const RED = '#ff2d2d';
@@ -31,15 +30,15 @@ const PHONE = (
 	</g>
 );
 
-// big words with a thick black edge and a drop shadow
-const Word: React.FC<{x: number; y: number; size: number; w: number; text: string; fill?: string; rot?: number}> = ({x, y, size, w, text, fill = YEL, rot = 0}) => {
-	const common = {x, y, fontSize: size, textLength: w, lengthAdjust: 'spacingAndGlyphs' as const, textAnchor: 'middle' as const, strokeLinejoin: 'round' as const};
+// big straight words: a heavy display face at its own proportions (no squeezing), a thick black edge, a drop shadow
+const Word: React.FC<{x: number; y: number; size: number; text: string; fill?: string}> = ({x, y, size, text, fill = YEL}) => {
+	const common = {x, fontSize: size, textAnchor: 'middle' as const, strokeLinejoin: 'round' as const, letterSpacing: -size * 0.01};
 	return (
-		<g fontFamily={HEAVY} fontWeight={900} transform={`rotate(${rot},${x},${y})`}>
-			<text {...common} y={y + size * 0.08} fill="rgba(0,0,0,0.55)" stroke="rgba(0,0,0,0.55)" strokeWidth={size * 0.2}>
+		<g fontFamily="'Inter Display', 'Inter', sans-serif" fontWeight={900}>
+			<text {...common} y={y + size * 0.07} fill="rgba(0,0,0,0.55)" stroke="rgba(0,0,0,0.55)" strokeWidth={size * 0.18}>
 				{text}
 			</text>
-			<text {...common} fill={fill} stroke={INK} strokeWidth={size * 0.16} paintOrder="stroke">
+			<text {...common} y={y} fill={fill} stroke={INK} strokeWidth={size * 0.14} paintOrder="stroke">
 				{text}
 			</text>
 		</g>
@@ -58,7 +57,7 @@ const Pyramid: React.FC<{x: number; base: number; h: number; w: number}> = ({x, 
 
 export const CoverFakty: React.FC = () => {
 	// Cleopatra is drawn mirrored around CX, so her left hand (the phone) is on the right of the picture
-	const CX = 330;
+	const CX = 285;
 	const S = 1.3;
 	return (
 		<AbsoluteFill style={{background: '#2a1450', overflow: 'hidden'}}>
@@ -94,7 +93,7 @@ export const CoverFakty: React.FC = () => {
 				{Array.from({length: 18}, (_, i) => (
 					<path key={i} d="M 0,0 L 900,-60 L 900,60 Z" fill="#ffe08a" opacity={0.1} transform={`translate(760,420) rotate(${i * 20})`} />
 				))}
-				<circle cx={760} cy={420} r={210} fill="url(#cfSun)" />
+				<circle cx={720} cy={420} r={210} fill="url(#cfSun)" />
 				{/* the pyramids */}
 				<Pyramid x={1010} base={600} h={400} w={640} />
 				<Pyramid x={1240} base={610} h={250} w={400} />
@@ -103,7 +102,7 @@ export const CoverFakty: React.FC = () => {
 				<path d="M 0,580 Q 320,560 640,585 T 1280,580 L 1280,720 L 0,720 Z" fill="#e9b663" />
 				<path d="M 0,640 Q 400,612 800,642 T 1280,636 L 1280,720 L 0,720 Z" fill="#dca350" />
 				{/* the selfie flash */}
-				<g transform="translate(655,205)">
+				<g transform="translate(610,205)">
 					{Array.from({length: 12}, (_, i) => (
 						<path key={i} d="M 0,-16 L 190,0 L 0,16 Z" fill="#ffffff" opacity={0.7} transform={`rotate(${i * 30 + 8})`} />
 					))}
@@ -126,11 +125,11 @@ export const CoverFakty: React.FC = () => {
 				<rect width={1280} height={720} fill="url(#cfVig)" />
 				{/* the phone in a red circle */}
 				<g fill="none" stroke={RED} strokeLinecap="round">
-					<ellipse cx={655} cy={210} rx={122} ry={178} strokeWidth={13} transform="rotate(-8 655 210)" />
-					<path d="M 560,70 Q 640,22 735,40" strokeWidth={9} opacity={0.9} />
+					<ellipse cx={610} cy={210} rx={122} ry={178} strokeWidth={13} transform="rotate(-8 610 210)" />
+					<path d="M 515,70 Q 595,22 690,40" strokeWidth={9} opacity={0.9} />
 				</g>
-				<Word x={1050} y={150} size={118} w={320} text="ЭТО" rot={-4} />
-				<Word x={1048} y={290} size={124} w={400} text="ПРАВДА?!" rot={-4} />
+				<Word x={1008} y={170} size={98} text="ЭТО" fill="#ffffff" />
+				<Word x={1008} y={290} size={98} text="ПРАВДА?!" />
 			</svg>
 		</AbsoluteFill>
 	);

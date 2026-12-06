@@ -6,12 +6,15 @@ import type {Remap} from '../edit';
 import {PEEKS} from './chobi';
 import {FACTS, WOMBAT_DROPS} from './scenes';
 import {shotStart as s, SHOTS} from './timeline';
-import {HAS_VOICE, VOICE, w, wNth} from './voice';
+import {HAS_VOICE, VOICE, w, w2, wCut, wNth} from './voice';
+import {EXTRAS} from './extra';
 
 type Cue = {at: number; file: string; vol?: number; len?: number};
 type Bed = {from: number; to: number; file: string; vol: number; fade?: number};
 const end = (n: number) => s(n) + SHOTS[n - 1].duration;
 const at = (n: number, word: string | number, add = 0) => s(n) + w(n, word, add);
+// a word of the new (second) paragraph of shot n's line
+const at2 = (n: number, word: string, add = 0, nth = 0) => s(n) + w2(n, word, add, nth);
 
 const CUES: Cue[] = [
 	// a new fact slides in; its second paragraph snaps in
@@ -98,6 +101,39 @@ const CUES: Cue[] = [
 	{at: s(46) + wNth(46, 'ещё', 1), file: 'cloth', vol: 0.3},
 	{at: at(46, 'сорок'), file: 'swell', vol: 0.25, len: 40},
 	{at: at(47, 'подожду'), file: 'tick', vol: 0.25, len: 60},
+	// the long version: the new paragraphs come in with a whoosh, and their beats
+	...EXTRAS.map(([n]) => ({at: s(n) + wCut(n) - 3, file: 'whoosh', vol: 0.22})),
+	{at: at2(3, 'высоким'), file: 'glint', vol: 0.3},
+	{at: at2(4, 'египтянкой'), file: 'stamp', vol: 0.4},
+	{at: at2(6, 'четырёхсот'), file: 'pop', vol: 0.25},
+	{at: at2(7, 'послания'), file: 'message', vol: 0.3},
+	{at: at2(7, 'шарика'), file: 'ball', vol: 0.3},
+	{at: at2(8, 'гонятся'), file: 'paws', vol: 0.25, len: 50},
+	{at: at2(8, 'дверью'), file: 'bump', vol: 0.4},
+	{at: at2(8, 'дверью'), file: 'stamp', vol: 0.35},
+	{at: at2(10, 'пятьсот', -8), file: 'sizzle', vol: 0.2, len: 50},
+	{at: at2(10, 'рекорд'), file: 'stamp', vol: 0.4},
+	{at: at2(11, 'точки'), file: 'glint', vol: 0.3},
+	{at: at2(14, 'понравилась'), file: 'lift_ding', vol: 0.3},
+	{at: at2(15, 'девять'), file: 'pop', vol: 0.3},
+	{at: at2(18, 'пасть'), file: 'crash', vol: 0.3},
+	{at: at2(19, 'сломан'), file: 'decline', vol: 0.25},
+	{at: at2(21, 'выживают'), file: 'hiss', vol: 0.2, len: 30},
+	{at: at2(24, 'города'), file: 'twig', vol: 0.25},
+	{at: at2(25, 'клеток'), file: 'shimmer', vol: 0.25},
+	{at: at2(29, 'колет'), file: 'knock', vol: 0.3, len: 60},
+	{at: at2(30, 'ноль'), file: 'boom', vol: 0.3},
+	{at: at2(30, 'обстрел', 6), file: 'boom', vol: 0.25},
+	{at: at2(30, 'обстрел', 14), file: 'boom', vol: 0.25},
+	{at: at2(30, 'сбежал'), file: 'whoosh', vol: 0.25},
+	{at: at2(33, 'пить'), file: 'pour', vol: 0.25, len: 60},
+	{at: at2(35, 'разбогатели'), file: 'coin', vol: 0.35},
+	{at: at2(37, 'сердце'), file: 'heart', vol: 0.3, len: 50},
+	{at: at2(39, 'воды'), file: 'blub', vol: 0.3},
+	{at: at2(40, 'Садятся'), file: 'rustle', vol: 0.25},
+	{at: at2(42, 'восемьдесят'), file: 'abacus', vol: 0.3},
+	{at: at2(44, 'стадион'), file: 'whoosh', vol: 0.25},
+	{at: at2(46, 'Вселенной'), file: 'swell', vol: 0.25, len: 40},
 	// Чоби выглядывает
 	...PEEKS.map((p) => ({at: p.from, file: 'pop', vol: 0.3})),
 	// финал

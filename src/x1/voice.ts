@@ -3,7 +3,10 @@ import timings from './voice-timings.json';
 import {makeVoice, Timing, VoiceCfg} from '../voiceCore';
 import {shotStart} from './timeline';
 
-const T = ((timings as unknown as {lines?: Record<string, Timing>}).lines ?? {}) as Record<string, Timing>;
+// DRAFT: the long version's text is written but not voiced yet — every line gets estimated word timings (the old
+// timings belong to the short version's timeline); set false once the new voice-over is fitted
+const DRAFT = true;
+const T = (DRAFT ? {} : ((timings as unknown as {lines?: Record<string, Timing>}).lines ?? {})) as Record<string, Timing>;
 
 export const {VOICE, HAS_VOICE, VOICE_CAPTIONS} = makeVoice(cfg as VoiceCfg, T, shotStart, 'voice-x1');
 
@@ -32,4 +35,23 @@ export const wNth = (n: number, key: string, k: number, add = 0) => {
 export const wEnd = (n: number) => {
 	const line = VOICE.find((l) => l.shot === n);
 	return line ? line.at - shotStart(n) + Math.round(line.duration * 30) : 0;
+};
+
+// lines that hold two paragraphs carry `cut` — the number of words of the first one; the second is a new picture
+const cutOf = (n: number) => (VOICE.find((l) => l.shot === n) as {cut?: number} | undefined)?.cut ?? 0;
+// shot-local frame where the second paragraph of shot n's line starts
+export const wCut = (n: number, add = 0) => {
+	const line = VOICE.find((l) => l.shot === n);
+	const c = cutOf(n);
+	if (!line || !c) return 0;
+	return (line.words[Math.min(c, line.words.length - 1)]?.at ?? line.at) - shotStart(n) + add;
+};
+// the first (or the nth, from 0) word of the second paragraph of shot n that starts with key
+export const w2 = (n: number, key: string, add = 0, nth = 0) => {
+	const line = VOICE.find((l) => l.shot === n);
+	if (!line) return 0;
+	const c = clean(key);
+	const hits = line.words.slice(cutOf(n)).filter((x) => clean(x.w).startsWith(c));
+	const hit = hits[Math.min(nth, hits.length - 1)];
+	return (hit ? hit.at : line.at) - shotStart(n) + add;
 };

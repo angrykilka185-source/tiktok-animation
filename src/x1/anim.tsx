@@ -10,7 +10,7 @@ import {Emo, FONT, c01, ease, sp} from './kit';
 
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 const sm = (t: number) => (t <= 0 ? 0 : t >= 1 ? 1 : 0.5 - 0.5 * Math.cos(Math.PI * t));
-const Svg: React.FC<{children: React.ReactNode}> = ({children}) => (
+export const Svg: React.FC<{children: React.ReactNode}> = ({children}) => (
 	<svg width={1920} height={1080} viewBox="0 0 1920 1080" style={{position: 'absolute', inset: 0, overflow: 'visible'}}>
 		{children}
 	</svg>
@@ -18,7 +18,7 @@ const Svg: React.FC<{children: React.ReactNode}> = ({children}) => (
 
 const EM = EMOJI as Record<string, {body: string; w: number; h: number}>;
 // an emoji inside an svg, centred on (x, y), s px wide
-const EmoG: React.FC<{n: string; x: number; y: number; s: number; op?: number; rot?: number}> = ({n, x, y, s, op = 1, rot = 0}) => {
+export const EmoG: React.FC<{n: string; x: number; y: number; s: number; op?: number; rot?: number}> = ({n, x, y, s, op = 1, rot = 0}) => {
 	const e = EM[n];
 	if (!e || s <= 0) return null;
 	return (
@@ -194,7 +194,7 @@ export const SelfiePhoto: React.FC<{at: number}> = ({at}) => {
 };
 
 // ------------------------------------------------------------------------------------------------- вомбат -----
-const Cube3: React.FC<{x: number; y: number; s: number; rot?: number; c?: [string, string, string]}> = ({x, y, s, rot = 0, c = ['#8a5a2b', '#6b4420', '#a0703c']}) => (
+export const Cube3: React.FC<{x: number; y: number; s: number; rot?: number; c?: [string, string, string]}> = ({x, y, s, rot = 0, c = ['#8a5a2b', '#6b4420', '#a0703c']}) => (
 	<g transform={`translate(${x},${y}) rotate(${rot}) scale(${s / 40}) translate(-20,-21)`}>
 		<path d="M20 4 L36 12 L20 20 L4 12 Z" fill={c[2]} />
 		<path d="M4 12 L20 20 L20 38 L4 30 Z" fill={c[0]} />
@@ -202,7 +202,7 @@ const Cube3: React.FC<{x: number; y: number; s: number; rot?: number; c?: [strin
 	</g>
 );
 // the wombat of the still picture (viewBox 140 × 100, facing left), with its legs stepping
-const WombatBody: React.FC<{ph: number}> = ({ph}) => {
+export const WombatBody: React.FC<{ph: number}> = ({ph}) => {
 	const leg = (lx: number, a: number, c: string) => <rect x={lx} y={76} width={16} height={22} rx={6} fill={c} transform={`rotate(${Math.sin(a) * 24} ${lx + 8} 78)`} />;
 	return (
 		<g>
@@ -286,7 +286,7 @@ export const WombatWalk: React.FC<{from: number; to: number; drops: number[]; pi
 
 // --------------------------------------------------------------------------------------------------- выдры -----
 // one sea otter asleep on its back (from the side), head to the left; paw 0…1 — a front paw reaches out past its head
-const Otter: React.FC<{x: number; y: number; s: number; flip?: boolean; paw?: number; f: number; ph?: number}> = ({x, y, s, flip, paw = 0, f, ph = 0}) => {
+export const Otter: React.FC<{x: number; y: number; s: number; flip?: boolean; paw?: number; f: number; ph?: number}> = ({x, y, s, flip, paw = 0, f, ph = 0}) => {
 	const bob = Math.sin(f / 14 + ph) * 7;
 	const rot = Math.sin(f / 14 + ph + 0.8) * 2.5;
 	const px = lerp(-64, -206, paw);
@@ -313,7 +313,7 @@ const Otter: React.FC<{x: number; y: number; s: number; flip?: boolean; paw?: nu
 	);
 };
 // the sea in front of them: a wavy band over the lower half of the otters
-const Sea: React.FC<{y: number; f: number}> = ({y, f}) => {
+export const Sea: React.FC<{y: number; f: number}> = ({y, f}) => {
 	const pts = Array.from({length: 41}, (_, i) => {
 		const x = -60 + i * 51;
 		return `${x},${(y + Math.sin(x / 95 + f / 10) * 10 + Math.sin(x / 41 - f / 7) * 4).toFixed(1)}`;
@@ -325,7 +325,7 @@ const Sea: React.FC<{y: number; f: number}> = ({y, f}) => {
 		</g>
 	);
 };
-const Zzz: React.FC<{x: number; y: number; at: number; f: number}> = ({x, y, at, f}) => (
+export const Zzz: React.FC<{x: number; y: number; at: number; f: number}> = ({x, y, at, f}) => (
 	<>
 		{[0, 1, 2].map((i) => {
 			const t = ((f - at - i * 14) % 42) / 42;

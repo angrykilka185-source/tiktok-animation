@@ -7,7 +7,7 @@ import {armPose, Choby, mixArm, type ArmSpec, type Pose} from '../components/Cho
 import envJson from './env.json';
 import {Emo, c01, ease, sp} from './kit';
 import {shotStart} from './timeline';
-import {VOICE, w, wEnd} from './voice';
+import {VOICE, w, wCut, wEnd} from './voice';
 
 const ENV = envJson as Record<string, number[]>;
 
@@ -53,6 +53,8 @@ const CHIN: ArmSpec = {el: [118, -330], ha: [40, -440], hang: 140, fist: true}; 
 
 const gw = (n: number, word: string | number, add = 0) => shotStart(n) + w(n, word, add);
 const lineEnd = (n: number, add = 0) => shotStart(n) + wEnd(n) + add;
+// the long version appends a second paragraph to some lines: a peek there ducks away as its scene comes in
+const oldEnd = (n: number, add = 0) => (wCut(n) ? shotStart(n) + wCut(n) + 4 : lineEnd(n, add));
 
 // a few red hearts float up from (x, y), starting at frame `at` (g — the frame now)
 const Hearts: React.FC<{x: number; y: number; at: number; g: number}> = ({x, y, at, g}) => (
@@ -90,7 +92,7 @@ export const PEEKS: Peek[] = [
 	// the wombat's prize: «сначала смешат» — he laughs, «задуматься» — he thinks
 	{
 		from: gw(8, 'исследования', -14),
-		to: lineEnd(8, 14),
+		to: oldEnd(8, 14),
 		side: -1,
 		inner: [[0, 'down'], [gw(8, 'задуматься', -4), CHIN]],
 		outer: [[0, 'down'], [gw(8, 'смешат', -2), 'hip']],
@@ -103,7 +105,7 @@ export const PEEKS: Peek[] = [
 	// Плутон: «а из планет его уже успели выгнать» — a shrug
 	{
 		from: gw(14, 'планет', -14),
-		to: lineEnd(14, 18),
+		to: oldEnd(14, 18),
 		side: 1,
 		inner: [[0, 'down'], [gw(14, 'выгнать', -4), SHRUG]],
 		outer: [[0, 'down'], [gw(14, 'выгнать', -4), SHRUG]],
@@ -113,7 +115,7 @@ export const PEEKS: Peek[] = [
 	// «неплохо мы устроились» — the hands on the hips, proud
 	{
 		from: gw(24, 'Неплохо', -12),
-		to: lineEnd(24, 18),
+		to: oldEnd(24, 18),
 		side: 1,
 		inner: [[0, 'down'], [gw(24, 'Неплохо'), 'hip']],
 		outer: [[0, 'down'], [gw(24, 'Неплохо'), 'hip']],
@@ -134,7 +136,7 @@ export const PEEKS: Peek[] = [
 	// «у тебя шея жирафа. Просто очень короткая версия» — he stretches up, then ducks his head in
 	{
 		from: gw(37, 'шея', -14),
-		to: lineEnd(37, 16),
+		to: oldEnd(37, 16),
 		side: 1,
 		inner: [[0, 'down'], [gw(37, 'шея', -2), RAISE], [gw(37, 'короткая', -4), 'down']],
 		look: () => [0, 0],

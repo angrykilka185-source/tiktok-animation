@@ -7,7 +7,6 @@ import {FACTS} from './scenes';
 import {SFXX1} from './SFX';
 import {shotStart, SHOTS, TOTAL} from './timeline';
 import {VOICE_CAPTIONS} from './voice';
-import {INTRO, Intro, IntroAudio} from './intro';
 import {ChobiPeeks} from './chobi';
 
 // «Факты, которые звучат как ложь, но это правда» — 16:9; the picture follows the voice (scripts/fit-voiceover.py --part x1)
@@ -34,42 +33,20 @@ export const FaktyScenes: React.FC = () => (
 	</KickLayer>
 );
 
-// the signature intro is spliced in after the hook (the first paragraph): everything after it moves by INTRO frames
-export const HOOK_END = Math.round(RX1.fwd(shotStart(2)));
-export const FAKTY_TOTAL = RX1.total + INTRO;
-const Splice: React.FC<{body: React.ReactNode; intro: React.ReactNode}> = ({body, intro}) => (
-	<>
-		<Sequence from={0} durationInFrames={HOOK_END} name="Хук">
-			{body}
-		</Sequence>
-		<Sequence from={HOOK_END} durationInFrames={INTRO} name="Интро">
-			{intro}
-		</Sequence>
-		<Sequence from={HOOK_END + INTRO} durationInFrames={RX1.total - HOOK_END} name="Факты">
-			<Sequence from={-HOOK_END}>{body}</Sequence>
-		</Sequence>
-	</>
-);
+export const FAKTY_TOTAL = RX1.total;
 
 export const Fakty: React.FC = () => (
 	<AbsoluteFill style={{background: '#000'}}>
-		<Splice
-			body={
-				<AbsoluteFill>
-					<FaktyScenes />
-					<Retimed r={RX1} newFrom={0} oldFrom={0} oldDur={TOTAL}>
-						<ChobiPeeks />
-					</Retimed>
-					<Captions captions={CAPS} wide solid />
-				</AbsoluteFill>
-			}
-			intro={<Intro />}
-		/>
+		<FaktyScenes />
+		<Retimed r={RX1} newFrom={0} oldFrom={0} oldDur={TOTAL}>
+			<ChobiPeeks />
+		</Retimed>
+		<Captions captions={CAPS} wide solid />
 	</AbsoluteFill>
 );
 
 export const FaktyAudio: React.FC = () => (
 	<AbsoluteFill style={{background: '#000'}}>
-		<Splice body={<SFXX1 r={RX1} />} intro={<IntroAudio />} />
+		<SFXX1 r={RX1} />
 	</AbsoluteFill>
 );

@@ -3,10 +3,18 @@
 import React from 'react';
 import {AbsoluteFill, useCurrentFrame} from 'remotion';
 import {Arrow, Bar, Bg, Cam, Cross, Emo, GRN, Head, RED, Ring, SlideIn, Stamp, Txt, YEL, c01, ease, sp} from './kit';
-import {OutroChobi} from './chobi';
+import {CleoTourist, OtterRaft, OttersHold, SearchPhone, SelfiePhoto, SugarSmash, WombatWalk} from './anim';
+import {GreetChobi, OutroChobi} from './chobi';
 import {shotStart} from './timeline';
 import {w, wNth} from './voice';
 
+export const WOMBAT_DROPS = [
+	shotStart(7) + w(7, 'какает', 8),
+	shotStart(7) + w(7, 'кубиками', 2),
+	shotStart(7) + w(7, 'Ровными', 4),
+	shotStart(7) + wNth(7, 'кубиками', 1, 2),
+	...[0, 3, 6, 9, 12, 15].map((d) => shotStart(7) + w(7, 'сотни', d)),
+];
 const mk = (first: number) => (n: number, key: string | number, add = 0) => shotStart(n) - shotStart(first) + w(n, key, add);
 const beatOf = (first: number) => shotStart(first + 1) - shotStart(first);
 
@@ -182,20 +190,20 @@ const S02: React.FC = () => {
 	const k = mk(2);
 	return (
 		<Fact a="#ff6a3d" b="#5a0c0c">
-			<Txt x={960} y={300} size={104} at={2}>
-				{'ФАКТЫ, КОТОРЫЕ\nЗВУЧАТ КАК ЛОЖЬ'}
+			<Emo n="exploding-head" x={900} y={340} s={240} at={k(2, 'чушь')} />
+			<Txt x={900} y={640} size={70} at={k(2, 'правда')} box={GRN}>
+				100% ПРАВДА
 			</Txt>
-			<Emo n="exploding-head" x={260} y={300} s={210} at={k(2, 'чушь')} />
-			<Stamp x={960} y={590} at={k(2, 'правда')} text="НО ЭТО ПРАВДА" color={YEL} size={90} />
-			<Emo n="mobile-phone" x={560} y={780} s={180} at={k(2, 'интернет')} rot={-10} />
-			<Emo n="magnifying-glass-tilted-left" x={700} y={740} s={170} at={k(2, 'проверить')} />
-			<Emo n="check-mark-button" x={1360} y={770} s={180} at={k(2, 'сходится')} />
+			<SearchPhone x={1490} y={480} at={k(2, 'интернет', -6)} typeAt={k(2, 'интернет', 4)} typeEnd={k(2, 'проверить', 8)} okAt={k(2, 'сходится')} />
+			<Emo n="magnifying-glass-tilted-left" x={1700} y={650} s={150} at={k(2, 'проверить')} bob={8} />
+			<GreetChobi first={2} />
 		</Fact>
 	);
 };
 
 const F01: React.FC = () => {
 	const k = mk(3);
+	const k4n = (key: string, i: number, add = 0) => shotStart(4) - shotStart(3) + wNth(4, key, i, add);
 	const B = beatOf(3);
 	const f = useCurrentFrame();
 	return (
@@ -221,16 +229,19 @@ const F01: React.FC = () => {
 				</>
 			) : (
 				<PartB at={B}>
-					<Pyramid x={720} y={520} s={640} at={B} />
-					<Txt x={720} y={230} size={70} at={k(4, 'древностью')} box={YEL}>
+					<div style={{position: 'absolute', left: -100, top: 700, width: 2120, height: 480, background: 'linear-gradient(#e9c27a, #c99a4e)'}} />
+					<Pyramid x={300} y={604} s={230} at={B} />
+					<Pyramid x={700} y={500} s={640} at={B} />
+					<Pyramid x={1060} y={620} s={260} at={B + 3} />
+					<Txt x={700} y={230} size={70} at={k(4, 'древностью')} box={YEL}>
 						ДРЕВНОСТЬ
 					</Txt>
-					<Emo n="crown" x={1320} y={430} s={200} at={k(4, 'туристка')} bob={5} />
-					<Txt x={1320} y={600} size={60} at={k(4, 'туристка', 3)} box="#fff">
+					<CleoTourist tIn={k4n('она', 1)} tTour={k(4, 'туристка')} tSnap={k(4, 'сфоткаться')} />
+					<Txt x={1230} y={225} size={60} at={k(4, 'туристка', 3)} box="#fff">
 						ТУРИСТКА
 					</Txt>
-					<Emo n="selfie" x={1560} y={420} s={210} at={k(4, 'сфоткаться')} />
 					<Flash at={k(4, 'сфоткаться', 4)} />
+					<SelfiePhoto at={k(4, 'сфоткаться', 12)} />
 				</PartB>
 			)}
 		</Fact>
@@ -280,20 +291,12 @@ const F03: React.FC = () => {
 	const k = mk(7);
 	const B = beatOf(7);
 	const f = useCurrentFrame();
-	const c1 = k(7, 'кубиками');
-	const c2 = k(7, 'Ровными');
 	const c3 = k(7, 'сотни');
 	return (
 		<Fact a="#8bd346" b="#1d4a12" head="ВОМБАТ КАКАЕТ КУБИКАМИ" beat={B}>
 			{f < B ? (
 				<>
-					<Wombat x={700} y={520} s={600} at={k(7, 'вомбат')} />
-					<Cube x={1150} y={680} s={110} at={c1} />
-					<Cube x={1270} y={690} s={110} at={c2} />
-					<Cube x={1210} y={600} s={110} at={c2 + 6} />
-					{[0, 1, 2, 3, 4, 5].map((i) => (
-						<Cube key={i} x={1380 + (i % 3) * 100} y={700 - Math.floor(i / 3) * 80} s={100} at={c3 + i * 3} />
-					))}
+					<WombatWalk from={k(7, 'вомбат', -8)} to={k(7, 'штук', 12)} drops={WOMBAT_DROPS.map((d) => d - shotStart(7))} pile={4} />
 					<Txt x={1430} y={340} size={62} at={c3} box={YEL}>
 						ДО 100 ЗА НОЧЬ
 					</Txt>
@@ -308,7 +311,7 @@ const F03: React.FC = () => {
 					<Txt x={1420} y={690} size={52} at={k(8, 'Шнобелевскую', 4)} box={YEL}>
 						{'ШНОБЕЛЕВСКАЯ\nПРЕМИЯ'}
 					</Txt>
-								</PartB>
+				</PartB>
 			)}
 		</Fact>
 	);
@@ -687,22 +690,12 @@ const F13: React.FC = () => {
 	const k = mk(28);
 	const B = beatOf(28);
 	const f = useCurrentFrame();
-	const waves = (
-		<>
-			{[0, 1, 2, 3, 4, 5].map((i) => (
-				<Emo key={i} n="water-wave" x={160 + i * 320} y={820 + Math.sin(f / 12 + i) * 10} s={300} at={0} noPop />
-			))}
-		</>
-	);
 	return (
 		<Fact a="#41c7ff" b="#053a66" head="ВЫДРЫ СПЯТ, ДЕРЖАСЬ ЗА ЛАПКИ" beat={B}>
 			{f < B ? (
 				<>
-					{waves}
-					<Emo n="otter" x={790} y={580} s={360} at={2} rot={-8} bob={8} />
-					<Emo n="otter" x={1130} y={580} s={360} at={k(28, 'держатся')} rot={8} flip bob={8} />
-					<Ring x={960} y={600} rx={120} ry={90} at={k(28, 'лапки')} color={YEL} />
-					<Emo n="red-heart" x={960} y={420} s={110} at={k(28, 'лапки', 4)} />
+					<OttersHold at={2} tSleep={k(28, 'спят')} tCur={k(28, 'течением')} tHold={k(28, 'держатся')} />
+					<Emo n="red-heart" x={960} y={392} s={110} at={k(28, 'лапки', 4)} bob={6} />
 					<Arrow x1={260} y1={330} x2={560} y2={330} at={k(28, 'течением')} bend={0.15} color="#fff" />
 					<Txt x={410} y={260} size={44} at={k(28, 'течением')}>
 						ТЕЧЕНИЕ
@@ -710,14 +703,11 @@ const F13: React.FC = () => {
 				</>
 			) : (
 				<PartB at={B}>
-					{waves}
-					{[0, 1, 2, 3, 4].map((i) => (
-						<Emo key={i} n="otter" x={400 + i * 280} y={590 + (i % 2) * 20} s={260} at={k(29, 'компания', i * 4)} flip={i % 2 === 1} bob={6} />
-					))}
-					<Txt x={960} y={290} size={66} at={k(29, 'плотом')} box={YEL}>
+					<OtterRaft n={5} at={(i) => k(29, 'Иногда', i * 6)} />
+					<Txt x={960} y={270} size={66} at={k(29, 'плотом')} box={YEL}>
 						ПЛОТ ИЗ ВЫДР
 					</Txt>
-					<Emo n="two-hearts" x={1640} y={300} s={160} at={k(29, 'милое')} />
+					<Emo n="two-hearts" x={1660} y={300} s={160} at={k(29, 'милое')} />
 				</PartB>
 			)}
 		</Fact>
@@ -1000,12 +990,11 @@ const F21: React.FC = () => {
 				</>
 			) : (
 				<PartB at={B}>
-					<Sugar x={700} y={500} s={300} at={B} />
-					<Txt x={700} y={780} size={56} at={k(45, 'сотни')} box={YEL}>
+					<SugarSmash B={B} tTon={k(45, 'тонн')} tTea={k(45, 'чай')} tHit={k(45, 'не', 2)} />
+					<Txt x={560} y={800} size={52} at={k(45, 'сотни')} box={YEL}>
 						СОТНИ МИЛЛИОНОВ ТОНН
 					</Txt>
-					<Emo n="teacup-without-handle" x={1360} y={540} s={300} at={k(45, 'чай')} />
-					<Cross x={1360} y={540} s={260} at={k(45, 'кидать')} />
+					<Stamp x={1400} y={290} at={k(45, 'кидать')} text="НЕ КИДАТЬ!" color={RED} size={80} rot={-8} />
 				</PartB>
 			)}
 		</Fact>

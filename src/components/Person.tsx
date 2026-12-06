@@ -72,6 +72,11 @@ export type PersonProps = {
 	apron?: string; // a long apron over the clothes (the baker, the shop assistant)
 	boots?: string; // tall boots (сапоги) of this colour over the trousers
 	kneePatch?: boolean; // dad kind: the dark knee band of work trousers (default true; false for suits and uniforms)
+	// one-off looks (Клеопатра in «Факты»): extra drawing around the head and over the clothes
+	headBack?: React.ReactNode; // behind the face, head-local units (the head centre at 0,0): long hair, a headdress
+	headFront?: React.ReactNode; // over the face and the hats, head-local units: bangs, a diadem
+	torsoFront?: React.ReactNode; // over the clothes, under the head and the arms (body units, the feet at 0,0): a necklace, a belt
+	noHair?: boolean; // the kind's own hair is not drawn (headBack / headFront draw the hair instead)
 };
 
 export const PALETTE = {
@@ -212,7 +217,8 @@ export const Head: React.FC<{
 	silhouette?: string;
 	uid?: string;
 	colors?: Colors;
-}> = ({kind, face = {}, back, turn = 0, silhouette, uid = 'h', colors}) => {
+	noHair?: boolean;
+}> = ({kind, face = {}, back, turn = 0, silhouette, uid = 'h', colors, noHair}) => {
 	const sp = {...SPECS[kind], ...(colors ?? {})};
 	const {hw, hh} = sp;
 	const skin = silhouette ?? sp.skin;
@@ -295,6 +301,10 @@ export const Head: React.FC<{
 				fill={hair}
 			/>
 		);
+	}
+	if (noHair) {
+		hairBack = null;
+		hairFront = null;
 	}
 
 	if (back) {
@@ -892,11 +902,13 @@ export const Person: React.FC<PersonProps> = (p) => {
 
 	const head = (
 		<g transform={`translate(0,${headCY}) rotate(${p.headTilt ?? 0})`}>
-			<Head kind={p.kind} face={p.face} back={p.back} turn={p.headTurn} silhouette={sil} uid={p.id} colors={p.colors} />
+			{p.headBack}
+			<Head kind={p.kind} face={p.face} back={p.back} turn={p.headTurn} silhouette={sil} uid={p.id} colors={p.colors} noHair={p.noHair} />
 			{!p.back && !sil && (p.beard || p.moustache) && <Whiskers hw={sp.hw} hh={sp.hh} color={(p.beard ?? p.moustache) as string} full={!!p.beard} turn={p.headTurn ?? 0} />}
 			{p.cap && <Cap hw={sp.hw} hh={sp.hh} color={sil ?? p.cap} back={p.back} turn={p.headTurn ?? 0} />}
 			{p.knit && <KnitHat hw={sp.hw} hh={sp.hh} color={sil ?? p.knit} />}
 			{p.hat && <PeriodHat hw={sp.hw} hh={sp.hh} type={p.hat.type} color={sil ?? p.hat.color} band={sil ?? p.hat.band} back={p.back} turn={p.headTurn ?? 0} />}
+			{p.headFront}
 		</g>
 	);
 	const apron =
@@ -927,6 +939,7 @@ export const Person: React.FC<PersonProps> = (p) => {
 			{p.kind === 'girl' && !sil && !p.plain && <GirlNeck y0={shY} front={!p.back} />}
 			{pioneerTie}
 			{apron}
+			{p.torsoFront}
 			{head}
 			{p.armsBehind ? null : arms}
 		</g>

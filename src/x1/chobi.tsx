@@ -1,5 +1,5 @@
-// «Факты» — Чоби, the channel's host, in the film: he jumps into the signature intro, peeks in from a bottom corner now
-// and then on a punchline (talking on the voice: the mouth follows src/x1/env.json, made by
+// «Факты» — Чоби, the channel's host, in the film: he greets right after the first phrase (S02), peeks in from a bottom
+// corner now and then on a punchline (talking on the voice: the mouth follows src/x1/env.json, made by
 // `python3 scripts/voice-env.py x1 n01 … n48`), and stands by the subscribe button at the end (S48 in scenes.tsx).
 import React from 'react';
 import {AbsoluteFill, useCurrentFrame} from 'remotion';
@@ -228,28 +228,31 @@ export const ChobiPeeks: React.FC = () => {
 	);
 };
 
-// the intro: he pops up in the bottom-left corner, waves, and throws a hand up on the stamp «НО ЭТО ПРАВДА»
-export const IntroChobi: React.FC = () => {
+// the greeting (S02, right after the first phrase): he pops up on the left and waves «сегодня…», throws a hand up on
+// «чушь», raises a finger on «правда», shows the phone on «интернет» and lifts a hand on «сходится»
+export const GreetChobi: React.FC<{first: number}> = ({first}) => {
 	const f = useCurrentFrame();
-	if (f < 12) return null;
-	const x = 215;
-	const rise = sp(f, 12, 170);
-	const dy = (1 - rise) * 620;
-	const jaw = f < 16 ? 0 : f < 32 ? 0.42 + 0.12 * Math.sin(f / 2) : 0.3;
+	const g = shotStart(first) + f;
+	const x = 360;
+	const feet = 860;
+	const k = sp(f, 2, 170);
+	const jaw = jawG(g);
+	const look: [number, number] = g < gw(2, 'чушь', -4) ? [0, 0] : [0.6, -0.1];
 	return (
 		<svg width={1920} height={1080} viewBox="0 0 1920 1080" style={{position: 'absolute', inset: 0, overflow: 'visible'}}>
-			<g transform={`translate(${x},${1310 + dy}) rotate(10) translate(${-x},${-1310})`}>
+			<ellipse cx={x} cy={feet + 6} rx={150 * Math.min(1, k)} ry={16} fill="#000" opacity={0.22} />
+			<g transform={`translate(${x},${feet}) scale(${k}) translate(${-x},${-feet})`}>
 				<Choby
 					x={x}
-					y={1310}
-					s={S}
+					y={feet}
+					s={0.95}
 					jaw={jaw}
-					blink={f >= 50 && f < 56 ? 1 - Math.abs(f - 52.5) / 3 : 0}
-					look={f < 34 ? [0.55, -0.6] : [0.7, 0.3]}
-					tilt={4 + Math.sin(f / 5) * 2}
-					armR={armAt(1, f, [[0, 'down'], [14, 'wave'], [34, RAISE]], f, 6)}
-					armL="down"
-					f={f}
+					blink={blinkAt(g)}
+					look={look}
+					tilt={Math.sin(g / 23) * 3 + (jaw - 0.25) * 3}
+					armR={armAt(1, g, [[0, 'wave'], [gw(2, 'чушь', -4), TEN], [gw(2, 'правда', -4), 'point'], [gw(2, 'интернет', -4), PRESENT], [gw(2, 'сходится', -4), RAISE]], g)}
+					armL={armAt(-1, g, [[0, 'down'], [gw(2, 'чушь', -4), 'hip']], g)}
+					f={g}
 				/>
 			</g>
 		</svg>

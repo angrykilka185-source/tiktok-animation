@@ -4,7 +4,7 @@ import React from 'react';
 import {Audio, interpolate, Sequence, staticFile} from 'remotion';
 import type {Remap} from '../edit';
 import {PEEKS} from './chobi';
-import {FACTS} from './scenes';
+import {FACTS, WOMBAT_DROPS} from './scenes';
 import {shotStart as s, SHOTS} from './timeline';
 import {HAS_VOICE, VOICE, w, wNth} from './voice';
 
@@ -23,10 +23,12 @@ const CUES: Cue[] = [
 	{at: at(2, 'чушь'), file: 'boom', vol: 0.25},
 	{at: at(2, 'правда'), file: 'stamp', vol: 0.45},
 	{at: at(2, 'сходится'), file: 'lift_ding', vol: 0.3},
+	{at: at(2, 'интернет', 4), file: 'typing', vol: 0.2, len: 40},
 	// Клеопатра
 	{at: at(3, 'тысячи'), file: 'swell', vol: 0.18, len: 30},
 	{at: at(3, 'двух'), file: 'swell', vol: 0.18, len: 30},
 	{at: at(3, 'Луну'), file: 'warp', vol: 0.2},
+	{at: s(4) + wNth(4, 'она', 1, -18), file: 'steps', vol: 0.15, len: 50},
 	{at: at(4, 'туристка'), file: 'pop', vol: 0.25},
 	{at: at(4, 'сфоткаться', 4), file: 'shutter', vol: 0.5},
 	// акулы
@@ -35,8 +37,8 @@ const CUES: Cue[] = [
 	{at: at(6, 'динозавров', 6), file: 'snap', vol: 0.3},
 	{at: at(6, 'ледниковые', 6), file: 'snap', vol: 0.3},
 	// вомбат
-	...[0, 6].map((d) => ({at: at(7, 'кубиками', d), file: 'thud', vol: 0.3})),
-	...[0, 3, 6, 9, 12, 15].map((d) => ({at: at(7, 'сотни', d), file: 'thud', vol: 0.22})),
+	// the wombat's cubes land (≈ 9 frames after they drop)
+	...WOMBAT_DROPS.map((d, i) => ({at: d + (i < 4 ? 9 : 12), file: 'thud', vol: i < 4 ? 0.3 : 0.2})),
 	{at: at(8, 'Шнобелевскую'), file: 'applause', vol: 0.2, len: 60},
 	{at: at(8, 'смешат'), file: 'laugh', vol: 0.18, len: 40},
 	// Венера
@@ -87,7 +89,9 @@ const CUES: Cue[] = [
 	{at: at(43, 'сыграна'), file: 'stamp', vol: 0.45},
 	// сахар
 	{at: at(44, 'поместится'), file: 'whoosh', vol: 0.25},
-	{at: at(45, 'кидать'), file: 'snap', vol: 0.3},
+	{at: at(45, 'тонн'), file: 'ice_crack', vol: 0.3},
+	{at: at(45, 'не', 2), file: 'crash', vol: 0.35},
+	{at: at(45, 'не', 2), file: 'glass', vol: 0.3},
 	// бумага
 	{at: at(46, 'пополам'), file: 'cloth', vol: 0.3},
 	{at: at(46, 'Потом'), file: 'cloth', vol: 0.3},

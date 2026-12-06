@@ -2,7 +2,8 @@
 // short body, big shiny eyes behind round glasses, pink cheeks, a red bow tie and an oversized mortarboard.
 // Feet at (x, y); about 750 units tall at s = 1 (the head centre at y − 560·s). Flat shading like the other
 // characters: the viewer-right half of every bone a shade darker.
-//   jaw    0…1  the mouth opens (talking: drive it from the voice envelope)
+//   jaw    0…1  the mouth opens (talking: drive it from the voice envelope);  gape — the jaw drops further, in his units
+//          (a cartoon jaw-drop: the mouth stretches down to the jaw);  eyeS — the eyes grow (shock: the shine shrinks)
 //   look   [-1…1, -1…1] where the pupils look;  blink 0…1;  tilt — the head tilt in degrees
 //   armR / armL  a named pose — 'pointer' | 'wave' | 'point' (a finger up) | 'down' | 'hip' — or an exact arm:
 //          {el, ha, hang?, fist?, finger?, curl?, item?, itemAng?} in his own units (shoulders at (±62, −380))
@@ -153,6 +154,8 @@ export const Choby: React.FC<{
 	y: number;
 	s?: number;
 	jaw?: number;
+	gape?: number;
+	eyeS?: number;
 	look?: [number, number];
 	blink?: number;
 	tilt?: number;
@@ -199,6 +202,8 @@ export const Choby: React.FC<{
 	y,
 	s = 1,
 	jaw = 0.15,
+	gape = 0,
+	eyeS = 1,
 	look = [0, 0],
 	blink = 0,
 	tilt = 0,
@@ -248,7 +253,9 @@ export const Choby: React.FC<{
 	// while walking, a foot lifts (one, then the other) and the hanging arm on the other side swings forward
 	const lift = (sd: 1 | -1) => (walking ? Math.max(0, Math.sin(ph + (sd < 0 ? 0 : Math.PI))) : 0);
 	const chatter = shiver ? Math.abs(Math.sin(f * 1.7)) * 0.3 * shiver : 0;
-	const jo = Math.max(0, Math.min(1, jaw + chatter)) * 22;
+	const jo = Math.max(0, Math.min(1, jaw + chatter)) * 22 + Math.max(0, gape);
+	// in shock the shine in the eyes shrinks
+	const shine = eyeS > 1 ? Math.max(0.45, 1 - (eyeS - 1) * 1.8) : 1;
 	const cheek0 = cheekColor ?? '#f0868e';
 	const cheek = cold > 0 ? mixHex(cheek0, '#8fb8ff', Math.min(1, cold)) : cheek0;
 	const vcol = vessels ? mixHex('#3a78e0', '#e0303a', vessels.warm) : '';
@@ -375,7 +382,15 @@ export const Choby: React.FC<{
 			{/* the head */}
 			<g transform={`rotate(${tilt} 0 -430)`}>
 				{/* the jaw: a dark mouth opens behind the teeth */}
-				{!back && <path d={`M -50,-456 C -46,${-428 + jo} 46,${-428 + jo} 50,-456 Z`} fill="#3a2226" />}
+				{!back && gape <= 0 && <path d={`M -50,-456 C -46,${-428 + jo} 46,${-428 + jo} 50,-456 Z`} fill="#3a2226" />}
+				{!back && gape > 0 && <path d={`M -50,-456 C -55,${-456 + jo * 0.6} -55,${-438 + jo} -42,${-433 + jo} L 42,${-433 + jo} C 55,${-438 + jo} 55,${-456 + jo * 0.6} 50,-456 Z`} fill="#3a2226" />}
+				{/* a gaping mouth shows its tongue, resting on the dropped jaw */}
+				{!back && gape > 4 && (
+					<path
+						d={`M -38,${-446 + jo} C -36,${-446 + jo - Math.min(1, gape / 60) * 40} 36,${-446 + jo - Math.min(1, gape / 60) * 40} 38,${-446 + jo} Z`}
+						fill="#d95a68"
+					/>
+				)}
 				<path d={`M -56,${-452 + jo} C -52,${-418 + jo} 52,${-418 + jo} 56,${-452 + jo} L 44,${-448 + jo} L -44,${-448 + jo} Z`} fill={BONE} stroke={BONE_D} strokeWidth={5} />
 				{!back &&
 					[-28, -14, 0, 14, 28].map((tx, k) => (
@@ -404,11 +419,11 @@ export const Choby: React.FC<{
 				{!back &&
 					[-1, 1].map((sd) => (
 					<g key={sd}>
-						<ellipse cx={sd * 58} cy={-566} rx={44} ry={48} fill={INK} />
+						<ellipse cx={sd * 58} cy={-566} rx={44 * eyeS} ry={48 * eyeS} fill={INK} />
 						{blink < 0.6 && (
 							<g>
-								<circle cx={sd * 58 + 5 + look[0] * 12} cy={-560 + look[1] * 12} r={16} fill="#fff" />
-								<circle cx={sd * 58 - 12 + look[0] * 12} cy={-544 + look[1] * 12} r={6} fill="#fff" opacity={0.85} />
+								<circle cx={sd * 58 + 5 + look[0] * 12} cy={-560 + look[1] * 12} r={16 * shine} fill="#fff" />
+								<circle cx={sd * 58 - 12 + look[0] * 12} cy={-544 + look[1] * 12} r={6 * shine} fill="#fff" opacity={0.85} />
 							</g>
 						)}
 						{/* the lid stops short of the bottom: a closed eye keeps a thin dark lash line, it never vanishes */}

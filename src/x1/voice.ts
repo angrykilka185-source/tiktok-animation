@@ -3,9 +3,9 @@ import timings from './voice-timings.json';
 import {makeVoice, Timing, VoiceCfg} from '../voiceCore';
 import {shotStart} from './timeline';
 
-// DRAFT: the long version's text is written but not voiced yet — every line gets estimated word timings (the old
-// timings belong to the short version's timeline); set false once the new voice-over is fitted
-const DRAFT = true;
+// DRAFT: while a version's text is written but not voiced yet, every line gets estimated word timings (old timings
+// belong to another timeline); false once the voice-over is fitted (assets/fakty-2.mp3 — the long version)
+const DRAFT = false;
 const T = (DRAFT ? {} : ((timings as unknown as {lines?: Record<string, Timing>}).lines ?? {})) as Record<string, Timing>;
 
 export const {VOICE, HAS_VOICE, VOICE_CAPTIONS} = makeVoice(cfg as VoiceCfg, T, shotStart, 'voice-x1');

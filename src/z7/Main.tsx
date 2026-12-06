@@ -8,6 +8,7 @@ import {CHOBI_SHOTS} from './chobi';
 import {CHOBI_FIRST, CHOBI_LAST, ChalkFont, IRIS, OpenPage} from './chobiKit';
 import {shotStart as s, SHOTS, TOTAL} from './timeline';
 import {VOICE_CAPTIONS, w} from './voice';
+import {SFXZ7} from './SFX';
 
 // «Люди, которым невероятно повезло» — 16:9; the picture follows the voice (scripts/fit-voiceover.py --part z7)
 export const RZ7 = makeRemap(edit as never, TOTAL);
@@ -45,4 +46,8 @@ export const Povezlo: React.FC = () => (
 	</AbsoluteFill>
 );
 
-export const PovezloAudio: React.FC = () => <AbsoluteFill style={{background: '#000'}} />;
+export const PovezloAudio: React.FC = () => (
+	<AbsoluteFill style={{background: '#000'}}>
+		<SFXZ7 r={RZ7} />
+	</AbsoluteFill>
+);

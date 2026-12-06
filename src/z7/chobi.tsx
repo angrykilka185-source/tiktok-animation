@@ -1742,12 +1742,12 @@ export const C51: React.FC = () => {
 					{f >= write - 2 && (
 						<g>
 							<rect x={0} y={150} width={1920} height={930} fill={PAPER} opacity={0.55 * sstep(c01((f - write + 2) / 6))} />
-							<g transform={`translate(960,500) scale(${1.3 * Math.min(1, sstep(c01((f - write + 2) / 8)) * 1.06)})`}>
+							<g opacity={c01((gg + 2 - f) / 6)} transform={`translate(960,500) scale(${1.3 * Math.min(1, sstep(c01((f - write + 2) / 8)) * 1.06)})`}>
 								<Bubble x={0} y={0} text="1 … 9 ?" />
 							</g>
 						</g>
 					)}
-					<Says f={f} size={100} items={[[write - 2, 'ПИШИ В КОММЕНТАРИЯХ', GREEN]]} />
+					<Says f={f} size={100} end={gg - 4} items={[[write - 2, 'ПИШИ В КОММЕНТАРИЯХ', GREEN]]} />
 				</Slide>
 			}
 			html={f < forgot + 4 && <Sticker f={f} at={blinkW - 2} x={GX - 160} y={330} text="НЕ МОРГАЕТ" bg={RED} size={40} rot={-4} />}
@@ -1759,6 +1759,9 @@ export const C51: React.FC = () => {
 
 // ============================================================ 52. subscribe so as not to miss a new video; early access in the ТГК, the link in the profile =====
 const BELL = 'M -34,22 Q -34,-34 0,-40 Q 34,-34 34,22 L 44,34 L -44,34 Z';
+const EARLY = 'РАННИЙ ДОСТУП — В ТГК';
+// the biggest font size (up to max) at which the text stays within width
+const fitSize = (text: string, width: number, max: number) => Math.min(max, width / textEm(text));
 export const C52: React.FC = () => {
 	const n = 52;
 	const h = useHost(n);
@@ -1771,6 +1774,7 @@ export const C52: React.FC = () => {
 	const prof = w(n, 'профиле');
 	const bye = prof + 14;
 	const done = f >= click;
+	const btnText = done ? 'ВЫ ПОДПИСАНЫ' : 'ПОДПИСАТЬСЯ';
 	const cur = sstep(span(f, sub + 4, click));
 	const ring = done ? Math.sin((f - click) / 1.6) * 18 * Math.max(0, 1 - (f - click) / 40) : 0;
 	const armR = armAt(
@@ -1799,32 +1803,32 @@ export const C52: React.FC = () => {
 				<Slide f={f}>
 					{f >= sub - 2 && (
 						<g transform={`translate(960,330) scale(${Math.min(1, sstep(c01((f - sub + 2) / 8)) * 1.06) * (f >= click && f < click + 5 ? 0.93 : 1)})`}>
-							<rect x={-450} y={-110} width={900} height={220} rx={60} fill={done ? '#5a5f66' : RED} stroke={INK} strokeWidth={6} />
-							<g transform={`translate(-330,0) rotate(${ring})`}>
+							<rect x={-560} y={-110} width={1120} height={220} rx={60} fill={done ? '#5a5f66' : RED} stroke={INK} strokeWidth={6} />
+							<g transform={`translate(-450,-4) rotate(${ring})`}>
 								<path d={BELL} fill="#fff" />
 								<circle cx={0} cy={46} r={12} fill="#fff" />
 							</g>
-							<text x={60} y={34} textAnchor="middle" fontFamily={HEAVY} fontWeight={900} fontSize={done ? 80 : 92} fill="#fff">
-								{done ? 'ВЫ ПОДПИСАНЫ' : 'ПОДПИСАТЬСЯ'}
+							<text x={70} y={fitSize(btnText, 820, 88) * 0.36} textAnchor="middle" fontFamily={HEAVY} fontWeight={900} fontSize={fitSize(btnText, 820, 88)} fill="#fff">
+								{btnText}
 							</text>
 						</g>
 					)}
 					{f >= sub + 2 && f < click + 24 && <Cursor x={lerp(1600, 1120, cur)} y={lerp(860, 360, cur)} press={f >= click && f < click + 5 ? 1 : 0} />}
 					{f >= fresh - 4 && f < early - 4 && (
 						<g transform={`translate(${lerp(2300, 1500, easeOut(span(f, fresh - 4, fresh + 8)))},620)`}>
-							<rect x={-300} y={-80} width={600} height={160} rx={30} fill="#fff" stroke={INK} strokeWidth={6} />
-							<path d={BELL} fill={RED} transform="translate(-210,-6) scale(0.9)" />
-							<text x={50} y={18} textAnchor="middle" fontFamily={HEAVY} fontWeight={900} fontSize={54} fill={INK}>
+							<rect x={-360} y={-80} width={720} height={160} rx={30} fill="#fff" stroke={INK} strokeWidth={6} />
+							<path d={BELL} fill={RED} transform="translate(-282,-6) scale(0.9)" />
+							<text x={62} y={fitSize('НОВОЕ ВИДЕО', 500, 58) * 0.36} textAnchor="middle" fontFamily={HEAVY} fontWeight={900} fontSize={fitSize('НОВОЕ ВИДЕО', 500, 58)} fill={INK}>
 								НОВОЕ ВИДЕО
 							</text>
 						</g>
 					)}
 					{f >= early - 4 && (
 						<g transform={`translate(960,690) scale(${Math.min(1, sstep(c01((f - early + 4) / 8)) * 1.06)}) rotate(-2)`}>
-							<rect x={-640} y={-95} width={1280} height={190} rx={44} fill="#2aa3e0" stroke={INK} strokeWidth={6} />
-							<path d="M -560,-6 L -440,-50 L -470,46 L -490,10 Z" fill="#fff" />
-							<text x={60} y={30} textAnchor="middle" fontFamily={HEAVY} fontWeight={900} fontSize={82} fill="#fff">
-								РАННИЙ ДОСТУП — В ТГК
+							<rect x={-770} y={-95} width={1540} height={190} rx={44} fill="#2aa3e0" stroke={INK} strokeWidth={6} />
+							<path d="M -700,-6 L -580,-50 L -610,46 L -630,10 Z" fill="#fff" />
+							<text x={95} y={fitSize(EARLY, 1180, 84) * 0.36} textAnchor="middle" fontFamily={HEAVY} fontWeight={900} fontSize={fitSize(EARLY, 1180, 84)} fill="#fff">
+								{EARLY}
 							</text>
 						</g>
 					)}

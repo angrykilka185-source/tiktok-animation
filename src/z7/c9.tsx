@@ -1069,10 +1069,10 @@ export const S02: React.FC = () => {
 			{/* «это не кино» */}
 			{f >= no && o1 > 0 && (
 				<g transform={`translate(960,${lerp(430, 300, up)}) rotate(-4) scale(${stS})`} opacity={o1 * Math.min(1, st * 3)}>
-					<Clapper x={-430} y={-14} s={0.9} />
-					<path d="M -520,-110 L -340,90 M -340,-110 L -520,90" stroke={RED} strokeWidth={26} strokeLinecap="round" />
-					<rect x={-300} y={-82} width={720} height={164} rx={18} fill="#fff" stroke={RED} strokeWidth={14} />
-					<text x={60} y={36} textAnchor="middle" fontFamily={HEAVY} fontWeight={900} fontSize={104} fill={RED}>
+					<Clapper x={-520} y={-14} s={0.9} />
+					<path d="M -600,-100 L -440,80 M -440,-100 L -600,80" stroke={RED} strokeWidth={24} strokeLinecap="round" />
+					<rect x={-390} y={-82} width={880} height={164} rx={18} fill="#fff" stroke={RED} strokeWidth={14} />
+					<text x={50} y={36} textAnchor="middle" fontFamily={HEAVY} fontWeight={900} fontSize={100} fill={RED}>
 						ЭТО НЕ КИНО
 					</text>
 				</g>

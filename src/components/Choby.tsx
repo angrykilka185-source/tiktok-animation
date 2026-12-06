@@ -4,7 +4,7 @@
 // characters: the viewer-right half of every bone a shade darker.
 //   jaw    0…1  the mouth opens (talking: drive it from the voice envelope);  gape — the jaw drops further, in his units
 //          (a cartoon jaw-drop: the mouth stretches down to the jaw);  eyeS — the eyes grow (shock: the shine shrinks)
-//   look   [-1…1, -1…1] where the pupils look;  blink 0…1;  tilt — the head tilt in degrees
+//   look   [-1…1, -1…1] where the pupils look;  blink 0…1 (wink 0…1 — his right eye only, on the viewer's left);  tilt — the head tilt in degrees
 //   armR / armL  a named pose — 'pointer' | 'wave' | 'point' (a finger up) | 'down' | 'hip' — or an exact arm:
 //          {el, ha, hang?, fist?, finger?, curl?, item?, itemAng?} in his own units (shoulders at (±62, −380))
 //   pointerAng — where the pointer points (degrees from straight up, outwards)
@@ -158,6 +158,7 @@ export const Choby: React.FC<{
 	eyeS?: number;
 	look?: [number, number];
 	blink?: number;
+	wink?: number;
 	tilt?: number;
 	armR?: Pose | ArmSpec;
 	armL?: Pose | ArmSpec;
@@ -206,6 +207,7 @@ export const Choby: React.FC<{
 	eyeS = 1,
 	look = [0, 0],
 	blink = 0,
+	wink = 0,
 	tilt = 0,
 	armR = 'pointer',
 	armL = 'hip',
@@ -420,14 +422,14 @@ export const Choby: React.FC<{
 					[-1, 1].map((sd) => (
 					<g key={sd}>
 						<ellipse cx={sd * 58} cy={-566} rx={44 * eyeS} ry={48 * eyeS} fill={INK} />
-						{blink < 0.6 && (
+						{(sd < 0 ? Math.max(blink, wink) : blink) < 0.6 && (
 							<g>
 								<circle cx={sd * 58 + 5 + look[0] * 12} cy={-560 + look[1] * 12} r={16 * shine} fill="#fff" />
 								<circle cx={sd * 58 - 12 + look[0] * 12} cy={-544 + look[1] * 12} r={6 * shine} fill="#fff" opacity={0.85} />
 							</g>
 						)}
 						{/* the lid stops short of the bottom: a closed eye keeps a thin dark lash line, it never vanishes */}
-						{blink > 0 && <rect x={sd * 58 - 46} y={-616} width={92} height={100 * Math.min(0.82, blink)} fill={BONE} />}
+						{(sd < 0 ? Math.max(blink, wink) : blink) > 0 && <rect x={sd * 58 - 46} y={-616} width={92} height={100 * Math.min(0.82, sd < 0 ? Math.max(blink, wink) : blink)} fill={BONE} />}
 					</g>
 				))}
 				{/* a little heart-shaped nose */}

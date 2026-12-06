@@ -1,9 +1,11 @@
-// The channel's own intro (≈ 5 s), between the cold open about Cleopatra and «Сегодня — факты…»: Чоби reads something on
-// his phone, his eyes grow, the jaw drops (the phone flies off, the hands go to the cheeks), the top of his skull pops off
-// like a lid — cap and all — and the facts burst out of his head at the camera in a beam of light (a shark, a rocket,
-// an octopus, a planet…), a giant «?!» flies into the lens, a white flash, and the name: CHOBI, the «O» a yellow disc
-// with his face, the channel's slogan under it. Our own: the host, the sounds (scripts/make-intro-sfx.mjs) and the look are the
-// channel's — no tunnel, no other channel's character or logo.
+// The channel's own intro (≈ 7 s), right after «Сегодня — факты…», before the first fact. It opens in a yellow ring over
+// the last picture: Чоби reads something on his phone, his eyes grow, the jaw drops (the phone flies off, the hands go to
+// the cheeks), the top of his skull pops off like a lid — cap and all — and the facts burst out of his head at the camera
+// in a beam of light (a shark, a rocket, an octopus, a planet…), a giant «?!» flies into the lens, a white flash, and the
+// name: CHOBI, the «O» a yellow disc with his face, the channel's slogan under it; he winks. The way out is no cut: the
+// face sinks into the «O», the camera dives into it, and through it opens the first fact (the intro's last OUT_LEN frames
+// lie over the video). Our own: the host, the sounds (scripts/make-intro-sfx.mjs) and the look are the channel's — no
+// tunnel, no other channel's character or logo.
 // Preview: npx remotion render FaktyIntro out/fakty-intro.mp4   (the picture and its sound)
 import React from 'react';
 import {AbsoluteFill, Audio, interpolate, Sequence, staticFile, useCurrentFrame} from 'remotion';
@@ -11,19 +13,24 @@ import {BONE, BONE_D, BONE_SH, Choby, Mortarboard, mixArm, type ArmSpec} from '.
 import {EmoG} from './anim';
 import {c01, ease, sp} from './kit';
 
-export const INTRO_LEN = 150;
+// the intro takes INTRO_LEN frames; the video waits INTRO_GAP of them — the last OUT_LEN lie over the next picture
+export const INTRO_LEN = 222;
+export const OUT_LEN = 18;
+export const INTRO_GAP = INTRO_LEN - OUT_LEN;
 const YEL = '#ffd60a';
 const INK = '#111111';
 const DISPLAY = "'Inter Display', 'Inter', sans-serif";
 
 // the beats (frames of the intro)
-const T_DING = 3; // the phone buzzes
-const T_UP = 17; // he looks up from the phone
-const T_DROP = 24; // the jaw drops
-const T_POP = 38; // the top of the skull pops off
-const T_LAST = 97; // the giant «?!» leaves his head
-const T_FLASH = 107; // white
-const T_LOGO = 110; // the name
+const IN_LEN = 10; // a yellow ring opens from the middle over the last picture
+const T_DING = 6; // the phone buzzes
+const T_UP = 26; // he looks up from the phone
+const T_DROP = 34; // the jaw drops
+const T_POP = 50; // the top of the skull pops off
+const T_LAST = 134; // the giant «?!» leaves his head
+const T_FLASH = 144; // white
+const T_LOGO = 147; // the name
+const T_OUT = INTRO_GAP; // the dive into the «O»
 
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 const smooth = (t: number) => {
@@ -49,18 +56,18 @@ const camAt = (f: number) => {
 	let z: number;
 	let fy: number;
 	if (f < T_DROP) {
-		z = lerp(1, 1.07, smooth(f / 22));
+		z = lerp(1, 1.08, smooth(f / (T_DROP - 2)));
 		fy = 520;
 	} else if (f < T_POP) {
-		z = lerp(1.07, 1.3, sp(f, T_DROP, 260));
+		z = lerp(1.08, 1.3, sp(f, T_DROP, 260));
 		fy = 520;
 	} else if (f < T_LAST) {
 		const t = ease((f - T_POP) / 9);
-		z = lerp(1.3, 0.9, t) + 0.05 * c01((f - T_POP - 9) / 50);
+		z = lerp(1.3, 0.9, t) + 0.08 * smooth((f - T_POP - 9) / (T_LAST - T_POP - 9));
 		fy = lerp(520, 362, t);
 	} else {
 		const t = c01((f - T_LAST) / (T_FLASH - T_LAST + 2));
-		z = lerp(0.95, 1.45, t * t);
+		z = lerp(0.98, 1.45, t * t);
 		fy = lerp(362, HOLE[1], t);
 	}
 	const amp = kick(f, T_DROP, 14, 5) + kick(f, T_POP, 30, 9) + (f > T_POP && f < T_LAST ? 5 : 0) + kick(f, T_FLASH - 1, 24, 5);
@@ -188,10 +195,12 @@ const Lid: React.FC = () => (
 const ChobiStage: React.FC<{f: number}> = ({f}) => {
 	const popped = f >= T_POP;
 	const look: [number, number] = f < T_UP ? [0.28, 0.78] : f < T_UP + 4 ? [lerp(0.28, 0, (f - T_UP) / 4), lerp(0.78, 0, (f - T_UP) / 4)] : [Math.sin(f * 1.3) * (popped ? 0.15 : 0), 0];
-	const eyeS = f < T_DROP ? lerp(1, 1.1, smooth((f - 4) / 16)) : lerp(1.1, 1.32, sp(f, T_DROP, 300)) + (popped ? Math.sin(f * 2.1) * 0.03 : 0);
+	const eyeS = f < T_DROP ? lerp(1, 1.1, smooth((f - T_DING - 4) / (T_UP - T_DING - 4))) : lerp(1.1, 1.32, sp(f, T_DROP, 300)) + (popped ? Math.sin(f * 2.1) * 0.03 : 0);
 	const gape = f < T_DROP ? 0 : 150 * sp(f, T_DROP, 260) + (popped ? Math.sin(f * 1.7) * 6 : 0);
 	const jaw = f < T_UP + 2 ? 0.15 : f < T_DROP ? 0.55 : 0.2;
-	const tilt = f < T_DROP ? -5 * smooth((f - T_UP) / 5) : f < T_POP ? -5 * (1 - smooth((f - T_DROP) / 8)) : 0;
+	// he nods a little as he reads, then tilts his head at what he has read
+	const nod = 2.5 * Math.sin(f / 5) * (1 - smooth((f - T_UP + 6) / 6));
+	const tilt = nod + (f < T_DROP ? -5 * smooth((f - T_UP) / 5) : f < T_POP ? -5 * (1 - smooth((f - T_DROP) / 8)) : 0);
 	// the cap jumps before it goes, the lid flies off after
 	const capHop = f >= T_POP - 7 && f < T_POP ? [Math.sin(f * 3) * 4, -14 * Math.abs(Math.sin((f - T_POP) * 1.2)), Math.sin(f * 2.4) * 6] : [0, 0, 0];
 	const g = f - T_POP;
@@ -257,19 +266,25 @@ const ShockLines: React.FC<{f: number}> = ({f}) => {
 };
 
 // ------------------------------------------------------------------------------------------- what flies out of his head
-const THINGS = ['rocket', 'shark', 'octopus', 'ringed-planet', 't-rex', 'brain', 'crown', 'atom-symbol', 'banana', 'globe-showing-europe-africa', 'giraffe', 'dna', 'honey-pot', 'telescope', 'butterfly', 'volcano', 'full-moon', 'chess-pawn', 'camel', 'test-tube', 'comet', 'trophy'];
+const THINGS = [
+	'rocket', 'shark', 'octopus', 'ringed-planet', 't-rex', 'brain', 'crown', 'atom-symbol', 'banana', 'globe-showing-europe-africa', 'giraffe',
+	'dna', 'honey-pot', 'otter', 'telescope', 'butterfly', 'volcano', 'full-moon', 'tiger-face', 'chess-pawn', 'camel', 'test-tube', 'milky-way',
+	'comet', 'strawberry', 'astronaut', 'hourglass-not-done', 'sauropod', 'anatomical-heart', 'watermelon', 'crossed-swords', 'trophy',
+];
+const GLYPHS = ['?', '!', '?', '!', '?!', '?', '!', '?!'];
+const FLY_N = THINGS.length + GLYPHS.length; // a glyph in every five (the 3rd): all of them get used
+const FLY_STEP = (T_LAST - 8 - T_POP) / (FLY_N - 1); // they keep coming until the last one
 type Fly = {kind: 'emoji' | 'glyph'; n: string; t: number; th: number; v: number; k: number; s0: number; spin: number};
 const FLIES: Fly[] = (() => {
 	const out: Fly[] = [];
-	const glyphs = ['?', '!', '?', '!', '?!', '?'];
 	let gi = 0;
-	for (let i = 0; i < THINGS.length + glyphs.length; i++) {
-		const glyph = i % 5 === 2 && gi < glyphs.length;
+	for (let i = 0; i < FLY_N; i++) {
+		const glyph = i % 5 === 2 && gi < GLYPHS.length;
 		const side = i % 2 ? 1 : -1;
 		out.push({
 			kind: glyph ? 'glyph' : 'emoji',
-			n: glyph ? glyphs[gi++] : THINGS[i - gi],
-			t: T_POP + 2 + i * 2.05,
+			n: glyph ? GLYPHS[gi++] : THINGS[i - gi],
+			t: T_POP + 2 + i * FLY_STEP,
 			th: side * (10 + 62 * hash(i, 1)),
 			v: 24 + 14 * hash(i, 2),
 			k: 0.085 + 0.075 * hash(i, 3),
@@ -316,8 +331,8 @@ const Flyers: React.FC<{f: number}> = ({f}) => {
 };
 
 // sparks and confetti out of the head
-const SPARKS = Array.from({length: 90}, (_, j) => ({
-	t: T_POP + 1 + j * 0.66,
+const SPARKS = Array.from({length: 110}, (_, j) => ({
+	t: T_POP + 1 + j * ((T_LAST - T_POP - 6) / 110),
 	a: (hash(j, 7) - 0.5) * 170,
 	v: 16 + 26 * hash(j, 8),
 	life: 14 + 12 * hash(j, 9),
@@ -366,12 +381,17 @@ const O_X = 1026;
 const O_Y = 469;
 const T_O = T_LOGO + 8;
 const T_TAG = T_LOGO + 18;
+const T_WINK = T_TAG + 16;
+// the slow push on the name, until the dive
+const logoPush = (f: number) => 1 + 0.06 * smooth((f - T_TAG) / (T_OUT - T_TAG));
 
 const Logo: React.FC<{f: number; tag: string}> = ({f, tag}) => {
-	const push = 1 + 0.06 * smooth((f - T_TAG) / 30);
+	const push = logoPush(f);
 	const o = sp(f, T_O, 170);
 	const tg = sp(f, T_TAG, 150);
-	const blink = f >= 138 && f < 143 ? 1 - Math.abs(f - 140.5) / 2.5 : 0;
+	const wink = c01(1.25 * (1 - Math.abs(f - T_WINK - 4) / 4));
+	// on the way out the face sinks into the «O»: it is about to become a window
+	const sink = smooth((f - T_OUT) / 6);
 	return (
 		<g transform={`translate(960,540) scale(${push}) translate(-960,-540)`}>
 			{LETTERS.map(([ch, x, at]) => {
@@ -394,7 +414,9 @@ const Logo: React.FC<{f: number; tag: string}> = ({f, tag}) => {
 					<circle cx={9} cy={14} r={125} fill="#050915" opacity={0.55} />
 					<circle r={125} fill={YEL} stroke={INK} strokeWidth={12} />
 					<g clipPath="url(#oHead)">
-						<Choby x={0} y={11 + 560 * 0.78} s={0.78} bust jaw={0.32} look={[0, 0.05]} blink={blink} armR="down" armL="down" f={f} />
+						<g opacity={1 - sink} transform={`scale(${1 - 0.6 * sink})`}>
+							<Choby x={0} y={11 + 560 * 0.78} s={0.78} bust jaw={0.32} look={[0, 0.05]} wink={wink} armR="down" armL="down" f={f} />
+						</g>
 					</g>
 				</g>
 			)}
@@ -434,57 +456,89 @@ export const FaktyIntro: React.FC<{tag?: string}> = ({tag = 'ФАКТЫ, КОТ�
 	// the phone flies off when the jaw drops
 	const pt = f - T_DROP;
 	const hand: [number, number] = [CX + 70 * S, CY - 336 * S];
+	// the way in: the intro shows inside a circle that opens from the middle, a yellow ring on its edge
+	const rIn = f < IN_LEN ? 1250 * (1 - (1 - (f + 1) / IN_LEN) ** 3) : 0;
+	// the way out: the camera dives into the «O» (it comes to the middle of the screen and grows), and its middle
+	// opens onto the video under the intro — the yellow rim flies past the edges
+	const fo = f - T_OUT;
+	const tO = c01((fo + 1) / OUT_LEN);
+	const push = logoPush(f);
+	const ox = 960 + (O_X - 960) * push;
+	const oy = 540 + (O_Y - 540) * push;
+	const zs = 1 + 11.5 * tO ** 2.6;
+	const cx = lerp(ox, 960, smooth(tO));
+	const cy = lerp(oy, 540, smooth(tO));
+	const rOut = 97 * push * zs;
+	const aOut = 1 - smooth((fo - 3) / 5);
+	const dive = fo >= 0 ? `translate(${cx},${cy}) scale(${zs}) translate(${-ox},${-oy})` : undefined;
+	const mask =
+		f < IN_LEN
+			? `radial-gradient(circle at 960px 470px, #000 ${rIn}px, transparent ${rIn + 1}px)`
+			: fo >= 0
+				? `radial-gradient(circle at ${cx}px ${cy}px, rgba(0,0,0,${aOut}) ${rOut}px, #000 ${rOut + 1}px)`
+				: undefined;
 	return (
-		<AbsoluteFill style={{background: '#070c1c', overflow: 'hidden'}}>
-			<Backdrop f={f} />
-			<svg width={1920} height={1080} viewBox="0 0 1920 1080" style={{position: 'absolute', inset: 0}}>
-				<defs>
-					<clipPath id="noLid" clipPathUnits="userSpaceOnUse">
-						<path d={`M -2000,-3000 L 2000,-3000 L 2000,3000 L -2000,3000 Z M -175,-780 L -175,${YCUT} L 175,${YCUT} L 175,-780 Z`} clipRule="evenodd" />
-					</clipPath>
-					<clipPath id="inLid" clipPathUnits="userSpaceOnUse">
-						<rect x={-200} y={-800} width={400} height={800 + YCUT} />
-					</clipPath>
-					{/* the face in the «O»: inside the disc, and anything above its middle (the cap sticks out) */}
-					<clipPath id="oHead" clipPathUnits="userSpaceOnUse">
-						<path d="M -125,0 A 125,125 0 0 0 125,0 L 200,0 L 200,-400 L -200,-400 L -200,0 Z" />
-					</clipPath>
-					<linearGradient id="beamG" x1="0" y1="1" x2="0" y2="0">
-						<stop offset="0" stopColor="#fffbe0" stopOpacity={0.95} />
-						<stop offset="0.35" stopColor="#ffe066" stopOpacity={0.6} />
-						<stop offset="1" stopColor="#ffd60a" stopOpacity={0} />
-					</linearGradient>
-					<radialGradient id="glowG">
-						<stop offset="0" stopColor="#fff7c2" stopOpacity={0.9} />
-						<stop offset="0.5" stopColor="#ffd60a" stopOpacity={0.25} />
-						<stop offset="1" stopColor="#ffd60a" stopOpacity={0} />
-					</radialGradient>
-				</defs>
-				{stage && (
-					<g transform={`translate(${960 + cam.sx},${540 + cam.sy}) scale(${cam.z}) translate(-960,${-cam.fy})`}>
-						{popped && (
-							<>
-								<Rays x={HOLE[0]} y={HOLE[1]} rot={(f - T_POP) * 2.4} op={0.22 * ease((f - T_POP) / 6)} />
-								<circle cx={HOLE[0]} cy={HOLE[1]} r={560} fill="url(#glowG)" opacity={ease((f - T_POP) / 6)} />
-							</>
-						)}
-						<ChobiStage f={f} />
-						<ShockLines f={f} />
-						{pt >= 0 && pt < 24 && <PhoneFront x={hand[0] + 34 * pt} y={hand[1] - 46 * pt + 1.9 * pt * pt} rot={-6 + 28 * pt} s={1.1 + 0.05 * pt} />}
-						{popped && <Sparks f={f} />}
-						{popped && <Flyers f={f} />}
-						<LastOne f={f} />
-					</g>
-				)}
-				{!stage && (
-					<>
-						<Rays x={960} y={470} rot={f * 0.6} op={0.12} n={20} />
-						<circle cx={960} cy={470} r={620} fill="url(#glowG)" opacity={0.55} />
-						<Logo f={f} tag={tag} />
-					</>
-				)}
-			</svg>
-			{flash > 0 && <AbsoluteFill style={{background: '#ffffff', opacity: flash}} />}
+		<AbsoluteFill>
+			<AbsoluteFill style={{background: '#070c1c', overflow: 'hidden', WebkitMaskImage: mask, maskImage: mask}}>
+				<AbsoluteFill style={fo >= 0 ? {transform: `translate(${cx - ox}px, ${cy - oy}px) scale(${zs})`, transformOrigin: `${ox}px ${oy}px`} : undefined}>
+					<Backdrop f={f} />
+				</AbsoluteFill>
+				<svg width={1920} height={1080} viewBox="0 0 1920 1080" style={{position: 'absolute', inset: 0}}>
+					<defs>
+						<clipPath id="noLid" clipPathUnits="userSpaceOnUse">
+							<path d={`M -2000,-3000 L 2000,-3000 L 2000,3000 L -2000,3000 Z M -175,-780 L -175,${YCUT} L 175,${YCUT} L 175,-780 Z`} clipRule="evenodd" />
+						</clipPath>
+						<clipPath id="inLid" clipPathUnits="userSpaceOnUse">
+							<rect x={-200} y={-800} width={400} height={800 + YCUT} />
+						</clipPath>
+						{/* the face in the «O»: inside the disc, and anything above its middle (the cap sticks out) */}
+						<clipPath id="oHead" clipPathUnits="userSpaceOnUse">
+							<path d="M -125,0 A 125,125 0 0 0 125,0 L 200,0 L 200,-400 L -200,-400 L -200,0 Z" />
+						</clipPath>
+						<linearGradient id="beamG" x1="0" y1="1" x2="0" y2="0">
+							<stop offset="0" stopColor="#fffbe0" stopOpacity={0.95} />
+							<stop offset="0.35" stopColor="#ffe066" stopOpacity={0.6} />
+							<stop offset="1" stopColor="#ffd60a" stopOpacity={0} />
+						</linearGradient>
+						<radialGradient id="glowG">
+							<stop offset="0" stopColor="#fff7c2" stopOpacity={0.9} />
+							<stop offset="0.5" stopColor="#ffd60a" stopOpacity={0.25} />
+							<stop offset="1" stopColor="#ffd60a" stopOpacity={0} />
+						</radialGradient>
+					</defs>
+					{stage && (
+						<g transform={`translate(${960 + cam.sx},${540 + cam.sy}) scale(${cam.z}) translate(-960,${-cam.fy})`}>
+							{popped && (
+								<>
+									<Rays x={HOLE[0]} y={HOLE[1]} rot={(f - T_POP) * 2.4} op={0.22 * ease((f - T_POP) / 6)} />
+									<circle cx={HOLE[0]} cy={HOLE[1]} r={560} fill="url(#glowG)" opacity={ease((f - T_POP) / 6)} />
+								</>
+							)}
+							<ChobiStage f={f} />
+							<ShockLines f={f} />
+							{pt >= 0 && pt < 24 && <PhoneFront x={hand[0] + 34 * pt} y={hand[1] - 46 * pt + 1.9 * pt * pt} rot={-6 + 28 * pt} s={1.1 + 0.05 * pt} />}
+							{popped && <Sparks f={f} />}
+							{popped && <Flyers f={f} />}
+							<LastOne f={f} />
+						</g>
+					)}
+					{!stage && (
+						<g transform={dive}>
+							<Rays x={960} y={470} rot={f * 0.6} op={0.12} n={20} />
+							<circle cx={960} cy={470} r={620} fill="url(#glowG)" opacity={0.55} />
+							<Logo f={f} tag={tag} />
+						</g>
+					)}
+				</svg>
+				{flash > 0 && <AbsoluteFill style={{background: '#ffffff', opacity: flash}} />}
+			</AbsoluteFill>
+			{/* the ring on the edge of the opening circle, over the picture before the intro */}
+			{f < IN_LEN && (
+				<svg width={1920} height={1080} viewBox="0 0 1920 1080" style={{position: 'absolute', inset: 0}}>
+					<circle cx={960} cy={470} r={rIn + 14} fill="none" stroke={INK} strokeWidth={36} />
+					<circle cx={960} cy={470} r={rIn + 14} fill="none" stroke={YEL} strokeWidth={22} />
+				</svg>
+			)}
 		</AbsoluteFill>
 	);
 };
@@ -492,6 +546,7 @@ export const FaktyIntro: React.FC<{tag?: string}> = ({tag = 'ФАКТЫ, КОТ�
 // ------------------------------------------------------------------------------------------------------- the sound
 // [frame of the intro, file in public/sfx, volume, frames to skip at the start of the file]
 export const INTRO_CUES: [number, string, number, number?][] = [
+	[0, 'whoosh', 0.22],
 	[T_DING, 'message', 0.35],
 	[T_DROP - 16, 'swell', 0.3, 26],
 	[T_DROP, 'boing', 0.55],
@@ -501,8 +556,9 @@ export const INTRO_CUES: [number, string, number, number?][] = [
 	[T_POP, 'fwoosh', 0.55],
 	[T_POP + 1, 'boom', 0.4],
 	[T_POP + 3, 'twinkle', 0.3],
-	...[49, 57, 66, 74, 83, 91].map((t, i) => [t, 'whoosh', i % 2 ? 0.16 : 0.22] as [number, string, number]),
-	[70, 'twinkle', 0.2],
+	...Array.from({length: 8}, (_, k) => [T_POP + 11 + Math.round((k * (T_LAST - T_POP - 20)) / 7), 'whoosh', k % 2 ? 0.16 : 0.22] as [number, string, number]),
+	[T_POP + 32, 'twinkle', 0.2],
+	[T_POP + 62, 'twinkle', 0.18],
 	[T_LAST, 'whoosh', 0.35],
 	[T_FLASH - 12, 'swell', 0.35, 30],
 	[T_FLASH, 'boom', 0.5],
@@ -510,18 +566,21 @@ export const INTRO_CUES: [number, string, number, number?][] = [
 	...LETTERS.map(([, , at]) => [at, 'pop', 0.12] as [number, string, number]),
 	[T_O, 'glint', 0.3],
 	[T_TAG, 'pop', 0.22],
+	[T_WINK, 'glint', 0.25],
+	// the dive into the «O»
+	[T_OUT - 4, 'whoosh', 0.32],
 ];
 
-// the intro's sound, from frame `from` of the parent
+// the intro's sound, from frame `from` of the parent; the tails die away during the dive (the video's own whoosh and
+// voice come in under it)
 export const IntroSound: React.FC<{from?: number; gain?: number}> = ({from = 0, gain = 1}) => (
 	<>
 		{INTRO_CUES.map(([at, file, vol, skip], i) => (
-			<Sequence key={i} from={from + at} durationInFrames={Math.max(10, INTRO_LEN + 16 - at)} name={`intro ${file}`}>
-				{/* the tails die away under the cut to the video (its whoosh, then the voice) */}
+			<Sequence key={i} from={from + at} durationInFrames={Math.max(10, INTRO_LEN + 4 - at)} name={`intro ${file}`}>
 				<Audio
 					src={staticFile(`sfx/${file}.wav`)}
 					startFrom={skip ?? 0}
-					volume={(fr) => vol * gain * interpolate(at + fr, [INTRO_LEN - 2, INTRO_LEN + 14], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})}
+					volume={(fr) => vol * gain * interpolate(at + fr, [T_OUT + 4, INTRO_LEN + 4], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})}
 				/>
 			</Sequence>
 		))}

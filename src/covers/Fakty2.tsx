@@ -3,7 +3,7 @@
 //   CoverFaktyA — Клеопатра drawn close up for the cover (kohl eyes, black wig with a fringe, gold diadem with the
 //                 cobra, a broad collar) takes a selfie at the pyramids on a smartphone in a red circle; «ЭТО ПРАВДА?!»
 //   CoverFaktyB — the screen split in two: on the left a great white shark with its mouth open in the sea, on the
-//                 right a big leafy tree on a meadow; across the top «АКУЛЫ СТАРШЕ ДЕРЕВЬЕВ» (all drawn here)
+//                 right a big leafy tree on a meadow; across the top «АКУЛЫ СТАРШЕ ДЕРЕВЬЕВ?» (all drawn here)
 // The bottom-right corner stays empty for YouTube's timestamp.
 // Render: npx remotion still CoverFaktyA out/cover/fakty-a.png --scale=1.5   (→ 1920×1080)
 import React from 'react';
@@ -813,7 +813,7 @@ export const CoverFaktyB: React.FC = () => {
 
 				{/* ---- the split, and the words over both halves */}
 				<rect x={M - 7} y={-10} width={14} height={740} fill="#ffffff" stroke={INK} strokeWidth={4} />
-				<Headline y={110} size={82} parts={[['АКУЛЫ ', '#ffffff'], ['СТАРШЕ', YEL], [' ДЕРЕВЬЕВ', '#ffffff']]} />
+				<Headline y={110} size={80} parts={[['АКУЛЫ ', '#ffffff'], ['СТАРШЕ', YEL], [' ДЕРЕВЬЕВ', '#ffffff'], ['?', YEL]]} />
 			</svg>
 		</AbsoluteFill>
 	);

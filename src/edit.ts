@@ -3,6 +3,7 @@
 import React from 'react';
 import {Sequence, useCurrentFrame} from 'remotion';
 import type {Episode} from './components/Overlays';
+import type {CapChunk} from './voiceCore';
 
 export type Edit = {anchors: number[][]; total: number};
 
@@ -48,6 +49,10 @@ export const remapEpisode = (ep: Episode, r: Remap): Episode => ({
 	prefilled: ep.prefilled,
 	pending: ep.pending?.map((x) => ({...x, at: Math.round(r.fwd(x.at))})),
 });
+
+// the voice captions (authored timeline) at the new timing
+export const remapCaptions = (caps: CapChunk[], r: Remap): CapChunk[] =>
+	caps.map((c) => ({from: Math.round(r.fwd(c.from)), to: Math.round(r.fwd(c.to)), words: c.words.map((x) => ({...x, at: Math.round(r.fwd(x.at))}))}));
 
 // small camera "punch" on the key (red) words, like in the reference
 export const KickLayer: React.FC<{times: number[]; children: React.ReactNode}> = ({times, children}) => {

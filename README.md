@@ -1035,7 +1035,7 @@ GL=angle scripts/render-parallel.sh Nevozmozhnoe NevozmozhnoeAudio out/nevozmozh
 «УПАЛА С 5 КМ / И ВЫЖИЛА», «+ ЕЩЁ 4 ИСТОРИИ» и наклейка-секундомер «8 МИНУТ».
 `npx remotion still CoverNevozmozhnoe out/cover/nevozmozhnoe.png --scale=1.5` (→ 1920×1080).
 
-## Фильм «Люди, которым невероятно повезло» (16:9, 5:46, с Чоби и Гогой)
+## Фильм «Люди, которым невероятно повезло» (16:9, 5:37, с Чоби и Гогой)
 
 Код: `src/z7/` (композиции `Povezlo`, `PovezloAudio`, **1920×1080**). Девять реальных видео, где людей от смерти
 отделяли секунда или пара сантиметров. Скачивать чужие ролики нельзя, поэтому каждое **перерисовано кадр за кадром**
@@ -1083,10 +1083,18 @@ GL=angle scripts/render-parallel.sh Nevozmozhnoe NevozmozhnoeAudio out/nevozmozh
 ```bash
 python3 scripts/fit-voiceover.py assets/povezlo-1.mp3 --part z7 --lines src/z7/voice-lines-found.json
 python3 scripts/voice-env.py z7 n01 … n52
+python3 scripts/tighten-pauses.py --part z7 --pause 0.4
 GL=angle scripts/render-parallel.sh Povezlo PovezloAudio out/povezlo.mp4 3
 ```
 
-Громкость −14 LUFS с лимитером, лёгкая копия ≤ 45 МБ — `deliverables/povezlo-lite.mp4`. Название, описание,
+**Паузы.** У десяти фраз с кульминацией (`holdAfter` в `voice-lines.json`) после голоса оставалась тишина
+0,9–1,8 с, пока досматривается действие. `scripts/tighten-pauses.py` (запускать после `fit-voiceover.py`) находит
+по самим клипам голоса все промежутки между фразами длиннее `--pause` и сжимает их только в ремапе `edit.json`: в эти
+доли секунды картинка идёт быстрее (короткое ускорение), а всё, что звучит, остаётся 1:1, так что сцены, слова, на
+которые они завязаны, и длины кадров не меняются. Субтитры и «толчки» камеры на ключевых словах идут через тот же
+ремап (`remapCaptions` в `src/edit.ts`). Повторный запуск безопасен: ремап подгонки хранится в `edit.json` под `base`.
+
+Громкость −14 LUFS с лимитером, лёгкая копия ≤ 45 МБ — `deliverables/povezlo-v2-lite.mp4`. Название, описание,
 главы, источники и теги — `deliverables/povezlo-opisanie.txt`.
 
 ## Следующие фильмы: «Каково это — пережить авиакатастрофу» и «Каково это — попасть в давку»

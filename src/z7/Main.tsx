@@ -1,7 +1,7 @@
 import React from 'react';
 import {AbsoluteFill, Sequence} from 'remotion';
 import {Captions} from '../components/Overlays';
-import {KickLayer, makeRemap, Retimed} from '../edit';
+import {KickLayer, makeRemap, remapCaptions, Retimed} from '../edit';
 import edit from './edit.json';
 import * as Scenes from './scenes';
 import {CHOBI_SHOTS} from './chobi';
@@ -11,8 +11,11 @@ import {VOICE_CAPTIONS, w} from './voice';
 import {SFXZ7} from './SFX';
 
 // «Люди, которым невероятно повезло» — 16:9; the picture follows the voice (scripts/fit-voiceover.py --part z7)
+// (the silent holds after the action lines are squeezed in the remap: scripts/tighten-pauses.py --part z7)
 export const RZ7 = makeRemap(edit as never, TOTAL);
-const KICKS = VOICE_CAPTIONS.map((c) => c.words.find((x) => x.red)?.at).filter((t): t is number => t !== undefined);
+// the captions and the camera kicks on the key words go with the voice, at the new timing
+const CAPS = remapCaptions(VOICE_CAPTIONS, RZ7);
+const KICKS = CAPS.map((c) => c.words.find((x) => x.red)?.at).filter((t): t is number => t !== undefined);
 export const at = (n: number, word: string | number, add = 0) => Math.round(RZ7.fwd(s(n) + w(n, word, add)));
 
 // the picture alone (the reconstructions and Чоби's pages, with the camera kicks); `only` keeps just the shots of a run
@@ -42,7 +45,7 @@ export const Povezlo: React.FC = () => (
 	<AbsoluteFill style={{background: '#000'}}>
 		<ChalkFont />
 		<PovezloScenes />
-		<Captions captions={VOICE_CAPTIONS} wide solid />
+		<Captions captions={CAPS} wide solid />
 	</AbsoluteFill>
 );
 

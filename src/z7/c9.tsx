@@ -1,11 +1,12 @@
 // Видео 9 — Магелланов пролив, Чили (8 февраля 2025): Адриан и его папа плывут на каяках у Пунта-Аренаса; папа снимает
 // камерой на своём каяке. Прямо под Адрианом всплывает горбатый кит и накрывает его пастью вместе с жёлтой лодкой;
 // пара секунд — и кит выпускает его, жилет выталкивает его наверх. Папа: «Спокойно! Спокойно!».
-// Shots 44–47 (the rule is in the classroom, shot 48).
+// Shots 44–47 (the rule is in the classroom, shot 48); the film opens with this same picture (shots 1–2, the hook).
 import React from 'react';
 import {AbsoluteFill, useCurrentFrame} from 'remotion';
 import {project, type Cam3, type V3} from './r3d';
-import {CaseCard, Footage, type FootageInfo, GogaPip, GREEN, HEAVY, INK, Marker, MONO, RED, ReplayBadge, ring, rnd, Tag, YEL} from './kit';
+import {CaseCard, Footage, type FootageInfo, FreezeBadge, GogaPip, GREEN, HEAVY, INK, Marker, MONO, RED, ReconBadge, ReplayBadge, ring, rnd, Tag, YEL} from './kit';
+import {CaseTile} from './slides';
 import {G_CHEEK_L, G_CHEEK_R, G_HEAD_L, G_HEAD_R} from './chobiKit';
 import type {YouFace} from '../z2/kit';
 import {c01, G, L, lerp, pw, sstep, span} from './util';
@@ -977,3 +978,150 @@ export const S47: React.FC = () => {
 };
 
 export const WHALE_KEYS = {fS45, fF46, T_DEEP, T_RISE, T_BREAK, T_OUT, T_ENG0, T_SHUT, T_FALL, T_REL, T_POP, T_RAFT, T45_0, T46_0, T47_0};
+
+// ============================================================ 1. the hook: this same reconstruction, from папа's kayak =====
+// real time till «вдруг», then slowed down on the words: the jaws break out on «поднимается», the head is right out on
+// «кит», shut on «пастью»; «вместе с лодкой» — the x-ray of the raft inside
+const H1: [number, number][] = [
+	[w(1, 'вдруг'), T_RISE],
+	[w(1, 'поднимается'), T_BREAK],
+	[w(1, 'кит') + 6, T_OUT],
+	[w(1, 'пастью') + 6, T_SHUT],
+];
+const atH = (f: number) => pw(f, H1, SLOW);
+const T_HOOK = atH(L(1)); // where the hook stops (shot 2 holds it)
+const hookCam = (f: number) => kayakCam(atH(f), lerp(1050, 1250, sstep(span(f, w(1, 'вдруг'), w(1, 'вдруг') + 40))));
+export const S01: React.FC = () => {
+	const f = useCurrentFrame();
+	const t = atH(f);
+	const fV = w(1, 'вдруг');
+	const kc = hookCam(f);
+	const cam = kc.cam;
+	const yA = longW(AX, AZ, t);
+	const me = scr(P2(cam, [AX, yA + 1.1, AZ]), kc.roll);
+	const base = scr(P2(cam, [AX, yA, AZ]), kc.roll);
+	const fIn = w(1, 'вместе');
+	const ins = insidePt(cam, t, kc.roll);
+	return (
+		<Shot
+			id="g01"
+			t={t}
+			shot={45}
+			kc={kc}
+			paddle={1 - span(f, fV - 8, fV)}
+			over={
+				<g>
+					<Marker paths={[ringAt(cam, [AX, yA + 0.5, AZ], 1.2, 0.85, 40)]} p={sstep(c01((f - w(1, 'парень')) / 10))} color={YEL} w={7} o={1 - span(f, fV - 6, fV + 2)} />
+					<XRayRaft cam={cam} t={t} o={span(f, fIn - 4, fIn + 4)} />
+				</g>
+			}
+		>
+			<Tag f={f} at={w(1, 'парень') - 2} x={Math.min(1460, me[0] + 250)} y={Math.max(240, me[1] - 90)} text="ПАРЕНЬ" size={52} rot={-3} to={w(1, 'папа') - 4} />
+			<Tag f={f} at={w(1, 'папа') - 2} x={420} y={250} text="ПАПА СНИМАЕТ" bg={RED} size={46} rot={-2} to={fV - 4} />
+			<Tag f={f} at={w(1, 'горбатый') - 4} x={Math.min(1450, base[0] + 500)} y={Math.max(260, base[1] - 230)} text="ГОРБАТЫЙ КИТ" size={56} rot={-4} to={fIn - 6} />
+			<Tag f={f} at={fIn - 2} x={Math.min(1450, ins[0] + 300)} y={Math.max(250, Math.min(780, ins[1] - 40))} text="ОН ВНУТРИ" bg={INK} size={50} rot={3} />
+		</Shot>
+	);
+};
+
+// ============================================================ 2. «Это не кино»: the last picture of the hook frozen =====
+// «это не кино» (a crossed-out clapperboard, the stamp) → «это случилось на самом деле» (Чили, февраль 2025) → «и попало на
+// камеру» (the REC frame) → «что было дальше» → «покажу в конце»: the film's progress bar, the playhead runs to the end
+const Clapper: React.FC<{x: number; y: number; s?: number}> = ({x, y, s = 1}) => (
+	<g transform={`translate(${x},${y}) scale(${s})`}>
+		<rect x={-100} y={-40} width={200} height={130} rx={12} fill={INK} stroke="#fff" strokeWidth={7} />
+		<line x1={-100} y1={4} x2={100} y2={4} stroke="#fff" strokeWidth={5} />
+		<g transform="translate(-100,-44) rotate(-18)">
+			<rect x={0} y={-40} width={200} height={40} rx={8} fill={INK} stroke="#fff" strokeWidth={7} />
+			{[18, 72, 126].map((sx) => (
+				<path key={sx} d={`M ${sx},-37 L ${sx + 30},-37 L ${sx + 8},-3 L ${sx - 22},-3 Z`} fill="#fff" />
+			))}
+		</g>
+	</g>
+);
+export const S02: React.FC = () => {
+	const f = useCurrentFrame();
+	const kc = hookCam(L(1));
+	const cam = kc.cam;
+	const no = w(2, 'не') - 3;
+	const again = wNth(2, 'это', 1) - 2;
+	const real = w(2, 'случилось') - 4;
+	const date = w(2, 'самом') - 2;
+	const rec = w(2, 'попало') - 2;
+	const camL = w(2, 'камеру') - 4;
+	const what = w(2, 'что') - 2;
+	const show = w(2, 'покажу') - 4;
+	const end = w(2, 'конце') - 2;
+	const o1 = 1 - span(f, what - 6, what + 2);
+	const up = sstep(span(f, again, again + 10));
+	const st = sstep(span(f, no, no + 6));
+	const stS = lerp(1.9, 1, st) * lerp(1, 0.7, up);
+	const run = sstep(span(f, end, end + 14));
+	const bx0 = 300;
+	const bx1 = 1620;
+	const head = lerp(bx0 + 30, bx1, run);
+	return (
+		<Shot id="g02" t={T_HOOK} shot={45} kc={kc} over={<XRayRaft cam={cam} t={T_HOOK} o={1} />}>
+			<rect x={0} y={0} width={1920} height={1080} fill="#000" opacity={0.5 * sstep(span(f, 0, 10))} />
+			<rect x={0} y={0} width={1920} height={1080} fill="#fff" opacity={0.75 * (1 - span(f, 0, 6))} />
+			<ReconBadge />
+			{f < no + 4 && <FreezeBadge f={f} at={1} x={960} y={200} />}
+			{/* «это не кино» */}
+			{f >= no && o1 > 0 && (
+				<g transform={`translate(960,${lerp(430, 300, up)}) rotate(-4) scale(${stS})`} opacity={o1 * Math.min(1, st * 3)}>
+					<Clapper x={-430} y={-14} s={0.9} />
+					<path d="M -520,-110 L -340,90 M -340,-110 L -520,90" stroke={RED} strokeWidth={26} strokeLinecap="round" />
+					<rect x={-300} y={-82} width={720} height={164} rx={18} fill="#fff" stroke={RED} strokeWidth={14} />
+					<text x={60} y={36} textAnchor="middle" fontFamily={HEAVY} fontWeight={900} fontSize={104} fill={RED}>
+						ЭТО НЕ КИНО
+					</text>
+				</g>
+			)}
+			{/* «это случилось на самом деле» */}
+			<g opacity={o1}>
+				<Tag f={f} at={real} x={960} y={500} text="ЭТО БЫЛО НА САМОМ ДЕЛЕ" bg={YEL} color={INK} size={66} rot={-1} />
+				<Tag f={f} at={date} x={960} y={600} text="ЧИЛИ · ФЕВРАЛЬ 2025" bg={INK} size={44} rot={1} />
+			</g>
+			{/* «и попало на камеру»: the REC frame */}
+			{f >= rec && o1 > 0 && (
+				<g opacity={o1 * sstep(span(f, rec, rec + 6))} stroke="#fff" strokeWidth={10} fill="none" strokeLinecap="round">
+					{[
+						[200, 230, 1, 1],
+						[1720, 230, -1, 1],
+						[200, 800, 1, -1],
+						[1720, 800, -1, -1],
+					].map(([x, y, sx, sy], i) => (
+						<path key={i} d={`M ${x},${y + sy * 70} L ${x},${y} L ${x + sx * 70},${y}`} />
+					))}
+					{Math.floor(f / 10) % 2 === 0 && <circle cx={262} cy={286} r={16} fill="#ff2a2a" stroke="none" />}
+					<text x={292} y={302} fontFamily={HEAVY} fontWeight={900} fontSize={46} fill="#fff" stroke="none">
+						REC
+					</text>
+				</g>
+			)}
+			<g opacity={o1}>
+				<Tag f={f} at={camL} x={960} y={700} text="ВСЁ СНЯЛА КАМЕРА НА КАЯКЕ ПАПЫ" bg={RED} size={46} rot={-1} />
+			</g>
+			{/* «что было дальше — покажу в конце» */}
+			{f >= what && (
+				<g>
+					<Tag f={f} at={what} x={960} y={330} text="ЧТО БЫЛО ДАЛЬШЕ?" bg="#fff" color={INK} size={92} rot={-2} />
+					{f >= show && (
+						<g opacity={sstep(span(f, show, show + 6))}>
+							<rect x={bx0} y={622} width={bx1 - bx0} height={26} rx={13} fill="#ffffff" opacity={0.35} />
+							<rect x={bx0} y={622} width={head - bx0} height={26} rx={13} fill={RED} />
+							{Array.from({length: 8}, (_, i) => (
+								<rect key={i} x={bx0 + ((bx1 - bx0) * (i + 1)) / 9 - 3} y={618} width={6} height={34} fill="#000" opacity={0.45} />
+							))}
+							<circle cx={head} cy={635} r={26} fill={RED} stroke="#fff" strokeWidth={7} />
+							<CaseTile i={9} x={bx1 - 60} y={500} s={0.42} lit={run} label="ВИДЕО 9" />
+							<path d={`M ${bx1 - 22},572 L ${bx1 + 22},572 L ${bx1},604 Z`} fill="#ffd34a" opacity={run} />
+						</g>
+					)}
+					<Tag f={f} at={end + 8} x={960} y={740} text="ОТВЕТ — В КОНЦЕ ВИДЕО" bg={RED} size={56} rot={1} />
+				</g>
+			)}
+		</Shot>
+	);
+};
+export const HOOK_KEYS = {T_HOOK};

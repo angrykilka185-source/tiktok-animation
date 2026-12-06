@@ -1197,6 +1197,17 @@ GL=angle scripts/render-parallel.sh Fakty FaktyAudio out/fakty.mp4 3
 пустой (там время ролика). Без Чоби. `npx remotion still CoverFakty out/cover/fakty.png --scale=1.5` (→ 1920×1080),
 JPG — `deliverables/fakty-oblozhka.jpg`.
 
+Новые обложки для теста в YouTube Studio («Тест и сравнение»), без Чоби — `src/covers/Fakty2.tsx`:
+- `CoverFaktyA` — Клеопатра, нарисованная для обложки крупно (подводка «стрелками», синие тени, чёрный парик с
+  чёлкой, золотая диадема с коброй, серьги-кольца, широкое ожерелье), смеётся и делает селфи у пирамид: телефон с
+  тремя камерами в руке с красными ногтями, вспышка, красный круг; «ЭТО / ПРАВДА?!».
+- `CoverFaktyB` — огромная акула и маленькое дерево на островке (Fluent Emoji), «СТАРШЕ / ДЕРЕВЬЕВ?!».
+
+```bash
+npx remotion still CoverFaktyA out/cover/fakty-a.png --scale=1.5   # → deliverables/fakty-oblozhka-A-kleopatra.jpg
+npx remotion still CoverFaktyB out/cover/fakty-b.png --scale=1.5   # → deliverables/fakty-oblozhka-B-akula.jpg
+```
+
 ## Следующие фильмы: «Каково это — пережить авиакатастрофу» и «Каково это — попасть в давку»
 
 Сценарии в том же формате, что медведь и гроб (Гога ошибается, Чоби его останавливает, счётчик из шести ошибок):

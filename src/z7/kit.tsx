@@ -45,7 +45,7 @@ export type Place7 = keyof typeof PLACES7;
 
 // ---------------------------------------------------------------------------------------- the camera frames -----
 export type CamKind = 'dash' | 'cctv' | 'phone' | 'tv' | 'door' | 'action';
-const KIND_NAME: Record<CamKind, string> = {dash: 'ВИДЕОРЕГИСТРАТОР', cctv: 'КАМЕРА НАБЛЮДЕНИЯ', phone: 'ВИДЕО С ТЕЛЕФОНА', tv: 'ПРЯМОЙ ЭФИР', door: 'КАМЕРА ДВЕРНОГО ЗВОНКА', action: 'КАМЕРА НА КАЯКЕ'};
+const KIND_NAME: Record<CamKind, string> = {dash: 'ВИДЕОРЕГИСТРАТОР', cctv: 'КАМЕРА НАБЛЮДЕНИЯ', phone: 'ВИДЕО С ТЕЛЕФОНА', tv: 'ПРЯМОЙ ЭФИР', door: 'КАМЕРА ДВЕРНОГО ЗВОНКА', action: 'КАМЕРА С КАЯКА'};
 export const kindName = (k: CamKind) => KIND_NAME[k];
 
 const hudText = (x: number, y: number, s: string, o: {size?: number; anchor?: 'start' | 'middle' | 'end'; fill?: string; mono?: boolean; weight?: number} = {}) => (

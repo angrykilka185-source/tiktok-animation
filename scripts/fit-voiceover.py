@@ -61,7 +61,7 @@ PATHS = {
     'z6': {'lines': 'src/z6/voice-lines.json', 'timeline': 'src/z6/timeline.ts', 'out': 'public/voice-z6', 'timings': 'src/z6/voice-timings.json', 'edit': 'src/z6/edit.json'},
     'z7': {'lines': 'src/z7/voice-lines.json', 'timeline': 'src/z7/timeline.ts', 'out': 'public/voice-z7', 'timings': 'src/z7/voice-timings.json', 'edit': 'src/z7/edit.json'},
 }[PART]
-SHOT = [float(x) for x in re.search(r'SHOT_SECONDS = \[([^\]]+)\]', open(os.path.join(ROOT, PATHS['timeline']), encoding='utf-8').read()).group(1).split(',')]
+SHOT = [float(x) for x in re.search(r'SHOT_SECONDS = \[([^\]]+)\]', open(os.path.join(ROOT, PATHS['timeline']), encoding='utf-8').read()).group(1).split(',') if x.strip()]
 TOTAL = round(sum(SHOT) * FPS)
 MAX_INNER_GAP = float(os.environ.get('INNER_GAP', '0.22'))  # longest pause kept inside a line (s)
 # a recording made by a person (not by ElevenLabs) may hold a re-read paragraph, a false start, a cough:
@@ -194,6 +194,28 @@ def main(src):
         # phrases outside every line (a title, instructions read by mistake) are left out
         known = json.load(open(LINES_JSON, encoding='utf-8'))['lines']
         assert len(known) == len(lines), f'{len(known)} line borders for {len(lines)} lines'
+        # a voice that hardly pauses (ElevenLabs v4 reading fast) gives phrases that run over a line border: such a
+        # phrase is cut at the quietest 30 ms around the border, so every line gets its own phrases
+        cuts = 0
+        for (s0, e0), (s1, e1) in zip(known[:-1], known[1:]):
+            mid = (e0 + s1) / 2
+            for q, (a_, b_) in enumerate(segs):
+                if a_ + 0.15 < mid < b_ - 0.15:
+                    lo, hi = max(a_ + 0.05, min(e0, mid) - 0.1), min(b_ - 0.05, max(s1, mid) + 0.1)
+                    win = int(0.03 * SR)
+                    best, cut = 1e18, mid
+                    t = lo
+                    while t + 0.03 <= hi:
+                        i0 = int(t * SR)
+                        v = float(np.mean(audio[i0:i0 + win] ** 2))
+                        if v < best:
+                            best, cut = v, t + 0.015
+                        t += 0.005
+                    segs[q:q + 1] = [[a_, cut - 0.01], [cut + 0.01, b_]]
+                    cuts += 1
+                    break
+        if cuts:
+            print(f'  {cuts} phrases cut at a line border (no pause there)')
         owner = []
         for a_, b_ in segs:
             ov = [max(0.0, min(b_, e + 0.12) - max(a_, s0 - 0.12)) for s0, e in known]

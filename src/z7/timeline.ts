@@ -1,11 +1,7 @@
-// «Люди, которым невероятно повезло» — 16:9. Authoring timeline: estimated from the script (≈12,3 chars/s, the pace
-// of the narrator) until the voice-over arrives; then scripts/fit-voiceover.py --part z7 retimes the picture to it
+// «Люди, которым невероятно повезло» — 16:9. Authoring timeline = the voice (scripts/fit-voiceover.py --part z7)
 import {FPS, makeShots} from '../timeline';
 
-export const SHOT_SECONDS = [
-	11.92, 10.424, 13.952, 11.757, 10.944, 9.318, 10.762, 8.261, 9.968, 11.025, 9.024, 7.723, 8.749, 8.667, 10.537, 9.586, 7.123, 10.375, 12.245, 7.692, 8.404, 12.163, 10.863, 9.318, 9.562, 7.159, 7.611, 11.838, 9.806,
-	6.659, 11.757, 10.05, 10.456, 7.448, 6.147, 7.103, 7.204, 13.139, 12.651, 7.923, 9.887, 10.944, 8.342, 12.245, 9.38, 10.537, 12.733, 10.619, 12.489, 9.318, 8.18, 10.192,
-];
+export const SHOT_SECONDS = [8.700, 5.667, 9.433, 8.200, 7.533, 6.567, 7.533, 5.767, 6.600, 7.467, 6.233, 5.667, 5.967, 5.833, 7.100, 6.800, 4.967, 6.867, 8.167, 5.500, 6.033, 7.967, 7.533, 6.000, 6.033, 5.300, 5.167, 8.100, 6.733, 4.967, 7.500, 7.000, 6.933, 4.767, 3.867, 5.233, 4.967, 8.133, 8.467, 5.633, 6.533, 7.300, 5.833, 8.000, 6.500, 7.133, 8.067, 7.300, 8.633, 6.267, 5.267, 6.100];
 const built = makeShots(SHOT_SECONDS);
 export const SHOTS = built.shots;
 export const TOTAL = built.total;

@@ -1151,10 +1151,9 @@ GL=angle scripts/render-parallel.sh Fakty FaktyAudio out/fakty.mp4 3
   (`align_tts.py` с новым `voice-lines.json`), подогнать, взять длины кадров из подгонки, `DRAFT = false`,
   `voice-env.py`, рендер. Черновик без голоса: тот же `render-parallel.sh` с `--scale=0.5`.
 - Если новые абзацы озвучены отдельным файлом: `python3 scripts/splice-voice.py assets/fakty-1.mp3
-  src/x1/voice-lines-found.json новые.mp3 src/x1/voice-lines.json assets/fakty-2.mp3` — старый голос по строкам
-  (старое выравнивание), после строки с `cut` пауза и новый абзац (громкость подогнана под старый голос); дальше
-  обычный путь с `assets/fakty-2.mp3`. Старое выравнивание — `voice-lines-found.json` короткой версии: сохранить
-  его до нового `align_tts.py` (оно перезапишется).
+  assets/fakty-1-found.json новые.mp3 src/x1/voice-lines.json assets/fakty-2.mp3` — старый голос по строкам
+  (`assets/fakty-1-found.json` — выравнивание короткой версии), после строки с `cut` пауза и новый абзац (громкость
+  подогнана под старый голос); дальше обычный путь с `assets/fakty-2.mp3`.
 
 ### Обложка (`src/covers/Fakty.tsx`)
 

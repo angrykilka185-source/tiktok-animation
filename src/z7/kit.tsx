@@ -44,8 +44,8 @@ export const PLACES7 = {
 export type Place7 = keyof typeof PLACES7;
 
 // ---------------------------------------------------------------------------------------- the camera frames -----
-export type CamKind = 'dash' | 'cctv' | 'phone' | 'tv' | 'door';
-const KIND_NAME: Record<CamKind, string> = {dash: 'ВИДЕОРЕГИСТРАТОР', cctv: 'КАМЕРА НАБЛЮДЕНИЯ', phone: 'ВИДЕО С ТЕЛЕФОНА', tv: 'ПРЯМОЙ ЭФИР', door: 'КАМЕРА ДВЕРНОГО ЗВОНКА'};
+export type CamKind = 'dash' | 'cctv' | 'phone' | 'tv' | 'door' | 'action';
+const KIND_NAME: Record<CamKind, string> = {dash: 'ВИДЕОРЕГИСТРАТОР', cctv: 'КАМЕРА НАБЛЮДЕНИЯ', phone: 'ВИДЕО С ТЕЛЕФОНА', tv: 'ПРЯМОЙ ЭФИР', door: 'КАМЕРА ДВЕРНОГО ЗВОНКА', action: 'КАМЕРА НА КАЯКЕ'};
 export const kindName = (k: CamKind) => KIND_NAME[k];
 
 const hudText = (x: number, y: number, s: string, o: {size?: number; anchor?: 'start' | 'middle' | 'end'; fill?: string; mono?: boolean; weight?: number} = {}) => (
@@ -220,6 +220,16 @@ export const Footage: React.FC<{
 									</text>
 								</g>
 							)}
+						</g>
+					)}
+					{k === 'action' && (
+						<g>
+							{rec && <circle cx={62} cy={146} r={10} fill="#ff2a2a" />}
+							{hudText(82, 158, `${fmt2(t / 60)}:${fmt2(t % 60)}`, {size: 32})}
+							<rect x={1770} y={126} width={62} height={30} rx={5} fill="none" stroke="#fff" strokeWidth={4} />
+							<rect x={1832} y={135} width={7} height={12} rx={2} fill="#fff" />
+							<rect x={1777} y={133} width={34} height={16} fill="#fff" />
+							{hudText(1752, 152, 'WIDE', {size: 26, anchor: 'end'})}
 						</g>
 					)}
 					{k === 'door' && (

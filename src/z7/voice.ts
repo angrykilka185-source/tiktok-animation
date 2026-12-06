@@ -19,6 +19,15 @@ export const w = (n: number, key: string | number, add = 0) => {
 	const hit = line.words.find((x) => clean(x.w).startsWith(k));
 	return (hit ? hit.at : line.at) - s + add;
 };
+// the k-th (from 0) word of shot n that starts with key — for a word said twice
+export const wNth = (n: number, key: string, k: number, add = 0) => {
+	const line = VOICE.find((l) => l.shot === n);
+	if (!line) return 0;
+	const c = clean(key);
+	const hits = line.words.filter((x) => clean(x.w).startsWith(c));
+	const hit = hits[Math.min(k, hits.length - 1)];
+	return (hit ? hit.at : line.at) - shotStart(n) + add;
+};
 // where shot n's line ends (shot-local frames)
 export const wEnd = (n: number) => {
 	const line = VOICE.find((l) => l.shot === n);

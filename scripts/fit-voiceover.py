@@ -59,6 +59,7 @@ PATHS = {
     'q1': {'lines': 'src/q1/voice-lines.json', 'timeline': 'src/q1/timeline.ts', 'out': 'public/voice-q1', 'timings': 'src/q1/voice-timings.json', 'edit': 'src/q1/edit.json'},
     'z5': {'lines': 'src/z5/voice-lines.json', 'timeline': 'src/z5/timeline.ts', 'out': 'public/voice-z5', 'timings': 'src/z5/voice-timings.json', 'edit': 'src/z5/edit.json'},
     'z6': {'lines': 'src/z6/voice-lines.json', 'timeline': 'src/z6/timeline.ts', 'out': 'public/voice-z6', 'timings': 'src/z6/voice-timings.json', 'edit': 'src/z6/edit.json'},
+    'x1': {'lines': 'src/x1/voice-lines.json', 'timeline': 'src/x1/timeline.ts', 'out': 'public/voice-x1', 'timings': 'src/x1/voice-timings.json', 'edit': 'src/x1/edit.json'},
     'z7': {'lines': 'src/z7/voice-lines.json', 'timeline': 'src/z7/timeline.ts', 'out': 'public/voice-z7', 'timings': 'src/z7/voice-timings.json', 'edit': 'src/z7/edit.json'},
 }[PART]
 SHOT = [float(x) for x in re.search(r'SHOT_SECONDS = \[([^\]]+)\]', open(os.path.join(ROOT, PATHS['timeline']), encoding='utf-8').read()).group(1).split(',') if x.strip()]

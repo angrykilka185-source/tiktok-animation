@@ -3,3 +3,4 @@ export * from './c2';
 export * from './c3';
 export * from './c4';
 export * from './c5';
+export * from './c6';

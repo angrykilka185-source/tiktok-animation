@@ -187,43 +187,43 @@ const S01: React.FC = () => {
 };
 
 const S02: React.FC = () => {
-	const k = mk(2);
+	const k = mk(4);
 	return (
 		<Fact a="#ff6a3d" b="#5a0c0c">
-			<Emo n="exploding-head" x={900} y={340} s={240} at={k(2, 'чушь')} />
-			<Txt x={900} y={640} size={70} at={k(2, 'правда')} box={GRN}>
+			<Emo n="exploding-head" x={900} y={340} s={240} at={k(4, 'чушь')} />
+			<Txt x={900} y={640} size={70} at={k(4, 'правда')} box={GRN}>
 				100% ПРАВДА
 			</Txt>
-			<SearchPhone x={1490} y={480} at={k(2, 'интернет', -6)} typeAt={k(2, 'интернет', 4)} typeEnd={k(2, 'проверить', 8)} okAt={k(2, 'сходится')} />
-			<Emo n="magnifying-glass-tilted-left" x={1700} y={650} s={150} at={k(2, 'проверить')} bob={8} />
-			<GreetChobi first={2} />
+			<SearchPhone x={1490} y={480} at={k(4, 'интернет', -6)} typeAt={k(4, 'интернет', 4)} typeEnd={k(4, 'проверить', 8)} okAt={k(4, 'сходится')} />
+			<Emo n="magnifying-glass-tilted-left" x={1700} y={650} s={150} at={k(4, 'проверить')} bob={8} />
+			<GreetChobi first={4} />
 		</Fact>
 	);
 };
 
 const F01: React.FC = () => {
-	const k = mk(3);
-	const k4n = (key: string, i: number, add = 0) => shotStart(4) - shotStart(3) + wNth(4, key, i, add);
-	const B = beatOf(3);
+	const k = mk(2);
+	const k4n = (key: string, i: number, add = 0) => shotStart(3) - shotStart(2) + wNth(3, key, i, add);
+	const B = beatOf(2);
 	const f = useCurrentFrame();
 	return (
 		<Fact a="#f4a261" b="#5c2a07" head="КЛЕОПАТРА БЛИЖЕ К НАМ" beat={B}>
 			{f < B ? (
 				<>
 					<div style={{position: 'absolute', left: 200, top: 518, width: 1540, height: 6, background: 'rgba(255,255,255,0.55)', borderRadius: 3}} />
-					<Pyramid x={260} y={420} s={250} at={k(3, 'пирамиду')} />
-					<Txt x={260} y={620} size={42} at={k(3, 'пирамиду', 4)}>
+					<Pyramid x={260} y={420} s={250} at={k(2, 'пирамиду')} />
+					<Txt x={260} y={620} size={42} at={k(2, 'пирамиду', 4)}>
 						{'≈2560 г.\nдо н. э.'}
 					</Txt>
-					<Bar x1={260} x2={1075} y={520} at={k(3, 'тысячи')} label="≈2500 ЛЕТ" />
-					<Emo n="crown" x={1075} y={410} s={160} at={k(3, 'Клеопатры')} />
-					<Txt x={1075} y={620} size={42} at={k(3, 'Клеопатры', 4)}>
+					<Bar x1={260} x2={1075} y={520} at={k(2, 'тысячи')} label="≈2500 ЛЕТ" />
+					<Emo n="crown" x={1075} y={410} s={160} at={k(2, 'Клеопатры')} />
+					<Txt x={1075} y={620} size={42} at={k(2, 'Клеопатры', 4)}>
 						{'≈30 г.\nдо н. э.'}
 					</Txt>
-					<Bar x1={1075} x2={1720} y={520} at={k(3, 'двух')} label="≈2000 ЛЕТ" color="#5ad1ff" />
-					<Emo n="full-moon" x={1720} y={400} s={160} at={k(3, 'Луну')} />
-					<Emo n="rocket" x={1630} y={450} s={100} at={k(3, 'Луну', 4)} rot={10} />
-					<Txt x={1720} y={620} size={42} at={k(3, 'Луну', 4)}>
+					<Bar x1={1075} x2={1720} y={520} at={k(2, 'двух')} label="≈2000 ЛЕТ" color="#5ad1ff" />
+					<Emo n="full-moon" x={1720} y={400} s={160} at={k(2, 'Луну')} />
+					<Emo n="rocket" x={1630} y={450} s={100} at={k(2, 'Луну', 4)} rot={10} />
+					<Txt x={1720} y={620} size={42} at={k(2, 'Луну', 4)}>
 						1969
 					</Txt>
 				</>
@@ -233,15 +233,15 @@ const F01: React.FC = () => {
 					<Pyramid x={300} y={604} s={230} at={B} />
 					<Pyramid x={700} y={500} s={640} at={B} />
 					<Pyramid x={1060} y={620} s={260} at={B + 3} />
-					<Txt x={700} y={230} size={70} at={k(4, 'древностью')} box={YEL}>
+					<Txt x={700} y={230} size={70} at={k(3, 'древностью')} box={YEL}>
 						ДРЕВНОСТЬ
 					</Txt>
-					<CleoTourist tIn={k4n('она', 1)} tTour={k(4, 'туристка')} tSnap={k(4, 'сфоткаться')} />
-					<Txt x={1230} y={225} size={60} at={k(4, 'туристка', 3)} box="#fff">
+					<CleoTourist tIn={k4n('она', 1)} tTour={k(3, 'туристка')} tSnap={k(3, 'сфоткаться')} />
+					<Txt x={1230} y={225} size={60} at={k(3, 'туристка', 3)} box="#fff">
 						ТУРИСТКА
 					</Txt>
-					<Flash at={k(4, 'сфоткаться', 4)} />
-					<SelfiePhoto at={k(4, 'сфоткаться', 12)} />
+					<Flash at={k(3, 'сфоткаться', 4)} />
+					<SelfiePhoto at={k(3, 'сфоткаться', 12)} />
 				</PartB>
 			)}
 		</Fact>
@@ -1071,7 +1071,7 @@ const S48: React.FC = () => {
 
 // [first shot, number of shots, picture]
 export const FACTS: [number, number, React.FC][] = [
-	[1, 1, S01], [2, 1, S02], [3, 2, F01], [5, 2, F02], [7, 2, F03], [9, 2, F04], [11, 2, F05], [13, 2, F06], [15, 2, F07],
+	[1, 1, S01], [2, 2, F01], [4, 1, S02], [5, 2, F02], [7, 2, F03], [9, 2, F04], [11, 2, F05], [13, 2, F06], [15, 2, F07],
 	[17, 2, F08], [19, 2, F09], [21, 2, F10], [23, 2, F11], [25, 2, F12], [27, 1, S27], [28, 2, F13], [30, 2, F14],
 	[32, 2, F15], [34, 2, F16], [36, 2, F17], [38, 2, F18], [40, 2, F19], [42, 2, F20], [44, 2, F21], [46, 2, F22], [48, 1, S48],
 ];

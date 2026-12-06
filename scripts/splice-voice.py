@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
 """A long version whose new paragraphs were voiced on their own: splice them into the old voice-over.
 
-The old recording and where its lines are (the short version's voice-lines-found.json), a new recording of only the
-new paragraphs (in script order), and voice-lines.json of the long version (a line with `cut` has a second
-paragraph: the words after `cut`). Out comes one narration in script order — every old line with its own pause
-after it, and where a line has a second paragraph: the old words, a short pause, the new paragraph, then the old
-pause. The new paragraphs are brought to the old loudness. Then the usual pipeline runs on the result
+The old recording and where its lines are (the short version's alignment, its lines put in the order of the long
+script), a new recording of only the new paragraphs (in script order), and voice-lines.json of the long version (a
+line with `cut` has a second paragraph: the words after `cut`). Out comes one narration in script order — every old
+line with the pause it had after it in the old recording, and where a line has a second paragraph: the old words, a
+short pause, the new paragraph, then the old pause. The new paragraphs are brought to the old loudness. Then the
+usual pipeline runs on the result
 (align_tts.py with the long voice-lines.json, fit-voiceover.py).
 
-usage: python3 scripts/splice-voice.py assets/fakty-1.mp3 src/x1/voice-lines-found.json new.mp3 \\
+usage: python3 scripts/splice-voice.py assets/fakty-1.mp3 assets/fakty-1-found.json new.mp3 \\
            src/x1/voice-lines.json assets/fakty-2.mp3
 """
 import json
@@ -52,7 +53,8 @@ def main():
     pieces = []
     for i, l in enumerate(lines):
         a, b = found[i]
-        nxt = found[i + 1][0] if i + 1 < len(found) else len(old) / SR
+        # the pause after a line is the one it has in the old recording (the script may be in another order now)
+        nxt = min([st for st, _ in found if st > a + 0.01], default=len(old) / SR)
         if i not in paras:
             pieces.append(old[sec(a):sec(nxt)])  # the line and the pause after it, as recorded
             continue

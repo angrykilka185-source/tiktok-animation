@@ -239,7 +239,7 @@ export const GreetChobi: React.FC<{first: number}> = ({first}) => {
 	const feet = 860;
 	const k = sp(f, 2, 170);
 	const jaw = jawG(g);
-	const look: [number, number] = g < gw(2, 'чушь', -4) ? [0, 0] : [0.6, -0.1];
+	const look: [number, number] = g < gw(4, 'чушь', -4) ? [0, 0] : [0.6, -0.1];
 	return (
 		<svg width={1920} height={1080} viewBox="0 0 1920 1080" style={{position: 'absolute', inset: 0, overflow: 'visible'}}>
 			<ellipse cx={x} cy={feet + 6} rx={150 * Math.min(1, k)} ry={16} fill="#000" opacity={0.22} />
@@ -252,8 +252,8 @@ export const GreetChobi: React.FC<{first: number}> = ({first}) => {
 					blink={blinkAt(g)}
 					look={look}
 					tilt={Math.sin(g / 23) * 3 + (jaw - 0.25) * 3}
-					armR={armAt(1, g, [[0, 'wave'], [gw(2, 'чушь', -4), TEN], [gw(2, 'правда', -4), 'point'], [gw(2, 'интернет', -4), PRESENT], [gw(2, 'сходится', -4), RAISE]], g)}
-					armL={armAt(-1, g, [[0, 'down'], [gw(2, 'чушь', -4), 'hip']], g)}
+					armR={armAt(1, g, [[0, 'wave'], [gw(4, 'чушь', -4), TEN], [gw(4, 'правда', -4), 'point'], [gw(4, 'интернет', -4), PRESENT], [gw(4, 'сходится', -4), RAISE]], g)}
+					armL={armAt(-1, g, [[0, 'down'], [gw(4, 'чушь', -4), 'hip']], g)}
 					f={g}
 				/>
 			</g>

@@ -62,7 +62,7 @@ const XFrame: React.FC<{a: string; b: string; head: string; children: React.Reac
 
 // ------------------------------------------------------------------------------- 1. Клеопатра
 const X03: React.FC = () => {
-	const k = useK(3);
+	const k = useK(2);
 	return (
 		<>
 			<Svg>
@@ -114,24 +114,40 @@ const Glyphs: React.FC<{x: number; y: number; at: number}> = ({x, y, at}) => (
 
 const X04: React.FC = () => {
 	const f = useCurrentFrame();
-	const k = useK(4);
+	const k = useK(3);
+	// «…провинцией Рима. Так что Клеопатра — последняя царица Древнего Египта»: the Greek part clears away
+	const tR = k('Рима');
+	const tL = k('последняя');
+	const gone = 1 - c01((f - tR + 2) / 6);
 	return (
 		<>
 			<Svg>
 				<Ground y={760} c="#e9c27a" edge="#d9a85a" />
-				<Cleo id="cleoX4" x={500} y={900} s={0.66} f={f} face={{eyes: 'happy', mouth: 'smile'}} />
+				<Cleo id="cleoX4" x={500} y={900} s={0.66} f={f} face={f >= tL ? {eyes: 'happy', mouth: 'smile', look: [0, -0.3]} : {eyes: 'happy', mouth: 'smile'}} />
 			</Svg>
-			<Stamp x={1460} y={290} at={k('египтянкой')} text="НЕ ЕГИПТЯНКА" color={RED} size={76} rot={-6} />
-			<Emo n="classical-building" x={1180} y={520} s={210} at={k('греки')} />
-			<Txt x={1520} y={520} size={60} at={k('греки', 4)} box={YEL}>
-				ГРЕКИ
+			{gone > 0 && (
+				<AbsoluteFill style={{opacity: gone}}>
+					<Stamp x={1460} y={290} at={k('египтянкой')} text="НЕ ЕГИПТЯНКА" color={RED} size={76} rot={-6} />
+					<Emo n="classical-building" x={1180} y={520} s={210} at={k('греки')} />
+					<Txt x={1520} y={520} size={60} at={k('греки', 4)} box={YEL}>
+						ГРЕКИ
+					</Txt>
+					<Txt x={1350} y={690} size={46} at={k('триста')}>
+						≈ 300 ЛЕТ У ВЛАСТИ
+					</Txt>
+					<Glyphs x={830} y={330} at={k('выучила')} />
+					<Txt x={1350} y={812} size={40} at={k('первой')} box={GRN}>
+						ПЕРВАЯ В СЕМЬЕ ВЫУЧИЛА ЕГИПЕТСКИЙ
+					</Txt>
+				</AbsoluteFill>
+			)}
+			<Txt x={1350} y={300} size={48} at={tR}>
+				{'30 г. до н. э.\nЕГИПЕТ — ПРОВИНЦИЯ РИМА'}
 			</Txt>
-			<Txt x={1350} y={690} size={46} at={k('триста')}>
-				≈ 300 ЛЕТ У ВЛАСТИ
-			</Txt>
-			<Glyphs x={830} y={330} at={k('выучила')} />
-			<Txt x={1350} y={812} size={40} at={k('первой')} box={GRN}>
-				ПЕРВАЯ В СЕМЬЕ ВЫУЧИЛА ЕГИПЕТСКИЙ
+			<Emo n="crown" x={500} y={250} s={170} at={tL} bob={6} />
+			<Emo n="sparkles" x={610} y={210} s={90} at={tL + 4} />
+			<Txt x={1350} y={560} size={66} at={tL + 2} box={YEL}>
+				{'ПОСЛЕДНЯЯ ЦАРИЦА\nДРЕВНЕГО ЕГИПТА'}
 			</Txt>
 		</>
 	);
@@ -1060,8 +1076,8 @@ const X46: React.FC = () => {
 
 // [the shot whose line holds the new paragraph, its picture, the fact's background colours and header]
 export const EXTRAS: [number, React.FC, string, string, string][] = [
-	[3, X03, '#f4a261', '#5c2a07', 'КЛЕОПАТРА БЛИЖЕ К НАМ'],
-	[4, X04, '#f4a261', '#5c2a07', 'КЛЕОПАТРА БЛИЖЕ К НАМ'],
+	[2, X03, '#f4a261', '#5c2a07', 'КЛЕОПАТРА БЛИЖЕ К НАМ'],
+	[3, X04, '#f4a261', '#5c2a07', 'КЛЕОПАТРА БЛИЖЕ К НАМ'],
 	[6, X06, '#12b8cc', '#03314a', 'АКУЛЫ СТАРШЕ ДЕРЕВЬЕВ'],
 	[7, X07, '#8bd346', '#1d4a12', 'ВОМБАТ КАКАЕТ КУБИКАМИ'],
 	[8, X08, '#8bd346', '#1d4a12', 'ВОМБАТ КАКАЕТ КУБИКАМИ'],

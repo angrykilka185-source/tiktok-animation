@@ -137,7 +137,7 @@ const Bone: React.FC<{a: [number, number]; b: [number, number]; w: number}> = ({
 );
 // Гога's bony arm reaching up from below the frame (world units): the palm at (hx, hy); grip 0…1 closes the fingers over
 // whatever lies on the palm (the item is drawn between the palm and the fingers)
-const ReachArm: React.FC<{hx: number; hy: number; grip?: number; item?: React.ReactNode}> = ({hx, hy, grip = 0, item}) => (
+export const ReachArm: React.FC<{hx: number; hy: number; grip?: number; item?: React.ReactNode}> = ({hx, hy, grip = 0, item}) => (
 	<g>
 		<Bone a={[hx + 100, hy + 380]} b={[hx + 62, hy + 180]} w={15} />
 		<Bone a={[hx + 62, hy + 180]} b={[hx + 4, hy + 18]} w={12} />

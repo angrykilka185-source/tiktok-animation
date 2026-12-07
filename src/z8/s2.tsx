@@ -17,7 +17,7 @@ import {w, wk} from './voice';
 
 const len = (n: number) => SHOTS[n - 1].duration;
 // the fire clock inside a shot: [local frame, seconds since the spark] — the same keys as the HUD (Main.FIRE)
-const ft = (f: number, keys: [number, number][]) => {
+export const ft = (f: number, keys: [number, number][]) => {
 	if (f <= keys[0][0]) return keys[0][1];
 	for (let i = 0; i < keys.length - 1; i++) {
 		const [a, ta] = keys[i];
@@ -27,9 +27,9 @@ const ft = (f: number, keys: [number, number][]) => {
 	return keys[keys.length - 1][1];
 };
 // the flat at night after the battery came out (the detector and its battery on the hallway floor)
-const Night: React.FC<Omit<FlatProps, 'night'>> = (p) => <Flat night={1} det="gone" detFloor battery {...p} />;
+export const Night: React.FC<Omit<FlatProps, 'night'>> = (p) => <Flat night={1} det="gone" detFloor battery {...p} />;
 // a dashed arrow along a polyline (world or screen units), the dashes running towards its head
-const Flow: React.FC<{pts: [number, number][]; f: number; o?: number; color?: string; w?: number}> = ({pts, f, o = 1, color = '#fff', w = 10}) => {
+export const Flow: React.FC<{pts: [number, number][]; f: number; o?: number; color?: string; w?: number}> = ({pts, f, o = 1, color = '#fff', w = 10}) => {
 	if (o <= 0) return null;
 	const d = pts.map(([x, y], i) => `${i ? 'L' : 'M'} ${x},${y}`).join(' ');
 	const [x1, y1] = pts[pts.length - 1];
@@ -46,7 +46,7 @@ const Flow: React.FC<{pts: [number, number][]; f: number; o?: number; color?: st
 	);
 };
 // carbon monoxide: «CO» — invisible, so a dashed ghost; solid in the blood
-const CO: React.FC<{x: number; y: number; r?: number; o?: number; solid?: boolean}> = ({x, y, r = 16, o = 1, solid = false}) => (
+export const CO: React.FC<{x: number; y: number; r?: number; o?: number; solid?: boolean}> = ({x, y, r = 16, o = 1, solid = false}) => (
 	<g opacity={o} transform={`translate(${x},${y})`}>
 		<circle r={r} fill={solid ? '#55555f' : 'rgba(255,255,255,0.08)'} stroke={solid ? '#1a1a20' : '#dfe6f0'} strokeWidth={r * 0.16} strokeDasharray={solid ? undefined : `${r * 0.5} ${r * 0.35}`} />
 		<text y={r * 0.36} textAnchor="middle" fontFamily={HEAVY} fontWeight={900} fontSize={r * 0.95} fill={solid ? '#fff' : '#dfe6f0'}>
@@ -55,7 +55,7 @@ const CO: React.FC<{x: number; y: number; r?: number; o?: number; solid?: boolea
 	</g>
 );
 // hydrogen cyanide: «HCN», a toxic green ball
-const HCN: React.FC<{x: number; y: number; r?: number; o?: number}> = ({x, y, r = 20, o = 1}) => (
+export const HCN: React.FC<{x: number; y: number; r?: number; o?: number}> = ({x, y, r = 20, o = 1}) => (
 	<g opacity={o} transform={`translate(${x},${y})`}>
 		<circle r={r} fill="#86d64e" stroke="#244a14" strokeWidth={r * 0.16} />
 		<text y={r * 0.3} textAnchor="middle" fontFamily={HEAVY} fontWeight={900} fontSize={r * 0.7} fill="#14280e">
@@ -64,7 +64,7 @@ const HCN: React.FC<{x: number; y: number; r?: number; o?: number}> = ({x, y, r 
 	</g>
 );
 // a dark rounded panel (screen units) with a title, for the sleep / breath / oxygen read-outs
-const Panel: React.FC<{f: number; at: number; x: number; y: number; w: number; title: string; color?: string; children: React.ReactNode}> = ({f, at, x, y, w: W, title, color = '#cfe4ff', children}) =>
+export const Panel: React.FC<{f: number; at: number; x: number; y: number; w: number; title: string; color?: string; children: React.ReactNode}> = ({f, at, x, y, w: W, title, color = '#cfe4ff', children}) =>
 	f < at ? null : (
 		<div style={{position: 'absolute', left: x, top: y, width: W, background: 'rgba(10,12,20,0.86)', border: '3px solid rgba(255,255,255,0.14)', borderRadius: 18, padding: '10px 18px 12px', transform: `scale(${pop(f, at, 11)})`, transformOrigin: 'left top'}}>
 			<div style={{fontFamily: HEAVY, fontWeight: 900, fontSize: 24, color, letterSpacing: 2}}>{title}</div>

@@ -126,7 +126,7 @@ export const S01: React.FC = () => {
 
 // ============================================================ 2. the detector chirps; the battery comes out; to bed =====
 // a bone (a shaft and two knobs), the way Чоби's and Гога's bones look
-const Bone: React.FC<{a: [number, number]; b: [number, number]; w: number}> = ({a, b, w}) => (
+export const Bone: React.FC<{a: [number, number]; b: [number, number]; w: number}> = ({a, b, w}) => (
 	<g>
 		<line x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} stroke={BONE_D} strokeWidth={w + 6} strokeLinecap="round" />
 		<line x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} stroke={BONE} strokeWidth={w} strokeLinecap="round" />

@@ -21,7 +21,7 @@ const mmss = (t: number) => {
 	const s = Math.max(0, Math.floor(t));
 	return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 };
-const GREEN = '#3aa86a';
+export const GREEN = '#3aa86a';
 
 // ============================================================ the lab: two test rooms =====
 const RW = 760;
@@ -431,7 +431,7 @@ export const S30: React.FC = () => {
 			)}
 			<Tag f={f} at={ifb + 2} x={p(DET.x, 200)[0]} y={p(DET.x, 200)[1] + 60} text="ЕСЛИ БЫ БАТАРЕЙКА БЫЛА…" size={52} to={scream - 2} />
 			<Tag f={f} at={scream + 4} x={p(DET.x + 200, DET.y + 40)[0]} y={p(DET.x + 200, DET.y + 40)[1]} text="ПИ-ПИ-ПИ!" color={RED} size={74} to={none} />
-			<Chip f={f} at={first + 4} x={p(DET.x, 520)[0]} y={p(DET.x, 520)[1]} text="УЖЕ НА 1-Й МИНУТЕ" color={GREEN} size={48} to={none} />
+			<Chip f={f} at={first + 4} x={p(DET.x, 430)[0]} y={p(DET.x, 430)[1]} text="УЖЕ НА 1-Й МИНУТЕ" color={GREEN} size={48} to={none} />
 			{f >= none && f < none + 24 && (
 				<svg width={1920} height={1080} style={{position: 'absolute', inset: 0}}>
 					<Cross f={f} at={none} x={p(DET.x, DET.y + 14)[0]} y={p(DET.x, DET.y + 14)[1]} r={110} />
@@ -619,7 +619,7 @@ export const S32: React.FC = () => {
 		[0, 191],
 		[len(n), 196],
 	]);
-	const cam = {s: 2.0, cx: 1500, cy: 560};
+	const cam = {s: 1.7, cx: 1500, cy: 660};
 	const p = (x: number, y: number) => scr(cam, x, y);
 	const up = f >= jump ? interpolate(f, [jump, jump + 10], [0, 1], clamp) : 0;
 	const fl = interpolate(f, [fall, fall + 10], [0, 1], {...clamp, easing: (x) => x * x});
@@ -666,7 +666,7 @@ export const S33: React.FC = () => {
 	const n = 33;
 	const f = useCurrentFrame();
 	const mist = w(n, 'ошибка') - 4;
-	const cam = {s: 1.6, cx: 1420, cy: 560};
+	const cam = {s: 1.6, cx: 1560, cy: 700};
 	return (
 		<AbsoluteFill>
 			<Stage16 bg="#151a2c">
@@ -698,7 +698,7 @@ export const S34: React.FC = () => {
 	const swell = w(n, 'отекает') - 6;
 	const shut = w(n, 'закрыться') - 6;
 	if (f < breath) {
-		const cam = {s: 1.75, cx: 1430, cy: 560};
+		const cam = {s: 1.6, cx: 1450, cy: 680};
 		const p = (x: number, y: number) => scr(cam, x, y);
 		const eyeY = FLOOR - 560 * 0.5 + 10;
 		const lowY = FLOOR - 50;
@@ -732,15 +732,30 @@ export const S34: React.FC = () => {
 						/>
 					</Layer>
 				</Stage16>
-				<Plaque f={f} at={floor + 4} x={p(1640, lowY)[0]} y={p(1640, lowY)[1] - 60} text="У ПОЛА ≈ 40°" color="#4ac0ff" size={44} />
+				<Plaque f={f} at={floor + 4} x={p(1640, lowY)[0]} y={p(1640, lowY)[1] + 56} text="У ПОЛА ≈ 40°" color="#4ac0ff" size={44} />
 				<Plaque f={f} at={eye + 6} x={p(1660, eyeY)[0]} y={p(1660, eyeY)[1] - 60} text="НА УРОВНЕ ГЛАЗ — 300°+" color={RED} size={44} />
 				<Vig k={0.35} />
 			</AbsoluteFill>
 		);
 	}
-	// one breath of that air: the throat burns, swells and can close up
+	// one breath of that air: the throat burns, swells and can close up — a cut through his windpipe in a lens beside him
 	const sw = interpolate(f, [swell, shut + 20], [0, 1], clamp);
 	const heat = fade(f, breath, breath + 10);
+	const io = fade(f, burn - 4, burn + 8);
+	const [ix, iy, IR] = [1010, 470, 250];
+	const neck: [number, number] = [430, 800];
+	// the airway: a round gap that the swelling walls squeeze shut, its edge going lumpy
+	const lumen = 118 * (1 - 0.88 * sw);
+	const gap =
+		Array.from({length: 49})
+			.map((_, k) => {
+				const a = (k / 48) * Math.PI * 2;
+				const r = lumen * (1 + 0.12 * sw * Math.sin(a * 5 + 0.7) + 0.05 * sw * Math.sin(a * 9 + f / 9));
+				return `${k ? 'L' : 'M'} ${(Math.cos(a) * r).toFixed(1)},${(Math.sin(a) * r).toFixed(1)}`;
+			})
+			.join(' ') + ' Z';
+	// the cartilage ring, open at the back (the bottom of the cut)
+	const ring = (r: number) => `M ${(Math.cos((130 * Math.PI) / 180) * r).toFixed(1)},${(Math.sin((130 * Math.PI) / 180) * r).toFixed(1)} A ${r},${r} 0 1 1 ${(Math.cos((50 * Math.PI) / 180) * r).toFixed(1)},${(Math.sin((50 * Math.PI) / 180) * r).toFixed(1)}`;
 	return (
 		<AbsoluteFill>
 			<Stage16 bg="#2a1414">
@@ -749,7 +764,7 @@ export const S34: React.FC = () => {
 					<ellipse key={i} cx={((i * 380 + f * 1.6) % 2400) - 240} cy={140 + i * 150} rx={320} ry={90} fill="#5a2a1a" opacity={0.5} />
 				))}
 				<You
-					x={960}
+					x={neck[0]}
 					y={1300}
 					s={1.25}
 					f={f}
@@ -757,24 +772,53 @@ export const S34: React.FC = () => {
 					face={{eyes: 'narrow', mouth: 'open', brows: 'worried'}}
 					outer={
 						<g>
-							{/* the airway: pink walls, the dark gap that narrows as they swell */}
-							<path d="M 0,-470 C 0,-430 0,-380 0,-250" stroke={mix('#f08a9a', '#e8323a', sw)} strokeWidth={70 + sw * 30} strokeLinecap="round" fill="none" opacity={0.92} />
-							<path d="M 0,-470 C 0,-430 0,-380 0,-250" stroke="#3a0a10" strokeWidth={Math.max(0, 36 * (1 - sw))} strokeLinecap="round" fill="none" />
-							{sw > 0 && <path d="M 0,-470 C 0,-430 0,-380 0,-250" stroke="#ff5a4a" strokeWidth={110 + sw * 40} strokeLinecap="round" fill="none" opacity={0.25 * sw} />}
-							{/* the hot air pouring in */}
+							{/* the throat glows */}
+							<ellipse cx={0} cy={-400} rx={58 + sw * 14} ry={34 + sw * 8} fill="#ff4a2a" opacity={heat * (0.35 + 0.35 * sw)} style={{mixBlendMode: 'screen'}} />
+							{/* the hot air drawn into his mouth */}
 							{heat > 0 &&
-								Array.from({length: 9}).map((_, k) => {
-									const ph = ((f * 1.2 + k * 13) % 60) / 60;
-									const y = -520 + ph * 260 * (1 - sw * 0.7);
-									return <circle key={k} cx={Math.sin(k * 2.1 + f / 6) * (16 + (1 - ph) * 60)} cy={y} r={11} fill={k % 2 ? '#ff8a2a' : '#ffd24a'} opacity={heat * (1 - ph) * (1 - sw * 0.6)} />;
+								Array.from({length: 10}).map((_, k) => {
+									const ph = ((f * 1.3 + k * 11) % 50) / 50;
+									const a = k * 2.4;
+									const r = (1 - ph) * 230;
+									return <circle key={k} cx={Math.cos(a) * r} cy={-470 + Math.sin(a) * r * 0.6} r={10} fill={k % 2 ? '#ff8a2a' : '#ffd24a'} opacity={heat * Math.min(1, ph * 3) * (1 - ph * 0.6) * (1 - sw * 0.6)} />;
 								})}
 						</g>
 					}
 				/>
+				{io > 0 && (
+					<g opacity={io}>
+						<circle cx={neck[0]} cy={neck[1]} r={46} fill="none" stroke="#fff" strokeWidth={4} strokeDasharray="10 8" opacity={0.75} />
+						<line x1={neck[0] + 40} y1={neck[1] - 22} x2={ix - IR * 0.72} y2={iy + IR * 0.72} stroke="#fff" strokeWidth={4} strokeDasharray="10 8" opacity={0.75} />
+						<g transform={`translate(${ix},${iy}) scale(${pop(f, burn - 4, 12)})`}>
+							<clipPath id="lens34">
+								<circle r={IR} />
+							</clipPath>
+							<circle r={IR + 12} fill="#fff" />
+							<g clipPath="url(#lens34)">
+								{/* the neck around the windpipe, then its wall: pink, going angry red as it swells */}
+								<circle r={IR} fill={mix('#d88a7a', '#b8483a', sw)} />
+								<circle r={178 + sw * 8} fill={mix('#f4a6ae', '#e8423a', sw)} stroke="#8a2a2a" strokeWidth={5} />
+								<path d={ring(152 + sw * 6)} fill="none" stroke="#f6ece0" strokeWidth={24} strokeLinecap="round" opacity={0.9} />
+								<path d={gap} fill="#2a0508" stroke="#6a1018" strokeWidth={4} />
+								{/* the hot air in the airway */}
+								{heat > 0 &&
+									Array.from({length: 7}).map((_, k) => {
+										const a = k * 2.2 + f / 10;
+										const r = lumen * (0.2 + ((k * 37) % 60) / 100);
+										return <circle key={k} cx={Math.cos(a) * r} cy={Math.sin(a) * r} r={9} fill={k % 2 ? '#ff8a2a' : '#ffd24a'} opacity={heat * (1 - sw * 0.85) * (0.6 + 0.4 * Math.sin(f / 4 + k))} />;
+									})}
+							</g>
+							<circle r={IR} fill="none" stroke={mix('#ffd24a', '#ff3b1a', sw)} strokeWidth={10} />
+						</g>
+						<text x={ix} y={iy + IR + 62} textAnchor="middle" fontFamily={HEAVY} fontWeight={900} fontSize={34} fill="#fff" opacity={0.85}>
+							ГОРЛО В РАЗРЕЗЕ
+						</text>
+					</g>
+				)}
 			</Stage16>
-			<Chip f={f} at={burn + 4} x={1460} y={300} text="ВДОХ ОБЖИГАЕТ ГОРЛО" color={RED} size={50} />
-			<Chip f={f} at={swell + 4} x={1460} y={400} text="ОНО ОТЕКАЕТ" color="#e08a2a" size={50} />
-			<Chip f={f} at={shut + 4} x={1460} y={500} text="И МОЖЕТ ЗАКРЫТЬСЯ" color={RED} size={50} />
+			<Chip f={f} at={burn + 4} x={1600} y={330} text="ВДОХ ОБЖИГАЕТ ГОРЛО" color={RED} size={40} />
+			<Chip f={f} at={swell + 4} x={1600} y={450} text="ОНО ОТЕКАЕТ" color="#e08a2a" size={40} />
+			<Chip f={f} at={shut + 4} x={1600} y={570} text="И МОЖЕТ ЗАКРЫТЬСЯ" color={RED} size={40} />
 		</AbsoluteFill>
 	);
 };
@@ -790,7 +834,7 @@ export const S35: React.FC = () => {
 		[0, 196],
 		[len(n), 200],
 	]);
-	const cam = {s: 1.8, cx: 1450, cy: 560};
+	const cam = {s: 1.8, cx: 1450, cy: 686};
 	const p = (x: number, y: number) => scr(cam, x, y);
 	const go = f >= crawl - 4;
 	const x = go ? interpolate(f, [crawl - 4, len(n)], [1640, 1330], clamp) : 1640;
@@ -812,8 +856,8 @@ export const S35: React.FC = () => {
 						over={
 							<Flow
 								pts={[
-									[1560, 420],
-									[1560, 640],
+									[1560, 520],
+									[1560, 720],
 								]}
 								f={f}
 								color={GREEN}
@@ -823,7 +867,7 @@ export const S35: React.FC = () => {
 					/>
 				</Layer>
 			</Stage16>
-			<Tag f={f} at={down + 2} x={p(1560, 380)[0]} y={p(1560, 380)[1]} text="ВНИЗ!" color={GREEN} size={90} to={crawl + 20} />
+			<Tag f={f} at={down + 2} x={p(1560, 470)[0]} y={p(1560, 470)[1]} text="ВНИЗ!" color={GREEN} size={90} to={crawl + 2} />
 			<Chip f={f} at={crawl + 4} x={p(1480, 470)[0]} y={p(1480, 470)[1]} text="ПОЛЗИ НА ЧЕТВЕРЕНЬКАХ" color={GREEN} size={48} />
 			<Chip f={f} at={clean + 4} x={p(1530, FLOOR - 200)[0]} y={p(1530, FLOOR - 200)[1]} text="✓ У ПОЛА ЧИЩЕ И ХОЛОДНЕЕ" color="#2a8ac0" size={44} />
 			<Vig k={0.35} />
@@ -834,13 +878,13 @@ export const S35: React.FC = () => {
 // ============================================================ 36. along the corridor, the flashover behind, out to the landing =====
 // the stairwell landing (screen units): his door on the left (open 0…1, the smoke out of it), the neighbours' on the
 // right, a window with the snow between them, the stairs down at the right edge
-const LANDING_Y = 900;
-const Landing: React.FC<{f: number; door: number; smoke: number}> = ({f, door, smoke}) => (
+export const LANDING_Y = 820;
+export const Landing: React.FC<{f: number; door: number; smoke: number}> = ({f, door, smoke}) => (
 	<g>
 		<rect x={0} y={0} width={1920} height={560} fill="#e6e2d6" />
 		<rect x={0} y={560} width={1920} height={LANDING_Y - 560} fill="#4f8a7e" />
 		<rect x={0} y={552} width={1920} height={12} fill="#2f5a50" />
-		<rect x={0} y={LANDING_Y} width={1920} height={180} fill="#a8927a" />
+		<rect x={0} y={LANDING_Y} width={1920} height={1080 - LANDING_Y} fill="#a8927a" />
 		{Array.from({length: 9}).map((_, i) => (
 			<line key={i} x1={i * 240} y1={LANDING_Y} x2={i * 240 - 120} y2={1080} stroke="#8a7660" strokeWidth={4} />
 		))}
@@ -909,7 +953,7 @@ const Landing: React.FC<{f: number; door: number; smoke: number}> = ({f, door, s
 			})}
 	</g>
 );
-const Bubble: React.FC<{f: number; at: number; x: number; y: number; text: string}> = ({f, at, x, y, text}) => {
+export const Bubble: React.FC<{f: number; at: number; x: number; y: number; text: string}> = ({f, at, x, y, text}) => {
 	if (f < at) return null;
 	const k = pop(f, at, 10);
 	return (
@@ -944,16 +988,17 @@ export const S36: React.FC = () => {
 		const cam = camPath(
 			f,
 			[
-				[0, {s: 1.6, cx: 1220, cy: 560}],
-				[flash - 6, {s: 1.3, cx: 900, cy: 540}],
-				[front, {s: 1.9, cx: 1090, cy: 600}],
+				[0, {s: 1.4, cx: 1220, cy: 640}],
+				[flash - 6, {s: 1.3, cx: 900, cy: 630}],
+				[front, {s: 1.7, cx: 1090, cy: 680}],
 			],
 			20,
 		);
 		const p = (x: number, y: number) => scr(cam, x, y);
 		const x = interpolate(f, [0, front + 6], [1400, 1100], clamp);
 		const op = interpolate(f, [front, front + 14], [0, 1], clamp);
-		const through = interpolate(f, [front + 10, land - 2], [0, 1], clamp);
+		const through = interpolate(f, [front + 6, land - 2], [0, 1], clamp);
+		const gone = interpolate(f, [land - 12, land - 2], [0, 1], clamp);
 		const shake = f >= flash && f < flash + 14 ? (1 - (f - flash) / 14) * 12 : 0;
 		const white = interpolate(f, [flash, flash + 3, flash + 16], [0, 0.6, 0], clamp);
 		return (
@@ -967,24 +1012,25 @@ export const S36: React.FC = () => {
 								t={t}
 								goga={null}
 								frontDoor={op}
-								hw={
-									<g opacity={1 - through} transform={`translate(${FDOOR.x0 + 60},${FLOOR}) scale(${1 - through * 0.3}) translate(${-(FDOOR.x0 + 60)},${-FLOOR})`}>
-										<GogaCrawl x={x} y={FLOOR} s={0.5} ph={f * 0.26} dir={-1} f={f} id="c36" low={1} face={{eyes: 'narrow', mouth: 'tight', brows: 'worried', look: [-0.8, 0]}} />
-									</g>
-								}
 								over={
-									f >= heat && f < front ? (
-										<ellipse cx={x - 40} cy={CEIL + 150} rx={200} ry={120} fill="#ff3b1a" opacity={0.3 * fade(f, heat, heat + 10)} style={{mixBlendMode: 'screen'}} />
-									) : null
-								}
+									<g>
+										{f >= heat && f < front && <ellipse cx={x - 40} cy={CEIL + 150} rx={200} ry={120} fill="#ff3b1a" opacity={0.3 * fade(f, heat, heat + 10)} style={{mixBlendMode: 'screen'}} />}
+									{/* the light of the landing through the open front door */}
+								{op > 0 && <ellipse cx={(FDOOR.x0 + FDOOR.x1) / 2} cy={FLOOR - 170} rx={120} ry={230} fill="#fff6c8" opacity={0.3 * op} style={{mixBlendMode: 'screen'}} />}
+								{/* he crawls below the smoke: drawn over it so he stays in sight; into the doorway, out */}
+								<g opacity={1 - gone} transform={`translate(${FDOOR.x0 + 60},${FLOOR}) scale(${1 - through * 0.3}) translate(${-(FDOOR.x0 + 60)},${-FLOOR})`}>
+								<GogaCrawl x={x} y={FLOOR} s={0.5} ph={f * 0.26} dir={-1} f={f} id="c36" low={1} face={{eyes: 'narrow', mouth: 'tight', brows: 'worried', look: [-0.8, 0]}} />
+									</g>
+										</g>
+									}
 							/>
 						</Layer>
 					</g>
 				</Stage16>
 				{white > 0 && <AbsoluteFill style={{background: '#fff2c8', opacity: white}} />}
-				<Chip f={f} at={heat + 4} x={p(1180, 330)[0]} y={p(1180, 330)[1]} text="НАД ГОЛОВОЙ — ЖАР" color={RED} size={44} to={flash} />
+				<Chip f={f} at={heat + 4} x={p(1180, 420)[0]} y={p(1180, 420)[1]} text="НАД ГОЛОВОЙ — ЖАР" color={RED} size={44} to={flash} />
 				<Tag f={f} at={flash + 4} x={p(520, 360)[0]} y={p(520, 360)[1]} text="ВСПЫШКА!" color={YEL} size={90} to={front} />
-				<Chip f={f} at={front + 6} x={p(FDOOR.x0 + 62, 360)[0]} y={p(FDOOR.x0 + 62, 360)[1]} text="ВХОДНАЯ ДВЕРЬ" color={GREEN} size={46} />
+				<Chip f={f} at={front + 6} x={p(FDOOR.x0 + 62, 0)[0]} y={150} text="ВХОДНАЯ ДВЕРЬ" color={GREEN} size={46} />
 			</AbsoluteFill>
 		);
 	}

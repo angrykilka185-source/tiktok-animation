@@ -21,7 +21,7 @@ const pops = (n: number, words: [string, number][], vol = 0.24): Cue[] => words.
 // a snore every `every` frames from `from` to `to`
 const snores = (from: number, to: number, vol: number, every = 112): Cue[] => {
 	const out: Cue[] = [];
-	for (let t = from; t < to - 30; t += every) out.push({at: Math.round(t), file: 'snore', vol, len: Math.min(104, to - t)});
+	for (let t = from; t < to - 60; t += every) out.push({at: Math.round(t), file: 'snore', vol, len: Math.min(104, to - t)});
 	return out;
 };
 
@@ -103,8 +103,8 @@ const CUES: Cue[] = [
 	// 3. «Стоп, Гога!» — three mistakes already
 	...stop(3, 2),
 	{at: at(3, 'три', -4), file: 'stamp', vol: 0.3},
-	{at: at(3, 'три', 6), file: 'stamp', vol: 0.26},
-	{at: at(3, 'три', 16), file: 'stamp', vol: 0.26},
+	{at: at(3, 'три', 4), file: 'stamp', vol: 0.26},
+	{at: at(3, 'три', 12), file: 'stamp', vol: 0.26},
 	// 4–6. Чоби: the title, the numbers, «2 из 3 — дым»
 	...pops(4, [
 		['каково', -6],
@@ -201,7 +201,7 @@ const CUES: Cue[] = [
 	...CLOCK(16),
 	{at: at(16, 'коридору', -8), file: 'whoosh', vol: 0.12},
 	{at: at(16, 'открытую', -4), file: 'pop', vol: 0.22},
-	...snores(at(16, 'гога', -6), end(16), 0.1),
+	...snores(at(16, 'открытую', -6), end(16), 0.1),
 	// 17. two minutes: carbon monoxide takes the oxygen's seats in the blood
 	...CLOCK(17),
 	{at: at(17, 'вдохом', -8), file: 'inhale', vol: 0.12},
@@ -242,7 +242,7 @@ const CUES: Cue[] = [
 	...CLOCK(21),
 	{at: at(21, 'опускается', -6), file: 'whoosh', vol: 0.12},
 	{at: at(21, 'сознания', -6), file: 'decline', vol: 0.18},
-	...rep(at(21, 'дыхание', -6), 2, 96, 'rasp', 0.2, 90),
+	...rep(at(21, 'дыхание', -6), at(21, 'дыхание', 150) < end(21) ? 2 : 1, 96, 'rasp', 0.2, 90),
 	// 22. ten minutes: the heart monitor slows down — the flat line
 	...CLOCK(22),
 	...BEATS22.flatMap((b): Cue[] => [
@@ -497,7 +497,7 @@ const CUES: Cue[] = [
 		['сначала', -4],
 	]),
 	...rep(at(58, 'дым', -2), 4, 14, 'tick', 0.12, 8),
-	...snores(at(58, 'тихо', -10), at(58, 'пусть', -6), 0.1),
+	...snores(at(58, 'дым', -6), at(58, 'пусть', -6), 0.1),
 	{at: at(58, 'пусть', -4), file: 'shimmer', vol: 0.2},
 	{at: at(58, 'писк', 6), file: 'gasp', vol: 0.24},
 	// 59–60. the question; «подпишись»

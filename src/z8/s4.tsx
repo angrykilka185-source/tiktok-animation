@@ -600,9 +600,17 @@ export const S41: React.FC = () => {
 						<text y={-60} textAnchor="middle" fontFamily={HEAVY} fontWeight={900} fontSize={150} fill="#16161c">
 							{f >= call ? '101' : f >= call - 10 ? '10' : '1'}
 						</text>
-						<text y={20} textAnchor="middle" fontFamily={HEAVY} fontWeight={900} fontSize={34} fill="#e8352e">
-							ПОЖАРНАЯ ОХРАНА
+						{/* the contact's name, once the whole number is dialled — on two lines, to fit the screen */}
+							{f >= call && (
+						<text textAnchor="middle" fontFamily={HEAVY} fontWeight={900} fontSize={34} fill="#e8352e" opacity={fade(f, call, call + 6)}>
+						<tspan x={0} y={14}>
+						ПОЖАРНАЯ
+						</tspan>
+						<tspan x={0} y={54}>
+						ОХРАНА
+						</tspan>
 						</text>
+						)}
 						<circle cy={210} r={64} fill="#3aa86a" />
 						<path d="M -26,196 C -26,230 0,240 22,236 L 30,222 L 14,212 L 6,220 C -6,216 -12,206 -10,198 L -2,192 L -12,176 Z" fill="#fff" transform="translate(0,6)" />
 					</g>

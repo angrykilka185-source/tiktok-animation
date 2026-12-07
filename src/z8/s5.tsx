@@ -639,7 +639,7 @@ export const S47: React.FC = () => {
 // an emergency exit door from the front (screen units): the push bar (push 0…1), the leaf swinging out (open 0…1),
 // daylight beyond; the green sign over it (sign 0…1 — lit)
 const EX = {x0: 700, x1: 1220, y0: 250, y1: 860};
-const ExitSign: React.FC<{x: number; y: number; s?: number; on: number}> = ({x, y, s = 1, on}) => (
+export const ExitSign: React.FC<{x: number; y: number; s?: number; on: number}> = ({x, y, s = 1, on}) => (
 	<g transform={`translate(${x},${y}) scale(${s})`}>
 		{on > 0 && <ellipse rx={300} ry={110} fill="#3aff8a" opacity={0.25 * on} />}
 		<rect x={-210} y={-56} width={420} height={112} rx={10} fill={mix('#5a6a60', '#16a34a', on)} stroke={INK} strokeWidth={6} />

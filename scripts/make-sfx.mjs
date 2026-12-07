@@ -2245,3 +2245,153 @@ const beastVoice = (dur, f0s, rough, formants) => {
 	for (let k = 0; k < 120; k++) add(x, lowpass(chirp(400 + rnd() * 900, 0.03 + rnd() * 0.04, 1.4, 0.012), 3500), rnd() * (dur - 0.1), 0.08 + rnd() * 0.1);
 	writeLoop('stream', loopify(room(x, 0.25, 1.2), 1), 0.4);
 }
+// ===================================================== «Каково это — умереть в пожаре» =====
+// the smoke detector's low-battery chirp: one short piezo «пип»
+{
+	const dur = 0.5;
+	const x = buf(dur);
+	for (let i = 0; i < x.length; i++) {
+		const t = i / SR;
+		const e = t < 0.002 ? t / 0.002 : t < 0.07 ? 1 : Math.exp(-(t - 0.07) / 0.012);
+		const f = 3300;
+		x[i] = (Math.sin(2 * Math.PI * f * t) + 0.3 * Math.sin(4 * Math.PI * f * t) + 0.12 * Math.sin(6 * Math.PI * f * t)) * e;
+	}
+	write('det_chirp', room(x, 0.2, 1), 0.5);
+}
+// the smoke detector screaming: the «temporal-three» pattern (three half-second beeps, a pause); loops at 4 s
+{
+	const dur = 4;
+	const x = buf(dur);
+	for (let i = 0; i < x.length; i++) {
+		const t = i / SR;
+		const c = t % 1;
+		if (t >= 3 || c >= 0.5) continue;
+		const e = Math.min(1, c / 0.004) * Math.min(1, (0.5 - c) / 0.006);
+		const f = 3150;
+		x[i] = (Math.sin(2 * Math.PI * f * t) + 0.35 * Math.sin(4 * Math.PI * f * t) + 0.15 * Math.sin(6 * Math.PI * f * t)) * e * (0.92 + 0.08 * Math.sin(2 * Math.PI * 23 * t));
+	}
+	writeLoop('det_alarm', room(x, 0.25, 1.2), 0.45);
+}
+// a few flames: a soft flutter and crackles; loops at 6 s
+{
+	const dur = 7;
+	const x = buf(dur);
+	const body = bandpass(noiseBuf(x.length), 150, 1100);
+	const lo = lowpass(lowpass(noiseBuf(x.length), 300), 300);
+	const ph = [rnd(), rnd(), rnd(), rnd()].map((v) => v * 2 * Math.PI);
+	for (let i = 0; i < x.length; i++) {
+		const t = i / SR;
+		const g = 0.65 + 0.2 * Math.sin(2 * Math.PI * 0.43 * t + ph[0]) + 0.1 * Math.sin(2 * Math.PI * 1.7 * t + ph[1]) + 0.08 * Math.sin(2 * Math.PI * 6.1 * t + ph[2]) + 0.05 * Math.sin(2 * Math.PI * 9.7 * t + ph[3]);
+		x[i] = body[i] * 0.9 * g + lo[i] * 4 * g;
+	}
+	for (let k = 0; k < 150; k++) add(x, click(0.006 + rnd() * 0.012, 1200 + rnd() * 4000, 2), rnd() * (dur - 0.05), 0.4 + rnd() * rnd() * 2.2);
+	for (let k = 0; k < 6; k++) add(x, lowpass(click(0.03, 600 + rnd() * 500, 1.2), 3000), rnd() * (dur - 0.1), 1.4);
+	writeLoop('fire_small', loopify(room(x, 0.2, 1), 1), 0.45);
+}
+// a room on fire: the roar, the rush of the flames, dense crackles and the snaps of burning wood; loops at 6 s
+{
+	const dur = 7;
+	const x = buf(dur);
+	const roar = lowpass(lowpass(noiseBuf(x.length), 180), 180);
+	const body = bandpass(noiseBuf(x.length), 200, 1600);
+	const air = bandpass(noiseBuf(x.length), 1500, 5000);
+	const ph = [rnd(), rnd(), rnd(), rnd()].map((v) => v * 2 * Math.PI);
+	for (let i = 0; i < x.length; i++) {
+		const t = i / SR;
+		const g = 0.7 + 0.15 * Math.sin(2 * Math.PI * 0.31 * t + ph[0]) + 0.1 * Math.sin(2 * Math.PI * 1.3 * t + ph[1]) + 0.08 * Math.sin(2 * Math.PI * 3.7 * t + ph[2]) + 0.06 * Math.sin(2 * Math.PI * 7.9 * t + ph[3]);
+		x[i] = roar[i] * 9 * g + body[i] * 1.1 * g * g + air[i] * 0.15 * g;
+	}
+	for (let k = 0; k < 420; k++) add(x, click(0.004 + rnd() * 0.01, 1000 + rnd() * 5000, 2), rnd() * (dur - 0.05), 0.3 + rnd() * rnd() * 1.8);
+	for (let k = 0; k < 18; k++) add(x, lowpass(click(0.04, 400 + rnd() * 600, 1.1), 2500), rnd() * (dur - 0.1), 1.6);
+	writeLoop('fire_big', loopify(room(lowpass(x, 6000), 0.3, 1.4), 1), 0.6);
+}
+// a phone keypad: 1-0-1
+{
+	const x = buf(1.0);
+	[[697, 1209], [941, 1336], [697, 1209]].forEach(([a, b], k) => {
+		const tone = buf(0.16);
+		for (let i = 0; i < tone.length; i++) {
+			const t = i / SR;
+			tone[i] = (Math.sin(2 * Math.PI * a * t) + Math.sin(2 * Math.PI * b * t)) * 0.5 * Math.min(1, t / 0.004) * Math.min(1, (0.16 - t) / 0.01);
+		}
+		add(x, tone, 0.05 + k * 0.28);
+	});
+	write('dtmf101', x, 0.4);
+}
+// a fire engine arriving: the siren's slow wail coming closer over the diesel, then the air brakes
+{
+	const dur = 8;
+	const x = buf(dur);
+	const eng = lowpass(lowpass(noiseBuf(x.length), 160), 160);
+	let ph = 0;
+	for (let i = 0; i < x.length; i++) {
+		const t = i / SR;
+		const c = t % 2.7;
+		const sweep = c < 1.6 ? Math.sin((Math.PI / 2) * (c / 1.6)) : Math.cos((Math.PI / 2) * ((c - 1.6) / 1.1));
+		ph += (2 * Math.PI * (560 + 820 * sweep)) / SR;
+		const near = Math.min(1, 0.15 + t / 5) * (t < 6.6 ? 1 : Math.max(0, 1 - (t - 6.6) / 0.5));
+		const sir = (Math.sin(ph) + 0.4 * Math.sin(2 * ph) + 0.15 * Math.sin(3 * ph)) * near;
+		const hum = (Math.sin(2 * Math.PI * 48 * t) * 0.5 + Math.sin(2 * Math.PI * 96 * t) * 0.25) * (0.8 + 0.2 * Math.sin(2 * Math.PI * 8 * t));
+		x[i] = sir * 0.8 + (hum * 0.25 + eng[i] * 6) * Math.min(1, t / 3) * Math.min(1, (dur - t) / 0.3);
+	}
+	const n = Math.ceil(0.7 * SR);
+	const hissB = bandpass(noiseBuf(n), 2000, 7000);
+	for (let i = 0; i < n; i++) hissB[i] *= Math.min(1, i / (0.01 * SR)) * Math.exp(-i / SR / 0.25);
+	add(x, hissB, 6.9, 1.4);
+	write('firetruck', room(lowpass(x, 4000), 0.4, 2), 0.55);
+}
+// a soft snore: a buzzing breath in (the soft palate flutters), a soft breath out
+{
+	const dur = 3.4;
+	const x = buf(dur);
+	for (let i = 0; i < x.length; i++) {
+		const t = i / SR;
+		if (t < 1.4) {
+			const c = t / 1.4;
+			const flutter = Math.sin(2 * Math.PI * (27 + 6 * c) * t) > 0 ? 1 : 0.2;
+			x[i] = noise() * Math.sin(Math.PI * c) ** 1.5 * flutter;
+		} else if (t > 1.7 && t < 3.3) {
+			const c = (t - 1.7) / 1.6;
+			x[i] = noise() * Math.sin(Math.PI * c) ** 2 * 0.3;
+		}
+	}
+	const a = reso(x, 320, 1.5);
+	const b = reso(x, 850, 3);
+	const y = x.map((_, i) => a[i] + 0.4 * b[i]);
+	write('snore', room(lowpass(y, 2500), 0.15, 0.7), 0.5);
+}
+// a hoarse slow breath: the air rattles in a swollen throat, in and out
+{
+	const dur = 2.9;
+	const x = buf(dur);
+	let ph = 0;
+	for (let i = 0; i < x.length; i++) {
+		const t = i / SR;
+		let e = 0;
+		let r = 0;
+		if (t < 1.1) {
+			e = Math.sin((Math.PI * t) / 1.1) ** 1.2;
+			r = 0.8;
+		} else if (t > 1.4 && t < 2.8) {
+			e = Math.sin((Math.PI * (t - 1.4)) / 1.4) ** 1.5 * 0.7;
+			r = 0.5;
+		}
+		ph += (2 * Math.PI * (24 + 10 * Math.sin(2 * Math.PI * 1.3 * t))) / SR;
+		x[i] = noise() * e * (1 - r + r * (0.5 + 0.5 * Math.sin(ph)) ** 3);
+	}
+	const a = reso(x, 450, 1.2);
+	const b = reso(x, 1300, 2.5);
+	const y = x.map((_, i) => a[i] + 0.5 * b[i]);
+	write('rasp', room(lowpass(y, 3000), 0.2, 0.8), 0.6);
+}
+// a chained door shoved from inside: a dull thud, the chain rattling against the padlock
+{
+	const dur = 1.4;
+	const x = buf(dur);
+	add(x, thump(70, 0.4, 0.09, 0.4), 0, 1);
+	for (let k = 0; k < 14; k++) {
+		const f1 = 2200 + rnd() * 2500;
+		add(x, ping([f1, f1 * 1.47, f1 * 2.31], 0.12, 0.03 + rnd() * 0.03, 0.5), 0.02 + rnd() ** 1.6 * 0.9, 0.4 + rnd() * 0.6);
+	}
+	write('chain', room(x, 0.3, 1.2), 0.7);
+}

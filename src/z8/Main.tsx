@@ -9,6 +9,7 @@ import {CHOBI_SHOTS} from './chobi';
 import {CHOBI_FIRST, CHOBI_LAST, IRIS, OpenPage} from './chobiKit';
 import {shotStart as s, SHOTS, TOTAL} from './timeline';
 import {VOICE_CAPTIONS, w} from './voice';
+import {SFXZ8} from './SFX';
 
 // «Каково это — умереть в пожаре» — 16:9; the picture follows the voice (scripts/fit-voiceover.py --part z8)
 export const RZ8 = makeRemap(edit as never, TOTAL);
@@ -93,7 +94,13 @@ export const Pozhar: React.FC = () => (
 		<Hud />
 		<FireClock />
 		<Captions captions={VOICE_CAPTIONS} wide solid />
-	</AbsoluteFill>
+	<SFXZ8 r={RZ8} />
+</AbsoluteFill>
 );
 
-export const PozharAudio: React.FC = () => <AbsoluteFill style={{background: '#000'}} />;
+// the sound alone (scripts/render-parallel.sh renders the picture in parts and lays this under them)
+export const PozharAudio: React.FC = () => (
+<AbsoluteFill style={{background: '#000'}}>
+<SFXZ8 r={RZ8} />
+</AbsoluteFill>
+);

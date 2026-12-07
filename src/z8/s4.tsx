@@ -126,7 +126,7 @@ export const S37: React.FC = () => {
 
 // ============================================================ 38. «Стоп!» — mistake five: never go back in =====
 // a white running figure (a pictogram), feet at (0, 0), running to the right; ph — the stride
-const Runner: React.FC<{x: number; y: number; s?: number; ph?: number; dir?: 1 | -1; color?: string}> = ({x, y, s = 1, ph = 0, dir = 1, color = '#fff'}) => {
+export const Runner: React.FC<{x: number; y: number; s?: number; ph?: number; dir?: 1 | -1; color?: string}> = ({x, y, s = 1, ph = 0, dir = 1, color = '#fff'}) => {
 	const a = Math.sin(ph) * 0.6;
 	const leg = (k: number) => {
 		const t = a * k;
@@ -149,7 +149,7 @@ const Runner: React.FC<{x: number; y: number; s?: number; ph?: number; dir?: 1 |
 	);
 };
 // a firefighter's helmet (screen units, centred)
-const Helmet: React.FC<{x: number; y: number; s?: number}> = ({x, y, s = 1}) => (
+export const Helmet: React.FC<{x: number; y: number; s?: number}> = ({x, y, s = 1}) => (
 	<g transform={`translate(${x},${y}) scale(${s})`}>
 		<path d="M -130,40 C -150,40 -150,62 -120,64 L 120,64 C 150,62 150,40 130,40 Z" fill="#c9a42a" stroke={INK} strokeWidth={6} />
 		<path d="M -110,44 C -110,-60 -60,-100 0,-100 C 60,-100 110,-60 110,44 Z" fill="#f2c230" stroke={INK} strokeWidth={6} />
@@ -171,7 +171,7 @@ const Passport: React.FC<{x: number; y: number; s?: number}> = ({x, y, s = 1}) =
 	</g>
 );
 // an icon card: a white rounded square with a caption under it
-const Card: React.FC<{x: number; y: number; k: number; label: string; children: React.ReactNode}> = ({x, y, k, label, children}) =>
+export const Card: React.FC<{x: number; y: number; k: number; label: string; children: React.ReactNode}> = ({x, y, k, label, children}) =>
 	k <= 0.01 ? null : (
 		<g transform={`translate(${x},${y}) scale(${k})`}>
 			<rect x={-124} y={-124} width={248} height={248} rx={32} fill="#000" opacity={0.25} transform="translate(0,10)" />
@@ -183,7 +183,7 @@ const Card: React.FC<{x: number; y: number; k: number; label: string; children: 
 		</g>
 	);
 // a thick arrow along a path of points, drawn in progressively (p 0…1)
-const Arrow: React.FC<{pts: [number, number][]; p: number; color: string; w?: number}> = ({pts, p, color, w: W = 22}) => {
+export const Arrow: React.FC<{pts: [number, number][]; p: number; color: string; w?: number}> = ({pts, p, color, w: W = 22}) => {
 	if (p <= 0) return null;
 	// the length along the polyline
 	const seg = pts.slice(1).map((q, i) => Math.hypot(q[0] - pts[i][0], q[1] - pts[i][1]));

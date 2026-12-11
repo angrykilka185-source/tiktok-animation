@@ -14,6 +14,7 @@ Per head (config JSON, photo pixel coordinates):
   rigid            also paste the head as a sharp cut-out (no smear where it touches an arm)
   front            false: the cut-out goes behind the shirt/arm (clipped by the free zone)
   band             width of the stretch zone inside the head where it touches the body
+  amp_max          cap for --amp on this head (warp-only heads smear when pushed too far)
 
   headbop.py CONFIG PHOTO OUT.mp4 [--seconds 16] [--fps 30] [--audio beat.wav]
   headbop.py CONFIG PHOTO --stills OUTDIR --frames 0,4,8   (check single frames)
@@ -109,13 +110,19 @@ class Warper:
         gy, gx = np.mgrid[self.y0:self.y1, self.x0:self.x1].astype(np.float32)
         self.qx, self.qy = gx, gy
 
-    def frame(self, t, beat, amp=1.0):
-        qx, qy = self.qx, self.qy
+    def motions(self, t, beat, amp=1.0):
+        """Rigid motion of every head at time t: (weights, cos, sin, pivot x, y, dx, dy, cut-out alpha, clip)."""
         mots = []
         for h, Wm, alpha, clip in self.heads:
             rot, dx, dy = head_params(h, t, beat)
-            a = math.radians(rot * amp)
-            mots.append((Wm, math.cos(a), math.sin(a), h['pivot'][0], h['pivot'][1], dx * amp, dy * amp, alpha, clip))
+            k = min(amp, h.get('amp_max', amp))   # a warp-only head stretches its neighbourhood: cap it
+            a = math.radians(rot * k)
+            mots.append((Wm, math.cos(a), math.sin(a), h['pivot'][0], h['pivot'][1], dx * k, dy * k, alpha, clip))
+        return mots
+
+    def inverse(self, mots):
+        """Where every pixel of the ROI takes its colour from (fixed-point inversion of the warp)."""
+        qx, qy = self.qx, self.qy
         px, py = qx.copy(), qy.copy()
         for _ in range(4):
             ux = np.zeros_like(qx); uy = np.zeros_like(qy)
@@ -125,6 +132,12 @@ class Warper:
                 ux += w * (c * rx - s * ry + cx + dx - px)
                 uy += w * (s * rx + c * ry + cy + dy - py)
             px, py = (qx - ux).astype(np.float32), (qy - uy).astype(np.float32)
+        return px, py
+
+    def frame(self, t, beat, amp=1.0):
+        qx, qy = self.qx, self.qy
+        mots = self.motions(t, beat, amp)
+        px, py = self.inverse(mots)
         roi = cv2.remap(self.img, px, py, cv2.INTER_LANCZOS4, borderMode=cv2.BORDER_REFLECT).astype(np.float32)
         for Wm, c, s, cx, cy, dx, dy, alpha, clip in mots:
             if alpha is None:

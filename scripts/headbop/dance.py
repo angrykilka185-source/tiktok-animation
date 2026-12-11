@@ -14,9 +14,10 @@ gives a still frame without any effects.
   dance.py RIG.json MATTE_DIR --stills OUTDIR --frames 0,30,60   (check single frames)
   dance.py RIG.json MATTE_DIR --weights weights.png              (which handle moves what)
 
-Timeline (beats, 120 BPM = 0.5 s per beat): 0-4 intro (only heads), 4 drop, 4-20 groove A
+Timeline (beats, 120 BPM = 0.5 s per beat): 0-4 intro (heads, plus a gentle groove at moves.intro), 4 drop, 4-20 groove A
 (down on every kick, lean left/right), 20-28 groove B (double-time bounce, slow lean; with the camera
-on, a close-up of the heads), 28-32 groove A again, the last beat calms down so the loop starts clean.
+on, a close-up of the heads), 28-32 groove A again, the last beat calms down to the intro level so the
+loop starts clean.
 """
 import argparse, json, math, os, subprocess, sys
 import numpy as np, cv2
@@ -127,12 +128,16 @@ class Show:
         self.pump = m.get('pump', 9.0)           # px the joined hands push up on the kick
         self.accent = m.get('accent', 1.0)       # first beat of every bar goes deeper
         self.lean_b = m.get('lean_b', 1.35)      # slow lean of groove B, relative to lean
+        self.intro = m.get('intro', 0.0)         # groove level before the drop and on the last beat (0..1)
         self.sections = cfg.get('sections', {'drop': 4, 'b': 20, 'a2': 28, 'end': 32})
         self.head_scale = cfg.get('head_amp', 1.0)   # scales every head motion (same in all parts)
 
     def env(self, b):
         s = self.sections
         a = window(b, s['drop'], s['b'], 0.15, 0.25) + window(b, s['a2'], s['end'] - 0.75, 0.25, 0.75)
+        # a gentle groove before the drop; the end calms down to the same level, so the loop is seamless
+        a += self.intro * (1 - smooth((b - (s['drop'] - 0.15)) / 0.15))
+        a += self.intro * smooth((b - (s['end'] - 1.5)) / 0.75)
         bb = window(b, s['b'], s['a2'], 0.25, 0.25)
         return a, bb
 

@@ -22,7 +22,7 @@
     "raph": {"waist": [835, 1215]}
   },
   "hands_center": [580, 455],
-  "moves": {"dip": 32, "lean": 3.2, "hips": 9, "pump": 11, "accent": 1.25, "lean_b": 1.2},
+  "moves": {"dip": 32, "lean": 3.2, "hips": 9, "pump": 11, "accent": 1.25, "lean_b": 1.2, "intro": 0.35},
   "sections": {"drop": 4, "b": 20, "a2": 28, "end": 32},
   "handles": [
     {"name": "feet", "static": true,

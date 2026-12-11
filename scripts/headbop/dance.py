@@ -5,16 +5,18 @@ The players are a cut-out layer (matte.py: alpha, foreground colours, background
 bent like a puppet: a few rigid "handles" (feet, hips, upper body, joined hands) each get a motion every
 frame, and the rest of the body (legs, waist, arms) follows smoothly (harmonic weights inside the
 silhouette). The feet stay planted, so the legs squash and stretch as the hips go down and up.
-On top of that the heads bop exactly like headbop.py (same head config), and the camera zooms, shakes
-and flashes on the beat.
+On top of that the heads nod like headbop.py (same head polygons). Their motion in the dance comes from
+"head_moves" in the rig: a small turn about the neck on the kick, so a head never slides off its neck.
+With "camera": true the camera also zooms, shakes and flashes on the beat; "camera": false (or --nocam)
+gives a still frame without any effects.
 
   dance.py RIG.json MATTE_DIR OUT.mp4 [--audio beat.wav]
   dance.py RIG.json MATTE_DIR --stills OUTDIR --frames 0,30,60   (check single frames)
   dance.py RIG.json MATTE_DIR --weights weights.png              (which handle moves what)
 
 Timeline (beats, 120 BPM = 0.5 s per beat): 0-4 intro (only heads), 4 drop, 4-20 groove A
-(down on every kick, lean left/right), 20-28 groove B (double-time bounce, slow lean, camera close
-on the heads), 28-32 groove A again, the last beat calms down so the loop starts clean.
+(down on every kick, lean left/right), 20-28 groove B (double-time bounce, slow lean; with the camera
+on, a close-up of the heads), 28-32 groove A again, the last beat calms down so the loop starts clean.
 """
 import argparse, json, math, os, subprocess, sys
 import numpy as np, cv2
@@ -79,6 +81,25 @@ def handle_weights(domain, handles, scale):
 
 
 # ---------------------------------------------------------------- motion
+HEAD_MOTION_KEYS = ('pivot', 'bop', 'sway', 'lag', 'amp_max')
+
+
+def with_head_moves(heads, moves):
+    """Dance motion of the heads over the headbop config: pivot, bop, sway, lag, amp_max from
+    rig["head_moves"][name] replace the headbop values ("sway": {} switches the sway off).
+    The polygons stay the same."""
+    out = dict(heads)
+    out['heads'] = []
+    for h in heads['heads']:
+        h = dict(h)
+        for k, v in moves.get(h['name'], {}).items():
+            if k not in HEAD_MOTION_KEYS:
+                raise ValueError('head_moves.%s: unknown key %s' % (h['name'], k))
+            h[k] = v
+        out['heads'].append(h)
+    return out
+
+
 def smooth(x):
     x = np.clip(x, 0.0, 1.0)
     return x * x * (3 - 2 * x)
@@ -107,6 +128,7 @@ class Show:
         self.accent = m.get('accent', 1.0)       # first beat of every bar goes deeper
         self.lean_b = m.get('lean_b', 1.35)      # slow lean of groove B, relative to lean
         self.sections = cfg.get('sections', {'drop': 4, 'b': 20, 'a2': 28, 'end': 32})
+        self.head_scale = cfg.get('head_amp', 1.0)   # scales every head motion (same in all parts)
 
     def env(self, b):
         s = self.sections
@@ -122,8 +144,8 @@ class Show:
         return self.dip * down, self.lean * side, -self.hips * side, -self.pump * down
 
     def head_amp(self, b):
-        a, bb = self.env(b)
-        return 1.0 + 0.35 * a + 0.5 * bb
+        # constant on purpose: a head that turns more than its neck allows looks like it comes off
+        return self.head_scale
 
     def camera(self, b, fps_beat):
         if not self.use_camera:
@@ -201,6 +223,7 @@ class Dance:
         heads = rig['heads']
         if isinstance(heads, str):
             heads = json.load(open(os.path.join(rig['_dir'], heads)))
+        heads = with_head_moves(heads, rig.get('head_moves', {}))
         self.heads_cfg = heads
         self.warper = Warper(heads, self.F)
         dom = cv2.dilate((self.A > rig.get('domain_alpha', 0.05)).astype(np.uint8), np.ones((5, 5), np.uint8))
@@ -352,11 +375,11 @@ def main():
     ap.add_argument('--audio'); ap.add_argument('--crf', type=int, default=17)
     ap.add_argument('--stills'); ap.add_argument('--frames', default='0,60,128,140,330,420')
     ap.add_argument('--weights')
-    ap.add_argument('--nocam', action='store_true', help='no camera moves or effects (to check the bodies)')
+    ap.add_argument('--nocam', action='store_true', help='no camera moves or effects, whatever the rig says')
     a = ap.parse_args()
     rig = json.load(open(a.rig))
     rig['_dir'] = os.path.dirname(os.path.abspath(a.rig))
-    d = Dance(rig, a.matte, camera=not a.nocam)
+    d = Dance(rig, a.matte, camera=rig.get('camera', True) and not a.nocam)
     if a.weights:
         d.weights_png(a.weights)
     if a.stills:

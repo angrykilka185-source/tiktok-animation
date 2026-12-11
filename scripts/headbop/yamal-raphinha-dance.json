@@ -1,6 +1,13 @@
 {
   "bpm": 120,
   "heads": "yamal-raphinha.json",
+  "camera": false,
+  "head_amp": 1.0,
+  "head_moves": {
+    "raphinha": {"pivot": [775, 762], "bop": {"rot": -3.5, "dx": 0, "dy": 0}, "sway": {}, "lag": 0.5},
+    "yamal-crown": {"pivot": [470, 720], "bop": {"rot": 0, "dx": 0, "dy": 3}, "sway": {}, "lag": 0.5},
+    "yamal-curls": {"pivot": [470, 720], "bop": {"rot": 0, "dx": 0, "dy": 3}, "sway": {}, "lag": 0.5}
+  },
   "domain_alpha": 0.05,
   "matte": {
     "zone": [[0, 360], [700, 360], [1080, 700], [1080, 1920], [0, 1920]],

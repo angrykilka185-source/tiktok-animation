@@ -14,7 +14,10 @@ gives a still frame without any effects.
   dance.py RIG.json MATTE_DIR --stills OUTDIR --frames 0,30,60   (check single frames)
   dance.py RIG.json MATTE_DIR --weights weights.png              (which handle moves what)
 
-Timeline (beats, 120 BPM = 0.5 s per beat): 0-4 intro (heads, plus a gentle groove at moves.intro), 4 drop, 4-20 groove A
+With moves.steady the groove is the same from the first to the last frame, and moves.shape "smooth" with
+moves.bow gives a soft forward/back rock of the upper body on every kick instead of the knee bounce.
+Otherwise the timeline (beats, 120 BPM = 0.5 s per beat) is 0-4 intro (heads, plus a gentle groove at
+moves.intro), 4 drop, 4-20 groove A
 (down on every kick, lean left/right), 20-28 groove B (double-time bounce, slow lean; with the camera
 on, a close-up of the heads), 28-32 groove A again, the last beat calms down to the intro level so the
 loop starts clean.
@@ -129,10 +132,17 @@ class Show:
         self.accent = m.get('accent', 1.0)       # first beat of every bar goes deeper
         self.lean_b = m.get('lean_b', 1.35)      # slow lean of groove B, relative to lean
         self.intro = m.get('intro', 0.0)         # groove level before the drop and on the last beat (0..1)
+        self.bow = m.get('bow', 0.0) / 100.0     # forward bow on the kick: the upper body shortens by this share
+        self.steady = m.get('steady', False)     # one groove level from the first to the last frame (no parts)
+        self.shape = m.get('shape', 'bounce')    # 'bounce': sharp landing on the kick, 'smooth': soft rock
+        if self.shape not in ('bounce', 'smooth'):
+            raise ValueError('moves.shape must be "bounce" or "smooth"')
         self.sections = cfg.get('sections', {'drop': 4, 'b': 20, 'a2': 28, 'end': 32})
         self.head_scale = cfg.get('head_amp', 1.0)   # scales every head motion (same in all parts)
 
     def env(self, b):
+        if self.steady:
+            return 1.0, 0.0
         s = self.sections
         a = window(b, s['drop'], s['b'], 0.15, 0.25) + window(b, s['a2'], s['end'] - 0.75, 0.25, 0.75)
         # a gentle groove before the drop; the end calms down to the same level, so the loop is seamless
@@ -142,11 +152,13 @@ class Show:
         return a, bb
 
     def body(self, b):
+        """Hip dip (px), lean (degrees), hip shift (px), hands pump (px), forward bow (share)."""
         a, bb = self.env(b)
         bar_pos = (round(b) % 4 == 0)
-        down = a * bounce(b) * (self.accent if bar_pos else 1.0) + bb * 0.65 * bounce(2 * b)
+        pulse = bounce(b) if self.shape == 'bounce' else 0.5 + 0.5 * math.cos(2 * math.pi * b)
+        down = a * pulse * (self.accent if bar_pos else 1.0) + bb * 0.65 * bounce(2 * b)
         side = a * math.cos(math.pi * b) + bb * self.lean_b * math.cos(math.pi * b / 2)
-        return self.dip * down, self.lean * side, -self.hips * side, -self.pump * down
+        return self.dip * down, self.lean * side, -self.hips * side, -self.pump * down, self.bow * a * pulse
 
     def head_amp(self, b):
         # constant on purpose: a head that turns more than its neck allows looks like it comes off
@@ -216,6 +228,11 @@ def rot_about(deg, px, py, tx=0.0, ty=0.0):
     return np.array([[c, -s, px - c * px + s * py + tx], [s, c, py - s * px - c * py + ty]], np.float64)
 
 
+def compose(a, b):
+    """2x3 affine a after b."""
+    return np.hstack([a[:, :2] @ b[:, :2], a[:, :2] @ b[:, 2:] + a[:, 2:]])
+
+
 # ---------------------------------------------------------------- renderer
 class Dance:
     def __init__(self, rig, mdir, scale=0.5, camera=True):
@@ -252,13 +269,15 @@ class Dance:
         self.vignette = (1 - 0.22 * np.clip(vx * vx * 0.6 + vy * vy * 0.5, 0, 1) ** 1.5)[..., None].astype(np.float32)
 
     def transforms(self, b):
-        dip, lean, hip, pump = self.show.body(b)
+        dip, lean, hip, pump, bow = self.show.body(b)
         d = self.rig['dancers']
         M = {}
         for name, dd in d.items():
             wx, wy = dd['waist']
             M[name + ':hips'] = rot_about(0, wx, wy, hip, dip)
-            M[name + ':upper'] = rot_about(lean, wx, wy, hip * 0.4, dip * 1.1)
+            # bowing forward (towards or away from the camera) shortens the upper body towards the waist
+            bend = np.array([[1, 0, 0], [0, 1 - bow, bow * wy]], np.float64)
+            M[name + ':upper'] = compose(rot_about(lean, wx, wy, hip * 0.4, dip * 1.1), bend)
         hc = self.rig['hands_center']
         tips = [M[n + ':upper'] @ np.array([hc[0], hc[1], 1.0]) for n in d]
         mx, my = np.mean(tips, 0)
